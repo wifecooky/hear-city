@@ -28,7 +28,7 @@ build/mix.done: src/music.py src/soundmix.py $(VOICE) | build
 	cd build && $(PYTHON) ../src/music.py && $(PYTHON) ../src/soundmix.py
 	touch $@
 
-build/fx.so: src/fx.cpp | build
+build/fx.so: src/fx.cpp src/noise.h | build
 	$(CXX) -O3 -ffast-math -std=c++17 -fPIC $(LIB_FLAG) $< -o $@
 
 build/%.mkv: src/film.py src/build.py build/fx.so
@@ -36,3 +36,45 @@ build/%.mkv: src/film.py src/build.py build/fx.so
 
 build outputs:
 	mkdir -p $@
+
+# Qiandao Lake shares the canvas, typography, fonts and water effects with Hangzhou.
+QDIR = src/qiandao
+QBUILD = build/qiandao
+QPY = cd build && PYTHONPATH=../src $(PYTHON)
+QRENDER = $(QPY) ../$(QDIR)/render.py
+QSCENES = prologue panorama cruising shoal city station islands cycling sailing dusk night
+QCLIPS = $(addprefix $(QBUILD)/,$(addsuffix .mp4,$(QSCENES)))
+QCPP = $(QDIR)/terrain.cpp $(QDIR)/reservoir.cpp $(QDIR)/transitions.cpp
+QDRAW = src/film.py src/finish.py $(QDIR)/scenes.py $(QDIR)/timeline.py build/fx.so build/qiandao.so
+
+.PHONY: qiandao qiandao-preview qiandao-sound qiandao-verify
+
+$(QBUILD): | build
+	mkdir -p $@
+
+build/qiandao.so: $(QCPP) src/noise.h | build
+	$(CXX) -O3 -ffast-math -std=c++17 -fPIC $(LIB_FLAG) $(QCPP) -o $@
+
+qiandao-preview: $(QDRAW) $(QDIR)/render.py | outputs
+	$(QRENDER) --preview
+
+$(QBUILD)/%.mp4: $(QDRAW) $(QDIR)/render.py | $(QBUILD)
+	$(QRENDER) $*
+
+$(QBUILD)/tone.npz: $(QDIR)/score.py $(QDIR)/drop.py $(QDIR)/timeline.py assets/drop.wav | $(QBUILD)
+	$(QPY) ../$(QDIR)/score.py
+
+$(QBUILD)/mix.wav: $(QBUILD)/tone.npz $(QDIR)/mix.py
+	$(QPY) ../$(QDIR)/mix.py
+
+qiandao-sound: $(QBUILD)/mix.wav
+
+qiandao: $(QCLIPS) qiandao-sound | outputs
+	$(QPY) ../$(QDIR)/export.py
+
+qiandao-verify: qiandao-sound
+	cd build && PYTHONPATH=../$(QDIR) $(PYTHON) ../tests/verify_qiandao.py
+
+.PHONY: qiandao-cover
+qiandao-cover: $(QDRAW) $(QDIR)/cover.py | outputs
+	$(QPY) ../$(QDIR)/cover.py

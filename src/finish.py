@@ -72,7 +72,6 @@ places = [
     (30.98, 35.58, "钱江新城", "QIANJIANG NEW CITY"),
     (36.26, 39.12, "三潭印月", "THREE POOLS MIRRORING THE MOON"),
 ]
-cues = ast.literal_eval(Path("cues.txt").read_text(encoding="utf-8"))
 
 
 def typ(t):
@@ -119,8 +118,14 @@ def typ(t):
             label("来西湖，听月亮落水的声音", 8, 117 + (1 - a) * 9, 1, 31, "fff7de", a, 4.4, True, 0.96)
 
 
+@f.lru_cache(1)
+def narration_cues():
+    """Title drawing is shared with the silent opening of the Qiandao film."""
+    return ast.literal_eval(Path("cues.txt").read_text(encoding="utf-8"))
+
+
 def captions(t):
-    for start, end, s in cues:
+    for start, end, s in narration_cues():
         if start < t < end:
             a = fade(t, start, end, 0.134)
             rect(0, 697, 1600, 210, vert(697, 912, ("031525", 0), ("031525", 0.16), ("001021", 0.54)), a)
