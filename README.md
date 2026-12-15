@@ -9,7 +9,7 @@
 
 [听一滴水](assets/drop.wav)，只要 0.85 秒。把它的尾音拉长，再变换音高，就能听到两部动画里熟悉的旋律。
 
-[本地渲染](#本地渲染)　·　[千岛湖源码](src/qiandao/)　·　[杭州源码](src/)　·　[千岛湖封面](docs/qiandao-cover.jpg)　·　[杭州封面](docs/cover.jpg)
+[本地渲染](#本地渲染)　·　[千岛湖源码](src/qiandao/)　·　[杭州源码](src/)　·　[视频号封面](#视频号封面)　·　[千岛湖横版](docs/qiandao-cover.jpg)　·　[杭州封面](docs/cover.jpg)
 
 ## 听见千岛湖 · 水下狮城篇
 
@@ -26,6 +26,19 @@
 水下牌坊和电站的造型参考了[狮城探访记录](https://www.qdhnews.com.cn/content/content_8394726.html)与[电站实景](https://zjnews.zjol.com.cn/202007/t20200709_12122589_1.shtml)。[1959 年蓄水](https://hznews.hangzhou.com.cn/wghz/content/2019-02/15/content_7146919.htm)的过程用程序生成的地形动画示意。
 
 [清音版发行页](https://github.com/wifecooky/hear-hangzhou/releases/tag/v1.1.0)　·　[两份 MP4 的 SHA-256 校验值](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.1.0/SHA256SUMS)
+
+### 视频号封面
+
+<p align="center">
+  <a href="docs/qiandao-channels-3x4.jpg"><img src="docs/qiandao-channels-3x4.jpg" width="33.75%" alt="视频号个人主页封面，红帆在上，题字居中，狮城牌坊在下"></a>
+  <a href="docs/qiandao-channels-4x3.jpg"><img src="docs/qiandao-channels-4x3.jpg" width="60%" alt="视频号分享封面，题字与水下牌坊左右相对，水面上是群岛和红帆"></a>
+</p>
+
+<p align="center">
+  <a href="docs/qiandao-channels-3x4.jpg">个人主页 · 3∶4 · 1080 × 1440</a>　·　<a href="docs/qiandao-channels-4x3.jpg">分享卡片 · 4∶3 · 1440 × 1080</a>
+</p>
+
+两张封面和正片共用一套绘图代码。竖版把题字放在红帆与牌坊之间，横版把题字移到左侧，让鱼群游过石门。点击图片可查看原图，也可以在[封面源码](src/qiandao/cover.py)中调整构图。
 
 ## 听见杭州 · 从西湖到钱塘江
 
@@ -83,7 +96,9 @@ make -j 4 qiandao
 make qiandao-verify
 ```
 
-- 前两条命令分别生成 `outputs/qiandao/` 下的 11 张关键帧和 `outputs/` 下的首页横幅、16∶9 封面。只想听混音可单独运行 `make qiandao-sound`，打开 `build/qiandao/mix.wav`。
+- `make qiandao-preview` 在 `outputs/qiandao/` 下生成 11 张关键帧。
+- 单独运行 `make qiandao-cover` 即可在 `outputs/` 生成首页横幅、16∶9 封面和两张视频号封面。个人主页用 `qiandao-channels-3x4.jpg`，分享卡片用 `qiandao-channels-4x3.jpg`。
+- 只想听混音可运行 `make qiandao-sound`，打开 `build/qiandao/mix.wav`。
 - `make -j 4 qiandao` 从分镜和混音导出 `outputs/听见千岛湖-水下狮城篇-60秒清音版.mp4` 和 `outputs/听见千岛湖-水下狮城篇-清音轻量版.mp4`。
 - `make qiandao-verify` 逐帧解码两版各 1,440 帧，检查分辨率、时长、黑帧、停帧、开场静音、两次水滴的时间和两版音轨的一致性。
 

@@ -1,4 +1,6 @@
-"""Render the cover in two aspect ratios using the film's own scene geometry."""
+"""Compose the banner, film cover and both WeChat Channels cards from the film's artwork."""
+
+from dataclasses import dataclass
 
 from math import cos, sin
 
@@ -10,9 +12,36 @@ from film import RNG, clip, dot, glow, line, move, oval, path, poly, rect, vert
 from finish import label, seal
 
 
-def above(y):
+@dataclass(frozen=True)
+class Layout:
+    # Coordinates are on the film's drawing canvas. The portrait view has its own centre.
+    name: str
+    height: int
+    scale: float
+    waterline: int
+    width: int = 1600
+    left: int = 0
+    quality: int = 95
+
+
+BANNER = Layout("banner", 760, 1.2, 321, quality=87)
+FILM = Layout("cover", 900, 1.2, 381)
+SHARE = Layout("channels-4x3", 1200, 0.9, 546)
+PROFILE = Layout("channels-3x4", 1440, 1.0, 465, width=1080, left=422)
+
+
+def above(y, layout):
+    if layout == PROFILE:
+        sun, radius, flock = 136, 76, (692, 186)
+        birds = [(566, -230), (692, -265), (799, -300)]
+    elif layout == SHARE:
+        sun, radius, flock = 156, 85, (693, 176)
+        birds = [(371, -237), (493, -268), (595, -291)]
+    else:
+        sun, radius, flock = 86, 53, (693, 95)
+        birds = [(371, -194), (493, -222), (595, -244)]
     sky = y - 165
-    f.horizon(3, ("3286a1", "c6e5cf", "ffdfa4", "ffe2ad"), 1006, sky - 86, 53)
+    f.horizon(3, ("3286a1", "c6e5cf", "ffdfa4", "ffe2ad"), 1006, sky - sun, radius)
     with move(0, sky * 0.23, 1, 0.77):
         q.ridges(3, sky, 3)
     rect(0, sky, 1600, 900 - sky, vert(sky, y, "c4dbb9", "6ac8bd", "1d94a0", "075770"))
@@ -36,16 +65,25 @@ def above(y):
         (1510, -31, 161, 31, 77, 84, ""),
     ]:
         q.isle(x, y + v, r, d, h, seed, grade)
-    q.skiff(1176, y - 43, 0.477, 1.9, 0)
-    f.birds(1.52, 693, sky - 95, 0.61, 7, "154353", 0.86)
-    for x, v, z, p in [(371, -194, 0.91, 0.85), (493, -222, 0.70, 3.65), (595, -244, 0.56, 1.8)]:
+    if layout in (PROFILE, SHARE):
+        q.skiff(1176, y - 52, 0.619, 1.9, 0)
+    else:
+        q.skiff(1176, y - 43, 0.477, 1.9, 0)
+    f.birds(1.52, flock[0], sky - flock[1], 0.61, 7, "154353", 0.86)
+    poses = [(0.91, 0.85), (0.70, 3.65), (0.56, 1.8)]
+    for (x, v), (z, p) in zip(birds, poses, strict=True):
         with move(x, y + v, z, rot=-7):
             f.egret(p, 0.83, 0.1)
-    q.pinebough(-34, -12, 0.96, 0.8)
-    q.pinebough(1646, -12, -0.94, 2.2, 144)
+    if layout == PROFILE:
+        q.pinebough(403, -6, 1.15, 0.8)
+        q.pinebough(1504, -29, -1.1, 2.2, 144)
+    else:
+        q.pinebough(-34, -12, 0.96, 0.8)
+        q.pinebough(1646, -12, -0.94, 2.2, 144)
 
 
-def under(y, h):
+def under(y, h, layout):
+    portrait = layout == PROFILE
     rr = RNG(140)
     rect(
         0,
@@ -64,8 +102,12 @@ def under(y, h):
             vert(y, h, ("faffbc", 0.77), ("3cbe97", 0)),
             rr.uniform(0.038, 0.111),
         )
-    z = (h - y) / 462
-    with move(1192, h - 68 * z, z):
+    # The gate sits below the title on the profile card and beside it elsewhere.
+    if portrait:
+        centre, baseline, z = 964, 66, 1.23
+    else:
+        centre, baseline, z = 1192, 68, 1.247 if layout == SHARE else (h - y) / 462
+    with move(centre, h - baseline * z, z):
         for x in [-560, -285, 0, 285, 560]:
             q.stonegate(x=x - 169, y=-254, h=466, w=789, z=0.42, opacity=0.58)
         with move(-524, -431, 0.6):
@@ -116,22 +158,30 @@ def under(y, h):
         dot(x, v, r, "fffbca", rr.uniform(0.07, 0.56))
         if j % 19 == 0:
             glow(x, v, r * 11, "baffa5", 0.25)
+    if portrait:
+        start, step, depth, gap_left, gap_right = 441, 82, 463, 804, 1125
+        banks = [(405, 624), (1291, 1538)]
+        fish = (678, 591, 1319)
+    else:
+        start, step, depth, gap_left, gap_right = 864, 61, 91, 1090, 1298
+        banks = [(-34, 153), (1430, 1659)]
+        fish = (899, 775, 1462)
     for j in range(13):
-        x = 864 + j * 61
-        if 1090 < x < 1298:
+        x = start + j * step
+        if gap_left < x < gap_right:
             continue
         q.carp(
             x,
-            y + 91 + 31 * sin(j * 1.3) + 10 * cos(j * 3.5),
+            y + depth + 31 * sin(j * 1.3) + 10 * cos(j * 3.5),
             0.14 + 0.07 * sin(j),
             j * 2,
             -13,
             False,
             True,
         )
-    for side in (0, 1):
+    for bank in banks:
         for j in range(21):
-            x = rr.uniform(-34, 153) if not side else rr.uniform(1430, 1659)
+            x = rr.uniform(*bank)
             v = h - rr.uniform(28, 187) * (1 - 0.55 * sin(x / 60))
             w = rr.uniform(11, 54)
             poly(
@@ -143,13 +193,23 @@ def under(y, h):
                 rr.choice(["031e32", "05303b", "093f4b", "02192b"]),
                 0.87,
             )
-    q.carp(899, h - 122 * z, 0.55, 1.44, -11)
-    q.carp(775, h - 61 * z, 0.31, 3.75, -16, True)
-    q.carp(1462, h - 147 * z, -0.31, 1.44, 12)
+    q.carp(fish[0], h - 122 * z, 0.55, 1.44, -11)
+    q.carp(fish[1], h - 61 * z, 0.31, 3.75, -16, True)
+    q.carp(fish[2], h - 147 * z, -0.31, 1.44, 12)
 
 
-def lettering(y, h):
-    with move(457, y + 0.514 * (h - y), 0.94, rot=-3.7):
+def lettering(y, h, layout):
+    if layout == PROFILE:
+        # Keep the calligraphy readable against the sunlit surface.
+        shade = vert(
+            y + 11, y + 508, ("032335", 0), ("032335", 0.75), ("032335", 0.75), ("032335", 0)
+        )
+        rect(400, y + 11, 1158, 497, shade)
+        x, baseline, scale = 950, y + 222, 1.045
+    else:
+        offset = 0.471 if layout == SHARE else 0.514
+        x, baseline, scale = 457, y + offset * (h - y), 0.94
+    with move(x, baseline, scale, rot=-3.7):
         for i, ch in enumerate("听见千岛湖"):
             label(
                 ch,
@@ -168,9 +228,9 @@ def lettering(y, h):
         label("水下有故城，湖上有千山", 1, 130, 1, 35, "fff7e1", 1, 6.47, True, 0.93)
 
 
-def landscape(height):
-    y = round(height * 0.423)
-    above(y)
+def landscape(layout):
+    y, height = layout.waterline, layout.height
+    above(y, layout)
 
     def tide(x):
         return (
@@ -182,8 +242,9 @@ def landscape(height):
         )
 
     ridge = [(x, tide(x)) for x in range(-8, 1611, 3)]
-    with clip(path([*ridge, (1610, 904), (-8, 904)])):
-        under(y, height)
+    bottom = max(904, height + 2)
+    with clip(path([*ridge, (1610, bottom), (-8, bottom)])):
+        under(y, height, layout)
     poly(ridge, "8cfadb", 0.29, 18, 12)
     poly(ridge, "fff9bf", 0.75, 2.5)
     rr = RNG(709)
@@ -197,18 +258,29 @@ def landscape(height):
             rr.uniform(0.12, 0.66),
             rr.uniform(0.5, 2.21),
         )
-    lettering(y, height)
+    lettering(y, height, layout)
+
+
+def render(layout):
+    # Retain the full reflection buffer for the shallow banner, then take the intended view.
+    old_height, old_scale = f.H, f.S
+    try:
+        f.H, f.S = max(900, layout.height), layout.scale
+        pixels = f.frame(landscape, layout)
+    finally:
+        f.H, f.S = old_height, old_scale
+    f.fx.printgrain(f.ptr(pixels), pixels.shape[1], pixels.shape[0], 32)
+    x = round(layout.left * layout.scale)
+    width = round(layout.width * layout.scale)
+    height = round(layout.height * layout.scale)
+    image = f.sk.Image.fromarray(
+        pixels[:height, x : x + width].copy(), colorType=f.sk.ColorType.kRGBA_8888_ColorType
+    )
+    dest = OUTPUT / f"qiandao-{layout.name}.jpg"
+    image.save(str(dest), f.sk.EncodedImageFormat.kJPEG, layout.quality)
+    print(dest, f"{width} × {height}")
 
 
 if __name__ == "__main__":
-    for h, name in [(760, "banner"), (900, "cover")]:
-        pixels = f.frame(landscape, h)
-        f.fx.printgrain(f.ptr(pixels), 1920, 1080, 32)
-        image = f.sk.Image.fromarray(
-            pixels[: round(h * f.S)], colorType=f.sk.ColorType.kRGBA_8888_ColorType
-        )
-        image.save(
-            str(OUTPUT / ("qiandao-" + name + ".jpg")),
-            f.sk.EncodedImageFormat.kJPEG,
-            87 if name == "banner" else 95,
-        )
+    for layout in (BANNER, FILM, SHARE, PROFILE):
+        render(layout)
