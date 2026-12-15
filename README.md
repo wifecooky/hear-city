@@ -1,7 +1,8 @@
-[![听见千岛湖。水面上白鹭飞过红帆，水面下鱼群穿过狮城牌坊。点击查看清音版](docs/qiandao-banner.jpg)](https://github.com/wifecooky/hear-hangzhou/releases/tag/v1.1.0)
+[![听见千岛湖。水面上白鹭飞过红帆，水面下鱼群穿过狮城牌坊。点击查看水滴拟音版](docs/qiandao-banner.jpg)](https://github.com/wifecooky/hear-hangzhou/releases/tag/v1.2.0)
 
 <p align="center">
-  <strong>千岛湖 · 60 秒</strong>　<a href="https://github.com/wifecooky/hear-hangzhou/releases/download/v1.1.0/qiandao-clear-1080p.mp4">清音版 1080p</a>　·　<a href="https://github.com/wifecooky/hear-hangzhou/releases/download/v1.1.0/qiandao-clear-720p.mp4">轻量 720p</a><br>
+  <strong>千岛湖 · 水滴拟音版</strong>　<a href="https://github.com/wifecooky/hear-hangzhou/releases/download/v1.2.0/qiandao-foley-1080p.mp4">1080p 高清</a>　·　<a href="https://github.com/wifecooky/hear-hangzhou/releases/download/v1.2.0/qiandao-foley-720p.mp4">720p 轻量</a><br>
+  <strong>千岛湖 · 清音版</strong>　<a href="https://github.com/wifecooky/hear-hangzhou/releases/download/v1.1.0/qiandao-clear-1080p.mp4">1080p 高清</a>　·　<a href="https://github.com/wifecooky/hear-hangzhou/releases/download/v1.1.0/qiandao-clear-720p.mp4">720p 轻量</a><br>
   <strong>杭州 · 44 秒</strong>　<a href="https://github.com/wifecooky/hear-hangzhou/releases/download/v1.0.0/hear-hangzhou-water.mp4">一滴水版</a>　·　<a href="https://github.com/wifecooky/hear-hangzhou/releases/download/v1.0.0/hear-hangzhou-voice.mp4">单人旁白版</a>
 </p>
 
@@ -9,23 +10,70 @@
 
 [听一滴水](assets/drop.wav)，只要 0.85 秒。把它的尾音拉长，再变换音高，就能听到两部动画里熟悉的旋律。
 
-[本地渲染](#本地渲染)　·　[千岛湖源码](src/qiandao/)　·　[杭州源码](src/)　·　[视频号封面](#视频号封面)　·　[千岛湖横版](docs/qiandao-cover.jpg)　·　[杭州封面](docs/cover.jpg)
+[音效设计](#水滴拟音版的音效设计)　·　[Prompt](#声音设计-prompt)　·　[本地渲染](#本地渲染)　·　[千岛湖源码](src/qiandao/)　·　[杭州源码](src/)　·　[视频号封面](#视频号封面)　·　[千岛湖横版](docs/qiandao-cover.jpg)　·　[杭州封面](docs/cover.jpg)
 
 ## 听见千岛湖 · 水下狮城篇
 
-开头先留一刻安静。到第 32 帧，水滴碰到湖面，第一声才响起。全片无旁白，高清版和轻量版共用同一条 48 kHz 立体声清音音轨。
+两个版本共用 60 秒画面，均无旁白。每版的 1080p 和 720p 共用一条 48 kHz 立体声音轨。
 
-| 时间 | 跟着水滴看 |
-| --- | --- |
-| 0–15 秒 | 从梅峰俯瞰群岛。游船从眼前开过，镜头跟着船尾的涟漪潜入水下 |
-| 15–27 秒 | 一尾银色的鱼穿过石牌坊，狮城的街巷慢慢显现 |
-| 27–36 秒 | 水线退去，新安江水电站露出坝顶。水位上升，山谷成湖，山峰成岛 |
-| 36–53 秒 | 骑行者掠过树荫，树干后面驶出一艘帆船。白鹭飞向天屿的夕照 |
-| 53–60 秒 | 岛上的灯一盏盏亮起。第 58 秒，又听见了开头的水滴 |
+| 版本 | 适合听什么 | 下载校验 |
+| --- | --- | --- |
+| [水滴拟音版 · v1.2.0](https://github.com/wifecooky/hear-hangzhou/releases/tag/v1.2.0) | 跟着鱼群移动的气泡、石巷里的钟声、两辆车一前一后的铃声 | [SHA-256](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.2.0/SHA256SUMS) |
+| [清音版 · v1.1.0](https://github.com/wifecooky/hear-hangzhou/releases/tag/v1.1.0) | 贯穿全片的水滴旋律，动作声更少，留白更多 | [SHA-256](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.1.0/SHA256SUMS) |
+
+### 水滴拟音版的音效设计
+
+戴上耳机，可以从第 14 秒听到第 27 秒。镜头沉入水下，旋律的高音慢慢退去。气泡声跟着鱼从左移到右，石牌坊前的钟声向两侧散开。浮出水面时，先听到水花，接着才能听清大坝上方的和声。
+
+| 时间 | 画面 | 声音怎样跟着画面走 |
+| --- | --- | --- |
+| 0–3.33 秒 | 水滴落下 | 开场留白。第 32 帧第一次撞击，约 0.74 秒后，弹起的水珠再次落下 |
+| 3.33–14.67 秒 | 梅峰观岛、游船驶过 | 晨鸟从远处传来。船头移动时，碎浪的位置也跟着变 |
+| 14.67–20 秒 | 镜头入水、鱼群游过 | 加速回放水滴做出上扬的气泡声，按鱼嘴的位置调整左右声道 |
+| 20–26.67 秒 | 水下狮城 | 水滴的起音激发不同频率的共鸣，低音衰减得更慢，留下钟声般的余响 |
+| 26.67–36 秒 | 新安江水电站、山谷成湖 | 坝下三次水流起伏，低音逐渐让位给弦乐和笛音般的和声 |
+| 36–41.33 秒 | 环湖骑行 | 37.63 秒近处的车铃先响，39.38 秒远处的车铃回应。铃声随车把移动 |
+| 41.33–53.33 秒 | 红帆、白鹭、天屿夕照 | 船浪向右，白鹭向左。只突出有力的下扑，落日时再让晨鸟的短鸣回来 |
+| 53.33–60 秒 | 湖岸亮灯、片名浮现 | 乐声收细，58 秒的水滴落在偏右的位置，回应开场偏左的第一滴水 |
+
+[拟音与编曲源码](src/qiandao/foley.py)将原有配乐、动作声和新增和声分轨处理。车铃与入水声响起时，配乐会短暂降低。两次水滴之间没有循环的风声或摩擦底噪。发行版实测综合响度为 −17.5 LUFS。
 
 水下牌坊和电站的造型参考了[狮城探访记录](https://www.qdhnews.com.cn/content/content_8394726.html)与[电站实景](https://zjnews.zjol.com.cn/202007/t20200709_12122589_1.shtml)。[1959 年蓄水](https://hznews.hangzhou.com.cn/wghz/content/2019-02/15/content_7146919.htm)的过程用程序生成的地形动画示意。
 
-[清音版发行页](https://github.com/wifecooky/hear-hangzhou/releases/tag/v1.1.0)　·　[两份 MP4 的 SHA-256 校验值](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.1.0/SHA256SUMS)
+### 声音设计 Prompt
+
+这段提示词用于编曲和混音。豆包语音合成只收到了下表中的五组拟声词。
+
+> 让观众闭上眼睛也能听出镜头在哪里。第一滴水碰到湖面前，留一段安静。涟漪向外推开，弦乐般的长音随群岛展开。晨鸟从远处掠过，船头的碎浪从左往右移动。
+>
+> 穿过水面时，把高音收起来，留下短促的气泡。让一条鱼带着这串声音游进狮城。牌坊显现，气泡渐远，一声低沉的钟鸣在石巷里多停一会儿。重新浮出水面时，先听见近处的水花，再让大坝的低音和远山的和声展开。
+>
+> 回到湖岸，先让近处的车铃响两声，再让远处的骑手回应。红帆升起时展开全片最宽的一句旋律。白鹭迎面掠过，只突出几次有力的振翅。夕照里重现清晨的鸟鸣。最后收掉乐声，让月光下的一圈涟漪回应开头。
+>
+> 全片只用同一滴水作为发声素材。保留声音之间的空隙。不要朗读、哼唱、循环风声、连续水声或持续高频沙沙声。
+
+#### 豆包拟声词与参数
+
+| 输入文本 | 音色 | `speed` | `pitch` | 节奏数据 | 在片中的用途 |
+| --- | --- | ---: | ---: | --- | --- |
+| 咕噜，咕噜噜…… | `chenwen` | -0.08 | -0.05 | `bubble` | 船边水珠、牌坊两侧的气泡、山谷蓄水 |
+| 叮铃，叮铃铃。 | `qingche` | +0.11 | +0.03 | `bell` | 帆船索具轻碰的节奏 |
+| 哗啦……哗，哗啦。 | `chenwen` | -0.12 | -0.06 | `wave` | 船头碎浪与坝下水流的起伏 |
+| 啾，啾啾……啾。 | `qingche` | +0.09 | +0.05 | `bird` | 晨鸟与暮鸟的短鸣 |
+| 扑棱、扑棱棱。 | `chenwen` | +0.05 | -0.04 | `wing` | 一次振翅里的几次轻重变化 |
+
+[节奏提取脚本](src/qiandao/rhythm.py)每 5 毫秒计算一次声音强度，平滑后记录峰值。每组数据只保留相对第一峰的秒数和相对强度。例如「咕噜，咕噜噜……」的前两次峰值相隔 0.155 秒。船边的浪花把这段间隔缩到约 28 毫秒，再稍微错开每颗水珠的落点。两辆自行车的铃声单独按镜头定时。
+
+离线渲染直接读取[五组节奏数据](assets/qiandao-rhythm.json)，所有音色都从[同一滴水](assets/drop.wav)生成。成片中没有豆包人声，复现时无需豆包客户端、账号或网络请求。
+
+<details>
+<summary>创作参考</summary>
+
+[《航拍中国》第二季导演樊志远的访谈](https://m.thepaper.cn/yidian_promDetail.jsp?contid=3106310&from=yidian)谈到了飞行器入水时，怎样让观众通过声音感到空间的变化。本片将这个思路用在游船、鱼群与大坝之间的两次穿越水面。
+
+[《蔚蓝之境》声音团队的制作介绍](https://shvfs.cn/site/newsDetail/973)讲到动物声、拟音和音乐的分层制作。本片让画面中的具体动作决定声源位置，再给音乐单独安排起伏。旋律与拟音都来自本项目，没有采样纪录片音轨。
+
+</details>
 
 ### 视频号封面
 
@@ -87,6 +135,31 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
+### 千岛湖水滴拟音版
+
+在仓库根目录运行以下命令，即可从源码渲染两种分辨率的成片并验证。
+
+```sh
+make -j 4 qiandao-foley
+make qiandao-foley-verify
+```
+
+- 两份视频在 `outputs/` 下，文件名分别以 `60秒水滴拟音版-1080p.mp4` 和 `60秒水滴拟音版-720p.mp4` 结尾。清音版使用独立的文件名。
+- 只想调声音时，运行 `make qiandao-foley-sound`。在 `build/qiandao/foley/` 下可以听到总混音 `mix.wav`、原配乐底轨 `bed.wav`、动作拟音 `fx.wav` 和新增编曲 `arrangement.wav`。三条分轨在总音量调整前导出。
+- 已有 [v1.1.0 的两份清音版 MP4](https://github.com/wifecooky/hear-hangzhou/releases/tag/v1.1.0) 时，可将 `qiandao-clear-1080p.mp4` 和 `qiandao-clear-720p.mp4` 原名放在 `outputs/` 下，运行 `make qiandao-foley-remux`。这也是 v1.2.0 的发行方式，直接复制原视频流，只替换音轨。
+- `make qiandao-foley-verify` 解码两份成片，检查 1,440 帧画面、开场静音、首尾水滴同步和两版音轨一致性，并核对拟音分轨中气泡与车铃的左右位置。
+
+<details>
+<summary>可选实验 · 从自己的五段声音提取节奏</summary>
+
+按[豆包拟声词与参数](#豆包拟声词与参数)中的节奏数据名准备 `wave.aac`、`bubble.aac`、`bird.aac`、`wing.aac`、`bell.aac`，放进 `build/takes/`。运行下面的命令，把结果与 [qiandao-rhythm.json](assets/qiandao-rhythm.json) 对照。命令只写入实验文件，不会改动默认节奏。
+
+```sh
+python3 src/qiandao/rhythm.py build/takes > build/experimental-rhythm.json
+```
+
+</details>
+
 ### 千岛湖清音版
 
 ```sh
@@ -124,6 +197,8 @@ make verify
 | 千岛湖的鱼群、牌坊、水电站和骑行 | [scenes.py](src/qiandao/scenes.py) 中的 `guide`、`arch`、`headworks` 和 `cyclist` |
 | 群岛地形与蓄水过程 | [terrain.cpp](src/qiandao/terrain.cpp) 和 [reservoir.cpp](src/qiandao/reservoir.cpp) |
 | 千岛湖的切点、水线和树干转场 | [timeline.py](src/qiandao/timeline.py)、[render.py](src/qiandao/render.py) 和 [transitions.cpp](src/qiandao/transitions.cpp) |
+| 千岛湖的气泡、车铃、振翅与和声 | [foley.py](src/qiandao/foley.py) 中的 `bubble`、`vibrate`、`wingbeat` 和 `line_note` |
+| 五组拟声词的节奏 | [rhythm.py](src/qiandao/rhythm.py) 和 [qiandao-rhythm.json](assets/qiandao-rhythm.json) |
 | 千岛湖的横幅、封面和成片导出 | [cover.py](src/qiandao/cover.py) 和 [export.py](src/qiandao/export.py) |
 | 白鹭振翅、采茶动作、桥上行人 | [film.py](src/film.py) 中的 `wing_pose`、`picker`、`stepfoot` 和 `walker` |
 | 水面倒影、纸张颗粒、转场 | [fx.cpp](src/fx.cpp) 中的 `liquid`、`printgrain` 和 `join` |

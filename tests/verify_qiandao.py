@@ -1,12 +1,13 @@
 """Check both exports against the offline mix and the frame-accurate droplet cues."""
 
+import argparse
 import json
 import subprocess as sp
 
 import numpy as np
 from scipy.io import wavfile
 from scipy.signal import correlate
-from timeline import BUILD, CUTS, HD, MOBILE
+from timeline import BUILD, CUTS, FOLEY, FOLEY_HD, FOLEY_MOBILE, HD, MOBILE
 
 
 def read(*args):
@@ -51,10 +52,26 @@ def verify(path, width, height, reference, drop):
     return samples
 
 
-rate, mix = wavfile.read(BUILD / "mix.wav")
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--foley", action="store_true", help="Check the water-drop Foley edition")
+foley = parser.parse_args().foley
+folder, full, small = (FOLEY, FOLEY_HD, FOLEY_MOBILE) if foley else (BUILD, HD, MOBILE)
+rate, mix = wavfile.read(folder / "mix.wav")
 assert rate == 48000 and mix.shape == (rate * 60, 2)
 assert np.count_nonzero(mix[:64000]) == 0
 _, original = wavfile.read("../assets/drop.wav")
-hd = verify(HD, 1920, 1080, mix, original)
-mobile = verify(MOBILE, 1280, 720, mix, original)
+hd = verify(full, 1920, 1080, mix, original)
+mobile = verify(small, 1280, 720, mix, original)
 assert np.array_equal(hd, mobile), "The two editions should share the same audio"
+
+
+if foley:
+    # After the waterline the guide fish travels across frame. The near
+    # and far bells each sound twice on opposite sides of the greenway.
+    fx_rate, fx = wavfile.read(FOLEY / "fx.wav")
+    assert fx_rate == rate and fx.shape == mix.shape and np.isfinite(fx).all()
+    for start, channel in [(15.49, 0), (24.28, 1), (37.63, 0), (37.863, 0), (39.38, 1), (39.57, 1)]:
+        hit = fx[round(rate * start) : round(rate * (start + 0.065))]
+        assert rms_db(hit) > -42, f"Missing Foley at {start} s"
+        assert rms_db(hit[:, channel]) > rms_db(hit[:, 1 - channel]), f"Reversed pan at {start} s"
+    print("Foley cues checked on the fish path and both bicycles")

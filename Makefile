@@ -78,3 +78,19 @@ qiandao-verify: qiandao-sound
 .PHONY: qiandao-cover
 qiandao-cover: $(QDRAW) $(QDIR)/cover.py | outputs
 	$(QPY) ../$(QDIR)/cover.py
+
+.PHONY: qiandao-foley-sound qiandao-foley qiandao-foley-remux qiandao-foley-verify
+
+$(QBUILD)/foley/mix.wav: $(QBUILD)/mix.wav $(QDIR)/foley.py assets/qiandao-rhythm.json
+	$(QPY) ../$(QDIR)/foley.py
+
+qiandao-foley-sound: $(QBUILD)/foley/mix.wav
+
+qiandao-foley: $(QCLIPS) qiandao-foley-sound | outputs
+	$(QPY) ../$(QDIR)/export.py --foley
+
+qiandao-foley-remux: qiandao-foley-sound | outputs
+	$(QPY) ../$(QDIR)/export.py --remux
+
+qiandao-foley-verify: qiandao-foley-sound
+	cd build && PYTHONPATH=../$(QDIR) $(PYTHON) ../tests/verify_qiandao.py --foley
