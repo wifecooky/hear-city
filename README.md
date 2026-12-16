@@ -1,18 +1,31 @@
-[![听见千岛湖。水面上白鹭飞过红帆，水面下鱼群穿过狮城牌坊。点击查看水滴拟音版](docs/qiandao-banner.jpg)](https://github.com/wifecooky/hear-hangzhou/releases/tag/v1.2.0)
-
-<p align="center">
-  <strong>千岛湖 · 水滴拟音版</strong>　<a href="https://github.com/wifecooky/hear-hangzhou/releases/download/v1.2.0/qiandao-foley-1080p.mp4">1080p 高清</a>　·　<a href="https://github.com/wifecooky/hear-hangzhou/releases/download/v1.2.0/qiandao-foley-720p.mp4">720p 轻量</a><br>
-  <strong>千岛湖 · 清音版</strong>　<a href="https://github.com/wifecooky/hear-hangzhou/releases/download/v1.1.0/qiandao-clear-1080p.mp4">1080p 高清</a>　·　<a href="https://github.com/wifecooky/hear-hangzhou/releases/download/v1.1.0/qiandao-clear-720p.mp4">720p 轻量</a><br>
-  <strong>杭州 · 44 秒</strong>　<a href="https://github.com/wifecooky/hear-hangzhou/releases/download/v1.0.0/hear-hangzhou-water.mp4">一滴水版</a>　·　<a href="https://github.com/wifecooky/hear-hangzhou/releases/download/v1.0.0/hear-hangzhou-voice.mp4">单人旁白版</a>
-</p>
-
 # 听见杭州 · Hear Hangzhou
 
-[听一滴水](assets/drop.wav)，只要 0.85 秒。把它的尾音拉长，再变换音高，就能听到两部动画里熟悉的旋律。
+用一个声音，讲一个地方的故事。杭州和千岛湖从[一滴水](assets/drop.wav)开始，北京从[一声鸽哨](docs/beijing-whistle.wav)开始。三部短片都用代码绘制画面、编排动作和合成音乐。
 
-[音效设计](#水滴拟音版的音效设计)　·　[Prompt](#声音设计-prompt)　·　[本地渲染](#本地渲染)　·　[千岛湖源码](src/qiandao/)　·　[杭州源码](src/)　·　[视频号封面](#视频号封面)　·　[千岛湖横版](docs/qiandao-cover.jpg)　·　[杭州封面](docs/cover.jpg)
+| 作品 | 时长 | 版本与入口 |
+| --- | --- | --- |
+| [听见北京](docs/beijing.md) | 60 秒 | 飞行精修版 · 无旁白 · [1080p · 48 fps](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.3.0/beijing-flight-48fps-1080p.mp4) |
+| [听见千岛湖](docs/qiandao-cover.jpg) | 60 秒 | 水滴拟音版 · [1080p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.2.0/qiandao-foley-1080p.mp4) · [720p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.2.0/qiandao-foley-720p.mp4) |
+| 听见千岛湖 | 60 秒 | 清音版 · [1080p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.1.0/qiandao-clear-1080p.mp4) · [720p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.1.0/qiandao-clear-720p.mp4) |
+| [听见杭州](docs/cover.jpg) | 44 秒 | 1080p · [一滴水版](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.0.0/hear-hangzhou-water.mp4) · [单人旁白版](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.0.0/hear-hangzhou-voice.mp4) |
+
+[本地渲染](#本地渲染)　·　[源码导览](#源码导览)　·　[北京分镜与动作](docs/beijing.md)　·　[千岛湖音效设计](#水滴拟音版的音效设计)　·　[声音设计 Prompt](#声音设计-prompt)　·　[视频号封面](#视频号封面)
+
+## 听见北京 · 一声鸽哨
+
+[![听见北京。月光下，鸽群飞过亮起灯的钟鼓楼。点击查看 48 帧飞行精修版](docs/beijing-cover.jpg)](https://github.com/wifecooky/hear-hangzhou/releases/tag/v1.3.0)
+
+**[下载 48 帧正片 · 1080p · 261.5 MiB](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.3.0/beijing-flight-48fps-1080p.mp4)**　·　[发行说明 v1.3.0](https://github.com/wifecooky/hear-hangzhou/releases/tag/v1.3.0)　·　[SHA-256 校验值](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.3.0/SHA256SUMS)
+
+先听见哨声，再看见鸽影掠过红墙。跟着鸽群越过前门的电车和故宫的屋脊，等什刹海的船灯亮起，回到院里的木栏上。
+
+片尾可以从 **50.75 秒** 看起。鸽子展开尾羽减速，两脚先后抓住木栏，身体随之下沉，最后才把飞羽一层层收回。48 帧版会在两帧之间重新计算翅膀、脚爪和身体的姿态。
+
+[听开场 3 秒的鸽哨](docs/beijing-whistle.wav)　·　[看六张分镜](docs/beijing-scenes.jpg)　·　[北京源码](src/beijing/)　·　[导出正片与动作预览](#北京飞行精修版)
 
 ## 听见千岛湖 · 水下狮城篇
+
+[![听见千岛湖。水面上白鹭飞过红帆，水面下鱼群穿过狮城牌坊。点击查看水滴拟音版](docs/qiandao-banner.jpg)](https://github.com/wifecooky/hear-hangzhou/releases/tag/v1.2.0)
 
 两个版本共用 60 秒画面，均无旁白。每版的 1080p 和 720p 共用一条 48 kHz 立体声音轨。
 
@@ -25,6 +38,9 @@
 
 戴上耳机，可以从第 14 秒听到第 27 秒。镜头沉入水下，旋律的高音慢慢退去。气泡声跟着鱼从左移到右，石牌坊前的钟声向两侧散开。浮出水面时，先听到水花，接着才能听清大坝上方的和声。
 
+<details>
+<summary>展开 60 秒拟音时间表</summary>
+
 | 时间 | 画面 | 声音怎样跟着画面走 |
 | --- | --- | --- |
 | 0–3.33 秒 | 水滴落下 | 开场留白。第 32 帧第一次撞击，约 0.74 秒后，弹起的水珠再次落下 |
@@ -36,6 +52,8 @@
 | 41.33–53.33 秒 | 红帆、白鹭、天屿夕照 | 船浪向右，白鹭向左。只突出有力的下扑，落日时再让晨鸟的短鸣回来 |
 | 53.33–60 秒 | 湖岸亮灯、片名浮现 | 乐声收细，58 秒的水滴落在偏右的位置，回应开场偏左的第一滴水 |
 
+</details>
+
 [拟音与编曲源码](src/qiandao/foley.py)将原有配乐、动作声和新增和声分轨处理。车铃与入水声响起时，配乐会短暂降低。两次水滴之间没有循环的风声或摩擦底噪。发行版实测综合响度为 −17.5 LUFS。
 
 水下牌坊和电站的造型参考了[狮城探访记录](https://www.qdhnews.com.cn/content/content_8394726.html)与[电站实景](https://zjnews.zjol.com.cn/202007/t20200709_12122589_1.shtml)。[1959 年蓄水](https://hznews.hangzhou.com.cn/wghz/content/2019-02/15/content_7146919.htm)的过程用程序生成的地形动画示意。
@@ -44,6 +62,9 @@
 
 这段提示词用于编曲和混音。豆包语音合成只收到了下表中的五组拟声词。
 
+<details>
+<summary>展开完整提示词</summary>
+
 > 让观众闭上眼睛也能听出镜头在哪里。第一滴水碰到湖面前，留一段安静。涟漪向外推开，弦乐般的长音随群岛展开。晨鸟从远处掠过，船头的碎浪从左往右移动。
 >
 > 穿过水面时，把高音收起来，留下短促的气泡。让一条鱼带着这串声音游进狮城。牌坊显现，气泡渐远，一声低沉的钟鸣在石巷里多停一会儿。重新浮出水面时，先听见近处的水花，再让大坝的低音和远山的和声展开。
@@ -51,6 +72,8 @@
 > 回到湖岸，先让近处的车铃响两声，再让远处的骑手回应。红帆升起时展开全片最宽的一句旋律。白鹭迎面掠过，只突出几次有力的振翅。夕照里重现清晨的鸟鸣。最后收掉乐声，让月光下的一圈涟漪回应开头。
 >
 > 全片只用同一滴水作为发声素材。保留声音之间的空隙。不要朗读、哼唱、循环风声、连续水声或持续高频沙沙声。
+
+</details>
 
 #### 豆包拟声词与参数
 
@@ -123,9 +146,11 @@
 
 ## 本地渲染
 
-两部动画的正片均为 24 帧 / 秒，采用 H.264 视频和 AAC 立体声。仓库内包含渲染所需的字体与声音素材，装好依赖后可离线渲染。下载成片请用上方的 MP4 链接。
+三部片都可以离线渲染，正片使用 H.264 视频和 AAC 立体声。杭州、千岛湖为 24 fps，北京另有 48 fps 版。成片保存在 `outputs/`，分镜和中间音轨保存在 `build/`。
 
-在 macOS Apple Silicon、Python 3.12、Clang 和 FFmpeg 9.0.2 上验证。需要 C++17 编译器、Make、FFmpeg 和 ffprobe，FFmpeg 需包含 `libx264`、`libx264rgb` 与 AAC 编码器。建议留出至少 4 GB 可用空间。
+[北京](#北京飞行精修版)　·　[千岛湖水滴拟音版](#千岛湖水滴拟音版)　·　[千岛湖清音版](#千岛湖清音版)　·　[杭州](#杭州精修版)
+
+在 macOS Apple Silicon、Python 3.12、Clang 和 FFmpeg 9.0.2 上验证。需要 C++17 编译器、Make、FFmpeg 和 ffprobe，FFmpeg 需包含 `libx264`、`libx264rgb` 与 AAC 编码器。建议留出至少 4 GB 可用空间。已有源码时，从仓库根目录创建虚拟环境即可。
 
 ```sh
 git clone https://github.com/wifecooky/hear-hangzhou.git
@@ -134,6 +159,21 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
+
+### 北京飞行精修版
+
+先看分镜，再生成整片。只想检查动作时，运行 `make beijing-check` 即可。
+
+```sh
+make beijing-preview
+make -j 4 beijing
+make beijing-verify
+```
+
+- `make beijing-preview` 生成 13 张关键帧和片名封面。只要封面可运行 `make beijing-cover`。
+- `make -j 4 beijing` 生成三份 60 秒正片、14 秒行走预览、12 秒飞行与收翅预览和封面。只需一种帧率时，选 `make -j 4 beijing-24` 或 `make -j 4 beijing-48`。
+- `make beijing-sound` 单独合成配乐、鸽哨、环境拟音和总混音，保存在 `build/beijing/audio/`。
+- `make beijing-verify` 在完整导出后运行，检查动作和五份视频，核对三份正片的音轨。详见[北京篇制作说明](docs/beijing.md)。
 
 ### 千岛湖水滴拟音版
 
@@ -188,12 +228,18 @@ make verify
 - `make -j 4 render` 在 `outputs/` 导出 `听见杭州-一滴水版-精修.mp4` 和 `听见杭州-单人旁白版-精修.mp4`。
 - `make verify` 解码两版各 1,056 帧，检查音画时长、采样率、首次落水时间、音轨相关性、异常黑帧和停帧。抽帧总览在 `build/verify/`。
 
-两部片都会复用 `build/` 中未改动的分镜。内存紧张时可把 `-j 4` 改成 `-j 2`。编译器、字体和编码器会影响本地生成的文件，发行页的 SHA-256 用于核对直接下载的 MP4。
+三部片都会复用 `build/` 中未改动的分镜。内存紧张时可把 `-j 4` 改成 `-j 2`。编译器、字体和编码器会影响本地生成的文件，发行页的 SHA-256 用于核对直接下载的 MP4。
 
 ## 源码导览
 
+[杭州与共享绘图代码](src/)　·　[千岛湖](src/qiandao/)　·　[北京](src/beijing/)　·　[验证脚本](tests/)
+
 | 想调整 | 源码入口 |
 | --- | --- |
+| 北京的 13 个镜头与两种帧率 | [timeline.py](src/beijing/timeline.py)、[render.py](src/beijing/render.py) 和 [export.py](src/beijing/export.py) |
+| 前门、太和殿和桥上的行人 | [walk.py](src/beijing/walk.py) 中的 `foot`、`pose` 和 `figure` |
+| 鸽群飞行、翼尖和归巢收翅 | [pigeon.py](src/beijing/pigeon.py)、[wing.py](src/beijing/wing.py) 和 [arrival.py](src/beijing/arrival.py) |
+| 北京的配乐、鸽哨与环境拟音 | [orchestra.py](src/beijing/orchestra.py)、[foley.py](src/beijing/foley.py) 和 [mix.py](src/beijing/mix.py) |
 | 千岛湖的鱼群、牌坊、水电站和骑行 | [scenes.py](src/qiandao/scenes.py) 中的 `guide`、`arch`、`headworks` 和 `cyclist` |
 | 群岛地形与蓄水过程 | [terrain.cpp](src/qiandao/terrain.cpp) 和 [reservoir.cpp](src/qiandao/reservoir.cpp) |
 | 千岛湖的切点、水线和树干转场 | [timeline.py](src/qiandao/timeline.py)、[render.py](src/qiandao/render.py) 和 [transitions.cpp](src/qiandao/transitions.cpp) |

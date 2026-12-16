@@ -94,3 +94,8 @@ qiandao-foley-remux: qiandao-foley-sound | outputs
 
 qiandao-foley-verify: qiandao-foley-sound
 	cd build && PYTHONPATH=../$(QDIR) $(PYTHON) ../tests/verify_qiandao.py --foley
+
+# Keep the other films independent of Beijing's shot list.
+ifneq ($(filter beijing% build/beijing/%,$(MAKECMDGOALS)),)
+include src/beijing/targets.mk
+endif
