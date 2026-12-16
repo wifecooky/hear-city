@@ -216,7 +216,7 @@ def shade(t, near=False):
                 oval(x, y, 1.8, 3.6, "e6261a")
 
 
-def traveller(t):
+def traveller(t, paper=True):
     # Back view. The shoes alternate on a wet lane as the skirt follows.
     wave = sin(t * tau - 0.98)
     shift = 5.6 * wave
@@ -295,7 +295,12 @@ def traveller(t):
         line(32, -241, 32 + w * 4, -216, "fbd78a", 1.38)
         dot(32 + w * 4, -216, 3, "fff4dc")
         with move(-58, -395):
-            shade(t)
+            if paper:
+                shade(t)
+            else:
+                with move(rot=-6 + 2.5 * sin(t * 2.1)):
+                    line(0, 0, 5, 177, "70341a", 6)
+                    line(2, 0, 7, 176, "fbcc67", 1.25)
 
 
 def lantern(x, y, z, t, lit=True):
@@ -416,7 +421,7 @@ def planters(x, y, z, t):
                 )
 
 
-def lane(t):
+def lane(t, paper=True):
     rect(0, 0, 1600, 900, vert(0, 723, "508c96", "d7e9cb", "f7d9a3", "668984"))
     f.rangeart(147, 311, 94, "7c9e92", "d6dcc2", 0.79, x=-143, w=2100, h=642)
     q = RNG(527)
@@ -485,7 +490,7 @@ def lane(t):
     oval(x, y + 6, 87 * z, 11, "132029", 0.7, 0, 5)
     glow(x, y + 105, 137, "153441", 0.6, 1.38)
     with move(x, y + 4, z):
-        traveller(t)
+        traveller(t, paper)
     for j in range(8):
         p = t - 0.156 - j * 0.5
         if 0 < p < 0.65:

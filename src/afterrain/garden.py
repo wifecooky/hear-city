@@ -84,7 +84,7 @@ def field(first, last):
                 )
 
 
-def ridge(t):
+def ridge(t, picker=f.picker):
     sky(t, ("458e9d", "f8efb9", "ffefb5", "f2de89"), 1264 - 11 * t, 163, 73)
     ridges(
         t,
@@ -103,7 +103,7 @@ def ridge(t):
     with move(xx, yy):
         field(0, 3, w=2442, h=1120)
         for j, x in enumerate([447, 726, 1054, 1723, 1945]):
-            f.picker(
+            picker(
                 x,
                 rise(x, 3) - 4,
                 0.55 + 0.13 * sin(j),
@@ -114,7 +114,7 @@ def ridge(t):
             )
         field(3, 5, w=2442, h=1120)
         for j, x in enumerate([391, 746, 1672, 2021]):
-            f.picker(
+            picker(
                 x,
                 rise(x, 5) - 4,
                 0.97 + 0.083 * sin(j),
@@ -125,7 +125,7 @@ def ridge(t):
             )
         field(5, 7, w=2442, h=1120)
         x = 1210
-        f.picker(x, rise(x, 7) - 11, 1.93, t + 0.4, "cd4e31", 1, 0.21)
+        picker(x, rise(x, 7) - 11, 1.93, t + 0.4, "cd4e31", 1, 0.21)
         field(7, 10, w=2442, h=1120)
         q = RNG(32)
         for j in range(85):

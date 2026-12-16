@@ -140,20 +140,26 @@ def flight(t):
             f.egret(ph, strength, bank)
 
 
-def tide(t):
-    # Break from water level to the stadium on the last heavy downbeat.
+def tide(t, stadium_view=None, aligned=False):
+    if stadium_view is None:
+        stadium_view = t >= 3.75
+    # When following the egret, both waterfronts share one moving sun.
+    h = smooth((t + 0.45) / 5.39)
+    sun_x = (834 + 8*t)*(1-h) + (517-21*(t-3.75))*h
+    sun_y = (137-12*t)*(1-h) + (238+24*(t-3.75))*h
+    size = 85 + 28*smooth(t / 2.46)
     q = RNG(541)
-    if t < 3.75:
-        x = 1150 - t * 32
-        sky(t, ("395d85", "e28767", "ffbc6b", "ffe99e"), x, 132 + t * 24, 112)
+    if not stadium_view:
+        x = sun_x if aligned else 1150 - t * 32
+        sky(t, ("395d85", "e28767", "ffbc6b", "ffe99e"), x, sun_y if aligned else 132 + t * 24, size if aligned else 112)
         ridges(t, [(291, 64, "846674", "f6b76e")])
         f.farcity(196, "80535a", x=-210 - t * 61, y=133, w=2100, h=279, z=0.92)
         glow(x, 229, 481, "ffab56", 0.6)
         Y = 379
     else:
         u = t - 3.75
-        x = 517 - 21 * u
-        sky(t, ("404780", "e2826c", "ffd88a", "ed6b41"), x, 238 + 24 * u, 113)
+        x = sun_x if aligned else 517 - 21 * u
+        sky(t, ("404780", "e2826c", "ffd88a", "ed6b41"), x, sun_y if aligned else 238 + 24 * u, size if aligned else 113)
         f.farcity(42, "835665", x=-249 - 18 * u, y=215, w=2090, h=279, z=1.1)
         south(x=-199 - 107 * u, y=-2 - 5 * u, w=2250, h=520, z=0.951 + 0.01 * u)
         glow(x, 286, 481, "ff9946", 0.48)
@@ -162,7 +168,7 @@ def tide(t):
     rect(0, Y, 1600, 932 - Y, vert(Y, 911, "f5a053", "34888b", "034765"))
     f.water(Y, t, x, 0.92, 0.57, 0, 0.87)
     shimmer(t, Y, x, 271, 135)
-    if t < 3.75:
+    if not stadium_view:
         k = smooth(t / 3.71)
         f.surgewave(t * 0.87, Y + 40 + 189 * k, 0.274 + 0.286 * k, 0)
         f.surgewave(t * 1.24, Y + 109 + 228 * k, 0.491 + 0.56 * k, 1)

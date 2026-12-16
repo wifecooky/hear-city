@@ -221,9 +221,14 @@ def moonpath(d):
     return 841 + 8 * d + 12.31 * v, 158 - 3 * d - 3.08 * v, 105 - 1.61 * v
 
 
-def pools(t):
+def pools(t, align=False):
     # A sideways tracking move lets three rings of lanterns enter in succession.
     sx, sy, r = moonpath(t - 4.5)
+    if align:
+        u = smooth((t - 0.12)/3.47)
+        sx = 634 + (805 + 8*t - 634)*u
+        sy = (176.5 - 5*t)*(1-u) + (171.5-3*t)*u
+        r = 68 + 37*u
     sky(t, ("07152e", "1c4064", "536888", "f3a879"), sx, sy, r, True)
     ridges(
         t,
@@ -525,10 +530,14 @@ def snow(t):
                 f.walker(850, 1, t, 1, 38.3, 0.16, "rose", "d53021")
         rail(1, w=2130, h=1068)
     plum(x=-138 - t * 66, y=-78 - t * 15, w=802, h=527, z=1.22)
+    flakes(t)
+    caption(t, 5.5, "断桥残雪", 1)
+
+
+def flakes(t):
     q = RNG(422)
     for j in range(628):
         z = q.uniform(0.33, 1.58)
         x = (q.uniform(-100, 1730) - t * 38 * z + 26 * sin(j + t * z)) % 1672 - 36
         y = (q.uniform(-43, 987) + t * 107 * z) % 980 - 41
         dot(x, y, z * z * 1.74, "fffefa", q.uniform(0.41, 0.97), 0, z * 1.47 if z > 1.39 else 0)
-    caption(t, 5.5, "断桥残雪", 1)

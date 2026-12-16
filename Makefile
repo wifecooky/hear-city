@@ -100,6 +100,10 @@ ifneq ($(filter beijing% build/beijing/%,$(MAKECMDGOALS)),)
 include src/beijing/targets.mk
 endif
 
-ifneq ($(filter afterrain% build/afterrain/%,$(MAKECMDGOALS)),)
+ifneq ($(filter afterrain% build/afterrain/% silkcut% build/silkcut/%,$(MAKECMDGOALS)),)
 include src/afterrain/targets.mk
+endif
+
+ifneq ($(filter silkcut% build/silkcut/%,$(MAKECMDGOALS)),)
+include src/silkcut/targets.mk
 endif

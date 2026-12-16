@@ -1,32 +1,43 @@
 # 听见杭州 · Hear Hangzhou
 
-用一个声音，讲一个地方的故事。杭州和千岛湖从[一滴水](assets/drop.wav)开始，北京从[一声鸽哨](docs/beijing-whistle.wav)开始。四部短片的画面、动作与音乐都由代码生成。
+用一个声音，讲一个地方的故事。杭州和千岛湖从[一滴水](assets/drop.wav)开始，北京从[一声鸽哨](docs/beijing-whistle.wav)开始。用代码画出人物和山水，按镜头制作拟音。《最忆是杭州》另有两首由 Suno 生成的配乐。
 
 | 作品 | 时长 | 版本与入口 |
 | --- | --- | --- |
-| [最忆是杭州](src/afterrain/) | 72 秒 | 水声精修版 · 48 fps · [1080p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.4.1/hangzhou-water-48fps-1080p.mp4) · [720p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.4.1/hangzhou-water-48fps-720p.mp4) |
+| [最忆是杭州](src/silkcut/) | 72 秒 | Suno 双配乐 · 48 fps · [A · 1080p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.5.0/hangzhou-suno-a-48fps-1080p.mp4) · [B · 1080p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.5.0/hangzhou-suno-b-48fps-1080p.mp4) · [轻量版与配乐说明](#最忆是杭州--四季篇) |
 | [听见北京](docs/beijing.md) | 60 秒 | 飞行精修版 · 无旁白 · [1080p · 48 fps](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.3.0/beijing-flight-48fps-1080p.mp4) |
 | [听见千岛湖](docs/qiandao-cover.jpg) | 60 秒 | 水滴拟音版 · [1080p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.2.0/qiandao-foley-1080p.mp4) · [720p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.2.0/qiandao-foley-720p.mp4) |
 | 听见千岛湖 | 60 秒 | 清音版 · [1080p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.1.0/qiandao-clear-1080p.mp4) · [720p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.1.0/qiandao-clear-720p.mp4) |
 | [听见杭州](docs/cover.jpg) | 44 秒 | 1080p · [一滴水版](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.0.0/hear-hangzhou-water.mp4) · [单人旁白版](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.0.0/hear-hangzhou-voice.mp4) |
 
-[本地渲染](#本地渲染)　·　[源码导览](#源码导览)　·　[杭州四季分镜与配乐](src/afterrain/README.md)　·　[北京分镜与动作](docs/beijing.md)　·　[千岛湖音效设计](#水滴拟音版的音效设计)　·　[声音设计 Prompt](#声音设计-prompt)　·　[视频号封面](#视频号封面)
+[本地渲染](#本地渲染)　·　[源码导览](#源码导览)　·　[杭州四季分镜与配乐](src/silkcut/README.md)　·　[北京分镜与动作](docs/beijing.md)　·　[千岛湖音效设计](#水滴拟音版的音效设计)　·　[声音设计 Prompt](#声音设计-prompt)　·　[视频号封面](#视频号封面)
 
 ## 最忆是杭州 · 四季篇
 
-[![最忆是杭州。柳枝下，一艘手划船经过荷花，晨光照亮远处的雷峰塔。点击查看水声精修版](docs/afterrain-cover.jpg)](https://github.com/wifecooky/hear-hangzhou/releases/tag/v1.4.1)
+[![晨光照亮西湖与远处的雷峰塔，点击查看两版成片](docs/afterrain-cover.jpg)](https://github.com/wifecooky/hear-hangzhou/releases/tag/v1.5.0)
 
-**水声精修版 · 72 秒 · 48 fps · 无笛声、无旁白**
+春天，小河直街的石板路映着雨光。一把红伞从画面下方升起来，伞沿微微抬起，露出孩子的脚步。等这把伞再出现，断桥已经落了雪。
 
-[先听首尾 12.75 秒](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.4.1/hangzhou-water-preview.mp4)　·　[下载 1080p · 260.1 MiB](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.4.1/hangzhou-water-48fps-1080p.mp4)　·　[下载 720p · 45.4 MiB](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.4.1/hangzhou-water-48fps-720p.mp4)　·　[SHA-256](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.4.1/SHA256SUMS)
+**72 秒 · 48 fps · 无旁白**。A、B 使用相同的画面和拟音。可以从 21.5 秒的龙井注水、44 秒的钱塘潮和 55 秒的雪景，对照听两首曲子的收放。
 
-春雨里，小河直街上撑开一把红伞。等它再次出现，断桥已经落了雪。中间隔着一杯龙井、一池夏荷，还有白居易笔下的桂子和潮头。
+| 配乐 | 听点 | 高清 | 轻量 |
+| --- | --- | --- | --- |
+| [A · 拨弦](https://suno.com/song/0a293f08-bf89-4684-aedb-05d688975629) | 拨弦跟着脚步走，片尾留给钢琴 | [A · 1080p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.5.0/hangzhou-suno-a-48fps-1080p.mp4) | [A · 720p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.5.0/hangzhou-suno-a-48fps-720p.mp4) |
+| [B · 弦乐](https://suno.com/song/07941419-24e6-4e42-9912-195aa8446b9e) | 弦乐从茶山推向潮头，下雪时放轻 | [B · 1080p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.5.0/hangzhou-suno-b-48fps-1080p.mp4) | [B · 720p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.5.0/hangzhou-suno-b-48fps-720p.mp4) |
 
-清晨，第一道水纹刚刚展开，钢琴就接了进来。回到月下的西湖，听得见两次轻轻划桨。最后一圈涟漪散开，琴声也慢慢消失。
+两首配乐由 Suno Free 生成，成片供个人非商业欣赏。商业宣传需另行取得音乐授权或换曲。详见 [Suno 免费方案说明](https://help.suno.com/en/articles/9601601)和[服务条款](https://suno.com/terms)。
 
-[v1.4.1](https://github.com/wifecooky/hear-hangzhou/releases/tag/v1.4.1) 沿用 [v1.4.0 无笛版](https://github.com/wifecooky/hear-hangzhou/releases/tag/v1.4.0) 的画面。两版只在首尾的西湖段落调整声音，保留了从春雨到钱塘潮的节奏。
+[分镜与声音](src/silkcut/README.md)　·　[本地生成](#最忆是杭州双配乐版)　·　[SHA-256](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.5.0/SHA256SUMS)　·　[历史版本](https://github.com/wifecooky/hear-hangzhou/releases/tag/v1.4.1)
 
-[九帧预览](docs/afterrain-scenes.jpg)　·　[分镜与声音时间表](src/afterrain/README.md)　·　[水声源码](src/afterrain/quiet_lake.py)　·　[配乐源码](src/afterrain/score.py)　·　[本地生成](#最忆是杭州水声精修版)
+### Suno 配乐 Prompt
+
+两首曲子来自同一次生成。Suno Advanced 模式，模型 v6-mini，标题《最忆是杭州 · 四季》，时长 1 分 12 秒。歌词留空，Weirdness 和 Style Influence 均为 50，关闭 Max Mode 和 Personalize。以下是提交到 Styles 的原文。
+
+```text
+Instrumental only, original 72-second acoustic score for a joyful four-season journey through Hangzhou. Luminous G major, Chinese pentatonic melody, a lilting 6/8 boat rhythm, human rubato. Start immediately with a memorable rising four-note D G A B motif on soft upright piano, answered by delicate silk-string pipa and a few pearly yangqin notes. At 6s, playful pizzicato cello and violins skip with the footsteps. Open to sunlit hills at 16s. Thin out to two quiet notes at 21s for tea. At 25s the strings carry a lyrical, expansive summer melody. Take a breath at 38s. One exhilarating orchestral crest from 44 to 55s with live skin drums and sweeping bowed strings. A clean pause as snow falls at 55s. Slower solo piano reprise with warm cello, resolve by 69s and let the room decay. Natural wood, intimate real players. No voices, singing, choir, flutes, dizi, synths, electronic beats, trailer hits, sound effects or field recordings.
+```
+
+生成结果会有差异。两首原曲保留原速，由 [audition.py](src/silkcut/audition.py) 随画面调整音量，给脚步、注茶和潮水留出空间。[制作记录](src/silkcut/Suno试听.md)列出了实际曲长和混音步骤。
 
 ## 听见北京 · 一声鸽哨
 
@@ -163,9 +174,9 @@
 
 ## 本地渲染
 
-四部片都可以离线渲染，正片使用 H.264 视频和 AAC 立体声。《最忆是杭州》为 48 fps，《听见北京》支持 24 和 48 fps，《听见杭州》和《听见千岛湖》为 24 fps。成片保存在 `outputs/`，分镜和中间音轨保存在 `build/`。
+画面可在本地渲染。正片使用 H.264 视频和 AAC 立体声。《最忆是杭州》为 48 fps，《听见北京》支持 24 和 48 fps，《听见杭州》和《听见千岛湖》为 24 fps。成片保存在 `outputs/`，分镜和中间音轨保存在 `build/`。
 
-[最忆是杭州](#最忆是杭州水声精修版)　·　[北京](#北京飞行精修版)　·　[千岛湖水滴拟音版](#千岛湖水滴拟音版)　·　[千岛湖清音版](#千岛湖清音版)　·　[杭州](#杭州精修版)
+[最忆是杭州](#最忆是杭州双配乐版)　·　[北京](#北京飞行精修版)　·　[千岛湖水滴拟音版](#千岛湖水滴拟音版)　·　[千岛湖清音版](#千岛湖清音版)　·　[杭州](#杭州精修版)
 
 在 macOS Apple Silicon、Python 3.12、Clang 和 FFmpeg 9.0.2 上验证。需要 C++17 编译器、Make、FFmpeg 和 ffprobe，FFmpeg 需包含 `libx264`、`libx264rgb` 与 AAC 编码器。建议留出至少 4 GB 可用空间。已有源码时，从仓库根目录创建虚拟环境即可。
 
@@ -176,6 +187,19 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
+
+### 最忆是杭州双配乐版
+
+先准备两段有权使用的原曲，分别保存为 `build/silkcut/suno/A.m4a`、`build/silkcut/suno/B.m4a`。本地混音程序读取 72 至 73 秒的音频，不会向 Suno 发起生成请求。仓库未附独立原曲。第一次制作拟音时需联网用 curl 下载 [CC0 乐器采样](src/silkcut/README.md#录音来源)。
+
+```sh
+make -j 4 silkcut-picture
+make silkcut-audio
+make silkcut-mux
+make silkcut-verify
+```
+
+没有 Suno 音频时，可直接运行 `make -j 4 silkcut-chamber`，生成同一画面搭配本地编曲的完整影片。只看转场可运行 `make silkcut-proof`。
 
 ### 最忆是杭州水声精修版
 
@@ -263,11 +287,13 @@ make verify
 
 ## 源码导览
 
-[杭州四季篇](src/afterrain/)　·　[听见杭州与共享绘图代码](src/)　·　[千岛湖](src/qiandao/)　·　[北京](src/beijing/)　·　[验证脚本](tests/)
+[杭州四季篇](src/silkcut/)　·　[水声精修版](src/afterrain/)　·　[听见杭州与共享绘图代码](src/)　·　[千岛湖](src/qiandao/)　·　[北京](src/beijing/)　·　[验证脚本](tests/)
 
 | 想调整 | 源码入口 |
 | --- | --- |
-| 《最忆是杭州》的 15 个镜头、转场与导出 | [edit.py](src/afterrain/edit.py)、[render.py](src/afterrain/render.py) 和 [export.py](src/afterrain/export.py) |
+| 《最忆是杭州》双配乐版的 16 个镜头、红伞和采茶动作 | [picture.py](src/silkcut/picture.py)、[parasol.py](src/silkcut/parasol.py)、[harvest.py](src/silkcut/harvest.py) 和 [flow.cpp](src/silkcut/flow.cpp) |
+| 双配乐版的音效、混音与检查 | [effects.py](src/silkcut/effects.py)、[audition.py](src/silkcut/audition.py) 和 [verify.py](src/silkcut/verify.py) |
+| 水声精修版的 15 个镜头、转场与导出 | [edit.py](src/afterrain/edit.py)、[render.py](src/afterrain/render.py) 和 [export.py](src/afterrain/export.py) |
 | 西湖月色、雨巷红伞、夏荷锦鲤与钱塘烟花 | [lake.py](src/afterrain/lake.py)、[canal.py](src/afterrain/canal.py)、[garden.py](src/afterrain/garden.py) 和 [river.py](src/afterrain/river.py) |
 | 西湖桨声、首尾水波与试听片段 | [quiet_lake.py](src/afterrain/quiet_lake.py) 中的 `blade`、`lake` 和 `preview` |
 | 无笛版的钢琴、短弦、拟音与混音 | [score.py](src/afterrain/score.py) 中的 `felt`、`silk_pair`、`foley` 和 `mix` |

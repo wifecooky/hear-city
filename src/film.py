@@ -1394,21 +1394,21 @@ def tapered(a, b, r1, r2, c, shine=None, shade=None):
             )
 
 
-def sleeve(a, b, c, color, far=False):
+def sleeve(a, b, c, color, far=False, cuff=5.25):
     mid = mix(color, "162c28", 0.15 if far else 0.05)
     lit = mix(color, "ffd57a", 0.37)
     deep = mix(color, "251519", 0.52)
     tapered(a, b, 12.4, 10.9, mid, lit, deep)
     # tailored, tapered cuffs over an ivory undershirt
     p = between(b, c, 0.52)
-    tapered(b, c, 9.3, 5.25, "ebc783" if far else "f9dda9", "fff2c8", "b68e63")
+    tapered(b, c, 9.3, cuff, "ebc783" if far else "f9dda9", "fff2c8", "b68e63")
     tapered(b, p, 11.3, 9.6, mid, lit, deep)
     with move(*p, rot=angleof(b, c)):
         poly([(-8, -10), (4, -10), (5, 10), (-7, 10)], mid)
         poly([(-0.8, -10), (5.5, 0, -0.8, 10)], "ffc36d", 1, 2.3)
         poly([(-4, -10), (0.6, 0, -4, 10)], "ffe3a4", 1, 0.92)
         poly([(-13, -7), (-10, 0, -18, 7)], deep, 0.93, 1.85)
-    with move(*c, rot=angleof(b, c)):
+    with move(*c, sy=(cuff + 0.5) / 5.75, rot=angleof(b, c)):
         poly([(-5, -5.4), (-3, 0, -5, 5.4)], "b47744", 1, 1.2)
         poly([(-8, -5.6), (-6, 0, -8, 5.6)], "fff9d1", 1, 1.2)
 
@@ -1643,11 +1643,51 @@ def picker_head(x, y, t, tilt, sash):
             bamboo_hat()
 
 
+def picker_body(c, lean, down, t, tilt):
+    c0 = mix(c, "1d2635", 0.44)
+    lit = mix(c, "ffc374", 0.35)
+    poly([(-44, -19), (-19, -12, 15, 3), (16, 65), (-59, 65)], "18483c")
+    with move(-56 + lean * 0.37, -49 + down * 0.44, 1, 1, 8 + lean * 0.38):
+        basket(0, 6, 0.9)
+        poly([(-31, -29), (-9, -21, 28, -30)], "fae29c", 0.7, 2)
+    with move(lean * 0.7, down, 1, 1, 1.5 + lean * 0.3):
+        garment = path(
+            [
+                (-54, 52),
+                (-43, -26, -35, -84, -6, -94),
+                (15, -101, 31, -83, 38, -72),
+                (44, -50, 30, -43, 28, -38),
+                (21, -27, 23, 8, 32, 42),
+            ]
+        )
+        draw(garment, lin(-41, -45, 32, -73, c0, c, lit))
+        with clip(garment):
+            poly([(-29, -40), (-18, -5, 8, -12, 30, -11)], c0, 0.5, 6)
+            poly([(-11, -78), (5, -33, 13, -29, 39, -29)], c0, 0.47, 8)
+            poly([(-22, -10), (-15, -19, -6, -25)], lit, 0.62, 1.92)
+            poly([(-41, -54), (-26, -79, -32, -83, -1, -94)], "ffdb85", 0.37, 10)
+            poly([(12, -92), (39, -45, 2, -43, -16, -13)], "f8cb72", 1, 2.8)
+            for j in range(3):
+                line(24 - j * 3, -64 + 9 * j, 33 - j * 3, -63 + 9 * j, "ffdb9a", 1.94)
+            poly([(-44, 4), (-3, 12, 36, 5)], "113533", 1, 17)
+            poly([(-44, -2), (-3, 6, 36, -1)], "f8ab4c", 1, 2)
+        poly(
+            [(-15, -89), (-24, -103, 10, -101, 18, -96), (32, -83), (22, -61), (-13, -83)], "fce9b9"
+        )
+        poly([(-14, -89), (-3, -86, 11, -69, 19, -68)], "e39159", 1, 3.2)
+        poly([(-63, -77), (-20, -99, -1, -96, 5, -79), (17, -47, -14, -20, -28, -8)], "583925", 1, 9)
+        poly(
+            [(-63, -78), (-20, -99, -1, -95, 5, -79), (16, -46, -16, -20, -29, -8)], "eabe70", 1, 6.8
+        )
+        poly(
+            [(-63, -78), (-20, -99, -1, -95, 5, -79), (16, -46, -16, -20, -29, -8)], "b1753a", 1, 1.2
+        )
+    picker_head(13 + lean, -108 + down, t, tilt, lit)
+
+
 def picker(x, y, z, t, c="c64829", flip=1, offset=0):
     # Two different tips on a branch. Both are visible until picked.
     with move(x, y, z * flip, z):
-        c0 = mix(c, "1d2635", 0.44)
-        lit = mix(c, "ffc374", 0.35)
         q = clamp((t + offset) / 2.5, 0, 1.9999)
         n = int(q)
         q -= n
@@ -1693,43 +1733,7 @@ def picker(x, y, z, t, c="c64829", flip=1, offset=0):
         far = (24 + lean, -82 + down)
         e2 = elbow(far, plus(palm, -3, 5), 44, 37)
         sleeve(far, e2, plus(palm, -3, 5), mix(c, "533125", 0.31), True)
-        poly([(-44, -19), (-19, -12, 15, 3), (16, 65), (-59, 65)], "18483c")
-        with move(-56 + lean * 0.37, -49 + down * 0.44, 1, 1, 8 + lean * 0.38):
-            basket(0, 6, 0.9)
-            poly([(-31, -29), (-9, -21, 28, -30)], "fae29c", 0.7, 2)
-        with move(lean * 0.7, down, 1, 1, 1.5 + lean * 0.3):
-            garment = path(
-                [
-                    (-54, 52),
-                    (-43, -26, -35, -84, -6, -94),
-                    (15, -101, 31, -83, 38, -72),
-                    (44, -50, 30, -43, 28, -38),
-                    (21, -27, 23, 8, 32, 42),
-                ]
-            )
-            draw(garment, lin(-41, -45, 32, -73, c0, c, lit))
-            with clip(garment):
-                poly([(-29, -40), (-18, -5, 8, -12, 30, -11)], c0, 0.5, 6)
-                poly([(-11, -78), (5, -33, 13, -29, 39, -29)], c0, 0.47, 8)
-                poly([(-22, -10), (-15, -19, -6, -25)], lit, 0.62, 1.92)
-                poly([(-41, -54), (-26, -79, -32, -83, -1, -94)], "ffdb85", 0.37, 10)
-                poly([(12, -92), (39, -45, 2, -43, -16, -13)], "f8cb72", 1, 2.8)
-                for j in range(3):
-                    line(24 - j * 3, -64 + 9 * j, 33 - j * 3, -63 + 9 * j, "ffdb9a", 1.94)
-                poly([(-44, 4), (-3, 12, 36, 5)], "113533", 1, 17)
-                poly([(-44, -2), (-3, 6, 36, -1)], "f8ab4c", 1, 2)
-            poly(
-                [(-15, -89), (-24, -103, 10, -101, 18, -96), (32, -83), (22, -61), (-13, -83)], "fce9b9"
-            )
-            poly([(-14, -89), (-3, -86, 11, -69, 19, -68)], "e39159", 1, 3.2)
-            poly([(-63, -77), (-20, -99, -1, -96, 5, -79), (17, -47, -14, -20, -28, -8)], "583925", 1, 9)
-            poly(
-                [(-63, -78), (-20, -99, -1, -95, 5, -79), (16, -46, -16, -20, -29, -8)], "eabe70", 1, 6.8
-            )
-            poly(
-                [(-63, -78), (-20, -99, -1, -95, 5, -79), (16, -46, -16, -20, -29, -8)], "b1753a", 1, 1.2
-            )
-        picker_head(13 + lean, -108 + down, t, 11 + 5 * active - 3 * lift * (1 - home), lit)
+        picker_body(c, lean, down, t, 11 + 5 * active - 3 * lift * (1 - home))
         # spurs with a visible leaf pair and a springy stem under the pinching fingers
         for k, tip in enumerate(stems):
             xx, yy = tip
