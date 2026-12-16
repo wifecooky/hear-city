@@ -11,6 +11,7 @@ import numpy as np
 
 from media import FF, RATE, guard, local, meter, pcm, picture, video_hash
 from story import load
+from continuity import inspect_file
 
 
 def inspect(path, fps=None, seconds=None):
@@ -90,6 +91,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("video", type=Path)
     p.add_argument("--other", type=Path)
+    p.add_argument("--tracks", type=Path, help="检查与这份母片对应的逐帧轨迹")
     p.add_argument("--project", type=Path)
     p.add_argument("--fps", type=int)
     p.add_argument("--seconds", type=str)
@@ -102,6 +104,11 @@ def main():
         a.seconds, a.fps = plan["duration"], plan["fps"]
     rows = [inspect(f, a.fps, a.seconds) for f in [a.video, a.other] if f]
     result = {"movies": rows}
+    result["continuity"] = (
+        inspect_file(a.tracks, rows[0]["fps"], rows[0]["frames"])
+        if a.tracks
+        else {"status": "not_sampled", "note": "未提供轨迹，未检查运动和转场几何"}
+    )
     if a.other:
         result["comparison"] = compare(*rows)
     output = json.dumps(result, ensure_ascii=False, indent=2)

@@ -1,0 +1,373 @@
+{
+  "city": "苏州",
+  "title": "听见苏州",
+  "motif": "一声木橹，船从早晨摇进扇面下的留白",
+  "experience": "走一段平江路，去拙政园看荷。给自己画把绢扇，回到河边等一条船入画。",
+  "duration": 66,
+  "fps": 48,
+  "music": "Suzhou in summer. Joyful, intimate, acoustic Jiangnan chamber miniature, lilting 6/8, dotted quarter 84 bpm, G major pentatonic. Real close pipa and mellow sanxian trade a playful three note rising call with felt piano, small string quartet. Warm wood, expressive human phrasing, clear air between notes. No flute, sad solos, synth pads, pop beat, drums or epic trailer swells",
+  "shots": [
+    {
+      "id": "window",
+      "seconds": 5,
+      "beat": "闻橹",
+      "view": "木窗推开，素绢扇搁在窗边。桥下先传来一声橹响。",
+      "sound": "木橹轻转，窗闩滑动",
+      "cut": "沿着窗外的河面往前推",
+      "cue": "Two spaced pipa plucks, a breath, a soft answer",
+      "events": [
+        {
+          "file": "scull0.wav",
+          "at": 0.16,
+          "db": -6.5,
+          "pan": -0.026,
+          "speed": 0.92
+        },
+        {
+          "file": "bolt.wav",
+          "at": 0.58,
+          "db": -2,
+          "pan": -0.29,
+          "speed": 1
+        },
+        {
+          "file": "window.wav",
+          "at": 1.02,
+          "db": -4,
+          "pan": -0.33,
+          "speed": 1
+        },
+        {
+          "file": "scull1.wav",
+          "at": 2.77,
+          "pan": -0.04,
+          "db": -16.2,
+          "speed": 0.89
+        }
+      ]
+    },
+    {
+      "id": "canal",
+      "seconds": 6,
+      "beat": "见船",
+      "view": "平江河上，船头那盏橘红小灯从石桥下探出来。",
+      "sound": "橹轴转动，水声贴近",
+      "cut": "跟着船头向右移",
+      "cue": "A skipping sanxian pulse joins under the melody",
+      "events": [
+        {
+          "file": "scull2.wav",
+          "at": 0.38,
+          "db": -8.2,
+          "pan": -0.07,
+          "speed": 1
+        },
+        {
+          "file": "scull1.wav",
+          "at": 3.02,
+          "db": -6.7,
+          "pan": 0.03,
+          "speed": 0.96
+        },
+        {
+          "file": "scull0.wav",
+          "at": 5.33,
+          "db": -6.5,
+          "pan": 0.24,
+          "speed": 0.96
+        },
+        {
+          "file": "step.wav",
+          "at": 5.91,
+          "db": -6.6,
+          "pan": -0.35,
+          "speed": 1
+        }
+      ]
+    },
+    {
+      "id": "walk",
+      "seconds": 6,
+      "beat": "带走一把白扇",
+      "view": "姑娘沿平江路走，扇上的橘色流苏跟着脚步荡。",
+      "sound": "石板路上几声轻履",
+      "cut": "扇面抬起，圆框相合",
+      "cue": "",
+      "events": [
+        {
+          "file": "step.wav",
+          "at": 0.51,
+          "db": -6.07,
+          "pan": -0.282,
+          "speed": 0.97
+        },
+        {
+          "file": "step.wav",
+          "at": 1.11,
+          "db": -5.54,
+          "pan": -0.214,
+          "speed": 1.06
+        },
+        {
+          "file": "step.wav",
+          "at": 1.71,
+          "db": -5.01,
+          "pan": -0.146,
+          "speed": 0.95
+        },
+        {
+          "file": "step.wav",
+          "at": 2.31,
+          "db": -4.48,
+          "pan": -0.078,
+          "speed": 1.1
+        },
+        {
+          "file": "step.wav",
+          "at": 2.91,
+          "db": -3.95,
+          "pan": -0.01,
+          "speed": 0.96
+        },
+        {
+          "file": "step.wav",
+          "at": 3.51,
+          "db": -3.42,
+          "pan": 0.058,
+          "speed": 0.94
+        },
+        {
+          "file": "bead.wav",
+          "at": 1.23,
+          "db": -5,
+          "pan": -0.06,
+          "speed": 1
+        },
+        {
+          "file": "silk.wav",
+          "at": 3.38,
+          "db": -1,
+          "pan": 0.16,
+          "speed": 0.88
+        },
+        {
+          "file": "bead.wav",
+          "at": 4.63,
+          "db": -2,
+          "pan": 0.26,
+          "speed": 1
+        },
+        {
+          "file": "scull2.wav",
+          "at": 1.97,
+          "pan": 0.39,
+          "db": -15.8,
+          "speed": 0.95
+        }
+      ]
+    },
+    {
+      "id": "circle",
+      "seconds": 6,
+      "beat": "一扇一园",
+      "view": "素绢的圆边恰好合上园门。穿过去，荷塘铺开。",
+      "sound": "竹叶间两声鸟鸣",
+      "cut": "从门洞入画，视线降到水边",
+      "cue": "Light interlocking pizzicato opens into luminous bowed strings",
+      "events": [
+        {
+          "file": "garden.wav",
+          "at": -0.5,
+          "db": -4,
+          "pan": 0.09,
+          "speed": 0.87
+        },
+        {
+          "file": "garden.wav",
+          "at": 4.57,
+          "db": -6,
+          "pan": -0.36,
+          "speed": 1.15
+        }
+      ]
+    },
+    {
+      "id": "pond",
+      "seconds": 7,
+      "beat": "荷风",
+      "view": "拙政园，近处的荷叶渐次让开，水上露出一座亭子。",
+      "sound": "水边一声轻点",
+      "cut": "沿着花梗靠近一朵荷花",
+      "cue": "",
+      "events": [
+        {
+          "file": "pond.wav",
+          "at": 1.97,
+          "db": -3,
+          "pan": 0.17,
+          "speed": 1
+        },
+        {
+          "file": "pond.wav",
+          "at": 5.82,
+          "db": -5,
+          "pan": -0.13,
+          "speed": 0.83
+        }
+      ]
+    },
+    {
+      "id": "wing",
+      "seconds": 5,
+      "beat": "一点朱红",
+      "view": "红蜻蜓落在荷尖，翅膀慢慢收稳。花瓣变成一笔胭脂。",
+      "sound": "翅尖一颤，鸟鸣渐远",
+      "cut": "定住同一朵荷，转入绢面",
+      "cue": "Leave a pocket of quiet, solo piano and one plucked reply",
+      "events": [
+        {
+          "file": "wings.wav",
+          "at": 1.24,
+          "db": 1,
+          "pan": -0.035,
+          "speed": 0.94
+        },
+        {
+          "file": "garden.wav",
+          "at": 2.55,
+          "db": -8.3,
+          "pan": -0.31,
+          "speed": 1.06
+        }
+      ]
+    },
+    {
+      "id": "paint",
+      "seconds": 7,
+      "beat": "落笔",
+      "view": "绢扇上有了荷花，再添石桥。桥下，笔尖停住了。",
+      "sound": "笔锋贴绢，搁笔",
+      "cut": "镜头退远，露出扇柄",
+      "cue": "",
+      "events": [
+        {
+          "file": "ink.wav",
+          "at": 0,
+          "db": -3,
+          "pan": -0.16,
+          "speed": 1.62
+        },
+        {
+          "file": "ink.wav",
+          "at": 1.95,
+          "db": -1.8,
+          "pan": -0.28,
+          "speed": 0.8
+        },
+        {
+          "file": "ink.wav",
+          "at": 3.21,
+          "db": -0.55,
+          "pan": 0.18,
+          "speed": 0.72
+        },
+        {
+          "file": "rest.wav",
+          "at": 6.65,
+          "db": 0,
+          "pan": 0.29,
+          "speed": 0.9
+        }
+      ]
+    },
+    {
+      "id": "lift",
+      "seconds": 7,
+      "beat": "留白",
+      "view": "傍晚又回到那扇窗前。扇子举起来，画里的桥对上河上的桥。",
+      "sound": "扇坠轻碰，远处橹声又起",
+      "cut": "桥拱对齐，扇面往下落",
+      "cue": "The opening call returns, brighter, flowing counterpoint",
+      "events": [
+        {
+          "file": "silk.wav",
+          "at": 0.35,
+          "db": 0,
+          "pan": 0.12,
+          "speed": 0.75
+        },
+        {
+          "file": "bead.wav",
+          "at": 2.97,
+          "db": -4,
+          "pan": 0.02,
+          "speed": 0.93
+        },
+        {
+          "file": "scull0.wav",
+          "at": 5.07,
+          "db": -11.4,
+          "pan": -0.035,
+          "speed": 0.96
+        },
+        {
+          "file": "silk.wav",
+          "at": 6.53,
+          "db": -1,
+          "pan": 0.065,
+          "speed": 0.61
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "seconds": 8,
+      "beat": "补上一条船",
+      "view": "扇子放下，那盏小灯亮了。早晨的船摇进留白处。",
+      "sound": "先听到，再见到船",
+      "cut": "让船摇过桥心，慢慢放宽",
+      "cue": "One warm string crest as the lantern boat appears",
+      "events": [
+        {
+          "file": "scull1.wav",
+          "at": 0.71,
+          "db": -9,
+          "pan": -0.055,
+          "speed": 0.85
+        },
+        {
+          "file": "scull0.wav",
+          "at": 5.97,
+          "db": -6.6,
+          "pan": -0.05,
+          "speed": 0.96
+        }
+      ]
+    },
+    {
+      "id": "afterglow",
+      "seconds": 9,
+      "beat": "听见苏州",
+      "view": "船在桥外转出侧面，一窗接一窗的灯火落进水里。",
+      "sound": "两声远橹，余音自然消失",
+      "cut": "片名落在暮色里，留足尾奏",
+      "cue": "Quiet pipa reprise, a complete soft cadence by 62s, four seconds of natural decay",
+      "events": [
+        {
+          "file": "scull2.wav",
+          "at": 0.59,
+          "db": -8.4,
+          "pan": 0.01,
+          "speed": 1.01
+        },
+        {
+          "file": "scull1.wav",
+          "at": 3.24,
+          "db": -11,
+          "pan": 0.11,
+          "speed": 0.92
+        }
+      ]
+    }
+  ]
+}

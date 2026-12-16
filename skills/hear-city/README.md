@@ -12,6 +12,7 @@
 
 - [技能说明](SKILL.md)与[导演笔记](references/directing.md)
 - [安装依赖、跑示例和使用脚本](references/commands.md)
+- [动作与转场检查](references/commands.md#动作与转场检查)支持朝向、接触点和匹配转场的逐帧核对，可以导出原速、半速片段。
 - [景德镇分镜](examples/film.json)与[示范绘图代码](examples/porcelain.py)
 
 **移到另一台电脑**

@@ -111,3 +111,7 @@ endif
 ifneq ($(filter lake48% build/lake48/%,$(MAKECMDGOALS)),)
 include src/lake48/targets.mk
 endif
+
+ifneq ($(filter suzhou% build/suzhou/%,$(MAKECMDGOALS)),)
+include src/suzhou/targets.mk
+endif

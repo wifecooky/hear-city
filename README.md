@@ -1,11 +1,12 @@
 # 听见杭州 · Hear Hangzhou
 
-用一个声音，讲一个地方的故事。从杭州的[一滴水](assets/drop.wav)到北京的[一声鸽哨](docs/beijing-whistle.wav)，用代码画出人物和山水，按镜头制作拟音。《听见千岛湖》月夜精修版和《最忆是杭州》四季篇各有两首 Suno 配乐。
+从杭州的[一滴水](assets/drop.wav)、北京的[一声鸽哨](docs/beijing-whistle.wav)，到苏州平江河上的一声木橹。这里收录「听见一座城」系列动画、绘制每一帧的代码，以及独立制作的拟音和配乐说明。
 
-**制作下一座城市**　[hear-city 使用方法](#hear-city-使用方法)　·　[下载 Skill ZIP](https://github.com/wifecooky/hear-hangzhou/releases/download/hear-city-v1.0.0/hear-city-v1.0.0.zip)　·　[查看脚本](skills/hear-city/scripts/)
+**制作下一座城市**　[hear-city 使用方法](#hear-city-使用方法)　·　[下载 Skill ZIP](https://github.com/wifecooky/hear-hangzhou/releases/download/hear-city-v1.1.0/hear-city-v1.1.0.zip)　·　[查看脚本](skills/hear-city/scripts/)
 
 | 作品 | 时长 | 版本与入口 |
 | --- | --- | --- |
+| [听见苏州 · 行舟入画](#听见苏州--行舟入画) | 66 秒 | 无旁白 · 48 fps · [前 22 秒](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.7.0/suzhou-fan-suno-48fps-preview.mp4) · [1080p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.7.0/suzhou-fan-suno-48fps-1080p.mp4) · [720p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.7.0/suzhou-fan-suno-48fps-720p.mp4) · [源码](src/suzhou/) |
 | [听见千岛湖 · 月夜精修](src/lake48/) | 65 秒 | Suno 双配乐 · 48 fps · [A · 1080p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.6.0/qiandao-moonlight-suno-a-48fps-1080p.mp4) · [B · 1080p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.6.0/qiandao-moonlight-suno-b-48fps-1080p.mp4) · [片尾预览与轻量版](#听见千岛湖--月夜精修) |
 | [最忆是杭州](src/silkcut/) | 72 秒 | Suno 双配乐 · 48 fps · [A · 1080p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.5.0/hangzhou-suno-a-48fps-1080p.mp4) · [B · 1080p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.5.0/hangzhou-suno-b-48fps-1080p.mp4) · [轻量版与配乐说明](#最忆是杭州--四季篇) |
 | [听见北京](docs/beijing.md) | 60 秒 | 飞行精修版 · 无旁白 · [1080p · 48 fps](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.3.0/beijing-flight-48fps-1080p.mp4) |
@@ -13,7 +14,36 @@
 | 听见千岛湖 | 60 秒 | 清音版 · [1080p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.1.0/qiandao-clear-1080p.mp4) · [720p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.1.0/qiandao-clear-720p.mp4) |
 | [听见杭州](docs/cover.jpg) | 44 秒 | 1080p · [一滴水版](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.0.0/hear-hangzhou-water.mp4) · [单人旁白版](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.0.0/hear-hangzhou-voice.mp4) |
 
-[本地渲染](#本地渲染)　·　[源码导览](#源码导览)　·　[千岛湖配乐 Prompt](#千岛湖配乐-prompt)　·　[杭州四季分镜与配乐](src/silkcut/README.md)　·　[北京分镜与动作](docs/beijing.md)　·　[千岛湖音效设计](#水滴拟音版的音效设计)　·　[声音设计 Prompt](#声音设计-prompt)　·　[视频号封面](#视频号封面)
+[本地渲染](#本地渲染)　·　[源码导览](#源码导览)　·　[苏州配乐 Prompt](#苏州配乐-prompt)　·　[千岛湖配乐 Prompt](#千岛湖配乐-prompt)　·　[杭州四季分镜与配乐](src/silkcut/README.md)　·　[北京分镜与动作](docs/beijing.md)　·　[千岛湖音效设计](#水滴拟音版的音效设计)　·　[声音设计 Prompt](#声音设计-prompt)　·　[视频号封面](#视频号封面)
+
+## 听见苏州 · 行舟入画
+
+[![听见苏州。灯火映在平江河上，摇橹船从石桥下驶向窗前。点击查看视频下载](docs/suzhou.jpg)](https://github.com/wifecooky/hear-hangzhou/releases/tag/v1.7.0)
+
+清晨推开木窗，船头一盏橘红的小灯从桥下露出来。姑娘沿平江路走，举起一把素绢扇。荷塘先映在扇上，扇沿渐渐接成园林的圆窗。傍晚，她在扇上画下石桥，唯独空出桥下那片水。扇子放低，早晨的船正好摇进画里。
+
+**66 秒 · 48 fps · 3,168 帧 · 无旁白**　[看开场与扇窗转场 · 22 秒](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.7.0/suzhou-fan-suno-48fps-preview.mp4)　·　[1080p 全片](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.7.0/suzhou-fan-suno-48fps-1080p.mp4)　·　[720p 全片](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.7.0/suzhou-fan-suno-48fps-720p.mp4)　·　[校验值](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.7.0/SHA256SUMS)
+
+| 时间 | 留意画面和声音 | 源码 |
+| --- | --- | --- |
+| 0–11 秒 | 船在窗缝里由远及近，过桥后转出侧面。水纹从橹叶下散开。 | [航线与投影](src/suzhou/course.py) · [船身和船夫](src/suzhou/skiff.py) · [水面](src/suzhou/canal.cpp) |
+| 11–22 秒 | 脚步收住，手腕带起扇子。园内的鸟声先到，镜头沿着同一个圆心推入。 | [步态与握扇](src/suzhou/walk.py) · [圆窗](src/suzhou/aperture.py) |
+| 22–42 秒 | 红蜻蜓落到荷尖，荷花接到绢面。音乐让出一小段空隙，听得见笔锋。 | [园林](src/suzhou/garden_detail.py) · [场景与画扇](src/suzhou/art.py) |
+| 42–66 秒 | 画中的桥拱对上窗外的石桥。沿岸亮灯，橹声再响。 | [民居与灯影](src/suzhou/banks.py) · [36 个拟音事件](src/suzhou/film.json) |
+
+[分镜与生成源码](src/suzhou/)　·　[本地生成](#苏州行舟入画版)　·　[动作与转场检查](#检查动作与转场)
+
+### 苏州配乐 Prompt
+
+配乐《听见苏州 · 一扇姑苏》由 **Suno** 生成，使用 Advanced、v6-mini，Lyrics 留空。成片选用同次生成的[第二首](https://suno.com/song/22094ac3-1d75-4df2-8d6c-7712f4119e8a)。以下保留 [Styles 实际提交原文](src/suzhou/suno-styles.txt)。
+
+```text
+Original 66-second instrumental documentary score. Suzhou in summer. Joyful, intimate, acoustic Jiangnan chamber miniature, lilting 6/8, dotted quarter 84 bpm, G major pentatonic. Real close pipa and mellow sanxian trade a playful three note rising call with felt piano, small string quartet. Warm wood, expressive human phrasing, clear air between notes. No flute, sad solos, synth pads, pop beat, drums or epic trailer swells. 0.00s Two spaced pipa plucks, a breath, a soft answer. 5.00s A skipping sanxian pulse joins under the melody. 17.00s Light interlocking pizzicato opens into luminous bowed strings. 30.00s Leave a pocket of quiet, solo piano and one plucked reply. 42.00s The opening call returns, brighter, flowing counterpoint. 49.00s One warm string crest as the lantern boat appears. 57.00s Quiet pipa reprise, a complete soft cadence by 62s, four seconds of natural decay. Leave room for separately recorded effects. No voices, choir, narration, sound effects or field recordings.
+```
+
+[配乐剪辑](src/suzhou/arrange.py)从 97.8 秒原曲保留两段，原速、原调。画面第 2.49 秒起接入原曲 0–30.18 秒。第 35.68 秒从原曲 68.56 秒接到曲终，给荷尖上的蜻蜓和落笔声留出安静的几秒。重新生成的旋律和长度可能不同。
+
+本片使用 Suno Free 配乐，供个人非商业欣赏。仓库保留提示词、剪辑和混音程序，独立原曲未随源码分发。参见 [Suno 免费方案说明](https://help.suno.com/en/articles/9601601)和[服务条款](https://suno.com/terms)。
 
 ## 听见千岛湖 · 月夜精修
 
@@ -212,11 +242,11 @@ Instrumental only, original 72-second acoustic score for a joyful four-season jo
 
 ## hear-city 使用方法
 
-[hear-city](skills/hear-city/) 把杭州的红伞、北京的鸽哨和千岛湖的月升整理成一套无旁白文旅片制作方法。先选一种当地声音，想清楚游客看完会想去做什么，再安排每一镜的动作、声音和转场。
+[hear-city](skills/hear-city/) 把杭州的红伞、北京的鸽哨、千岛湖的月升和苏州的绢扇整理成一套无旁白文旅片制作方法。先选一种当地声音，想清楚游客看完会想去做什么，再安排每一镜的动作、声音和转场。
 
 ### 在 Codex 中使用
 
-1. 下载 [hear-city v1.0.0 独立安装包](https://github.com/wifecooky/hear-hangzhou/releases/download/hear-city-v1.0.0/hear-city-v1.0.0.zip)，解压后把整个 `hear-city` 文件夹放进 `~/.agents/skills/`。已有仓库时也可以直接复制 [skills/hear-city](skills/hear-city/) 目录。
+1. 下载 [hear-city v1.1.0 独立安装包](https://github.com/wifecooky/hear-hangzhou/releases/download/hear-city-v1.1.0/hear-city-v1.1.0.zip)，解压后把整个 `hear-city` 文件夹放进 `~/.agents/skills/`。已有仓库时也可以直接复制 [skills/hear-city](skills/hear-city/) 目录。
 2. 确认入口为 `~/.agents/skills/hear-city/SKILL.md`。在 Codex 新会话里输入 `$hear-city`，带上城市、声音和希望先看到的内容。只做故事策划可以直接开始，渲染前按[执行手册](skills/hear-city/references/commands.md#环境与示例)准备依赖。
 
 > 用 $hear-city 做《听见苏州》。清晨有人推开木窗，桥洞里传来第一声桨响。让观众看完想坐一次早船。先给我看开头和结尾怎样呼应，再做有声分镜，先别渲染正片。
@@ -269,11 +299,23 @@ python "$S/render.py" board "$P" --fonts "$PWD/assets/fonts"
 
 正式画面需要为新城市绘制场景，可参考 [porcelain.py](skills/hear-city/examples/porcelain.py)。按[导演与审片笔记](skills/hear-city/references/directing.md)细化表演和转场，再按[执行手册](skills/hear-city/references/commands.md#画面封面与音效)制作拟音、合成 A/B 配乐、校验成片和打包视频号素材。脚本只在本地处理文件，Suno 生成和视频号发布需另行操作。
 
+### 检查动作与转场
+
+[hear-city v1.1.0](https://github.com/wifecooky/hear-hangzhou/releases/tag/hear-city-v1.1.0) 新增 [continuity.py](skills/hear-city/scripts/continuity.py)。有逐帧轨迹时，检查前进方向、接触点、显隐、转场中心和尺度。只有 MP4 时，校验报告会把轨迹检查标成 `not_sampled`，仍需观看画面确认遮挡与动作。详见[采样格式、命令和阈值](skills/hear-city/references/commands.md#动作与转场检查)。
+
+以苏州为例，旧版本的船身始终横着，街景退完后园景才出现。[轨迹脚本](src/suzhou/tracks.py)保留了这两组旧参数供回归测试。在仓库根目录运行以下命令，可以对照旧版和新版，再看关键镜头的原速、半速片段。
+
+```sh
+make suzhou-check
+python skills/hear-city/scripts/continuity.py src/suzhou --tracks build/suzhou/previous.json
+make -j 4 suzhou-review
+```
+
 ## 本地渲染
 
-画面可在本地渲染。正片使用 H.264 视频和 AAC 立体声。《听见千岛湖》月夜精修版和《最忆是杭州》为 48 fps，《听见北京》支持 24 和 48 fps，《听见杭州》和千岛湖水下狮城篇为 24 fps。成片保存在 `outputs/`，分镜和中间音轨保存在 `build/`。
+画面可在本地渲染。正片使用 H.264 视频和 AAC 立体声。《听见苏州》、《听见千岛湖》月夜精修版和《最忆是杭州》为 48 fps，《听见北京》支持 24 和 48 fps，《听见杭州》和千岛湖水下狮城篇为 24 fps。成片保存在 `outputs/`，分镜和中间音轨保存在 `build/`。
 
-[千岛湖月夜精修版](#千岛湖月夜精修版)　·　[最忆是杭州](#最忆是杭州双配乐版)　·　[北京](#北京飞行精修版)　·　[千岛湖水滴拟音版](#千岛湖水滴拟音版)　·　[千岛湖清音版](#千岛湖清音版)　·　[杭州](#杭州精修版)
+[苏州行舟入画版](#苏州行舟入画版)　·　[千岛湖月夜精修版](#千岛湖月夜精修版)　·　[最忆是杭州](#最忆是杭州双配乐版)　·　[北京](#北京飞行精修版)　·　[千岛湖水滴拟音版](#千岛湖水滴拟音版)　·　[千岛湖清音版](#千岛湖清音版)　·　[杭州](#杭州精修版)
 
 在 macOS Apple Silicon、Python 3.12、Clang 和 FFmpeg 9.0.2 上验证。需要 C++17 编译器、Make、FFmpeg 和 ffprobe，FFmpeg 需包含 `libx264`、`libx264rgb` 与 AAC 编码器。建议留出至少 4 GB 可用空间。已有源码时，从仓库根目录创建虚拟环境即可。
 
@@ -284,6 +326,16 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
+
+### 苏州行舟入画版
+
+```sh
+make suzhou-proof        # 先检查 8 个关键画面
+make -j 4 suzhou         # 渲染画面和 36 个拟音事件，有本地配乐时一并混音
+make suzhou-verify       # 检查帧数、时间戳、音轨和动作轨迹
+```
+
+成片写入 `outputs/听见苏州-行舟入画/`。没有原曲时可离线生成 1080p 独立拟音版。已有可使用的 97.8 秒原曲时，放在 `build/suzhou/Suno-B.m4a`。也可用 `make suzhou SUZHOU_SCORE=/path/to/score.wav` 换成自备的 66 秒配乐。详见[苏州制作说明](src/suzhou/README.md)。
 
 ### 千岛湖月夜精修版
 
@@ -395,11 +447,12 @@ make verify
 
 ## 源码导览
 
-[千岛湖月夜精修版](src/lake48/)　·　[杭州四季篇](src/silkcut/)　·　[水声精修版](src/afterrain/)　·　[听见杭州与共享绘图代码](src/)　·　[千岛湖水下狮城篇](src/qiandao/)　·　[北京](src/beijing/)　·　[验证脚本](tests/)
+[苏州行舟入画版](src/suzhou/)　·　[千岛湖月夜精修版](src/lake48/)　·　[杭州四季篇](src/silkcut/)　·　[水声精修版](src/afterrain/)　·　[听见杭州与共享绘图代码](src/)　·　[千岛湖水下狮城篇](src/qiandao/)　·　[北京](src/beijing/)　·　[验证脚本](tests/)
 
 | 想调整 | 源码入口 |
 | --- | --- |
 | 新城市的分镜、画面、音轨与交付 | [hear-city 技能说明](skills/hear-city/SKILL.md)、[脚本](skills/hear-city/scripts/) 和 [测试](skills/hear-city/tests/) |
+| 苏州的船、扇窗、倒影与拟音 | [航线](src/suzhou/course.py) · [扇窗](src/suzhou/aperture.py) · [水面](src/suzhou/canal.cpp) · [拟音](src/suzhou/foley.py) · [配乐剪辑](src/suzhou/arrange.py) |
 | 千岛湖月夜精修版的 12 段画面、白鹭与红帆 | [render.py](src/lake48/render.py) 和 [crossing.py](src/lake48/crossing.py) |
 | 天屿大桥的日落、月升、灯影和游船返航 | [evening.py](src/lake48/evening.py) |
 | 千岛湖的独立拟音、双配乐混音与钢琴尾奏 | [sound.py](src/lake48/sound.py) 和 [suno.py](src/lake48/suno.py) |
@@ -426,6 +479,8 @@ make verify
 | 地名、题字、字幕与成片编码 | [finish.py](src/finish.py) 中的 `places`、`typ`、`captions` 和 `encode` |
 
 ## 声音与字体
+
+苏州水声底材节选自 AugustSandberg 的 [Kayaking in calm weather](https://freesound.org/people/AugustSandberg/sounds/509323/)（CC0）。[水声片段](assets/suzhou/water.wav)与合成的木轴声分开制作，详见[采样与拟音](src/suzhou/README.md#采样与拟音)。
 
 单人旁白使用 `zh-CN-XiaoxiaoNeural` 合成。仓库包含渲染所需的十段单声道 WAV。若想试录新台词，可另行安装 `edge-tts` 后运行 `python src/record.py`。这一步会将 [lines.txt](assets/voice/lines.txt) 中的台词发送给在线语音服务，试听文件保存在 `build/voice-takes/`，不会覆盖原录音。
 
