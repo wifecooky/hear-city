@@ -1,15 +1,28 @@
 # 听见杭州 · Hear Hangzhou
 
-用一个声音，讲一个地方的故事。杭州和千岛湖从[一滴水](assets/drop.wav)开始，北京从[一声鸽哨](docs/beijing-whistle.wav)开始。三部短片都用代码绘制画面、编排动作和合成音乐。
+用一个声音，讲一个地方的故事。杭州和千岛湖从[一滴水](assets/drop.wav)开始，北京从[一声鸽哨](docs/beijing-whistle.wav)开始。四部短片的画面、动作与音乐都由代码生成。
 
 | 作品 | 时长 | 版本与入口 |
 | --- | --- | --- |
+| [最忆是杭州](src/afterrain/) | 72 秒 | 四季篇 · 无笛版 · 48 fps · [1080p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.4.0/hangzhou-seasons-48fps-1080p.mp4) · [720p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.4.0/hangzhou-seasons-48fps-720p.mp4) |
 | [听见北京](docs/beijing.md) | 60 秒 | 飞行精修版 · 无旁白 · [1080p · 48 fps](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.3.0/beijing-flight-48fps-1080p.mp4) |
 | [听见千岛湖](docs/qiandao-cover.jpg) | 60 秒 | 水滴拟音版 · [1080p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.2.0/qiandao-foley-1080p.mp4) · [720p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.2.0/qiandao-foley-720p.mp4) |
 | 听见千岛湖 | 60 秒 | 清音版 · [1080p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.1.0/qiandao-clear-1080p.mp4) · [720p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.1.0/qiandao-clear-720p.mp4) |
 | [听见杭州](docs/cover.jpg) | 44 秒 | 1080p · [一滴水版](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.0.0/hear-hangzhou-water.mp4) · [单人旁白版](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.0.0/hear-hangzhou-voice.mp4) |
 
-[本地渲染](#本地渲染)　·　[源码导览](#源码导览)　·　[北京分镜与动作](docs/beijing.md)　·　[千岛湖音效设计](#水滴拟音版的音效设计)　·　[声音设计 Prompt](#声音设计-prompt)　·　[视频号封面](#视频号封面)
+[本地渲染](#本地渲染)　·　[源码导览](#源码导览)　·　[杭州四季分镜与配乐](src/afterrain/README.md)　·　[北京分镜与动作](docs/beijing.md)　·　[千岛湖音效设计](#水滴拟音版的音效设计)　·　[声音设计 Prompt](#声音设计-prompt)　·　[视频号封面](#视频号封面)
+
+## 最忆是杭州 · 四季篇
+
+[![最忆是杭州。柳枝下，一艘手划船经过荷花，晨光照亮远处的雷峰塔。点击查看无笛版](docs/afterrain-cover.jpg)](https://github.com/wifecooky/hear-hangzhou/releases/tag/v1.4.0)
+
+**无笛版 · 72 秒 · 48 fps · 无旁白**　[下载 1080p · 260.1 MiB](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.4.0/hangzhou-seasons-48fps-1080p.mp4)　·　[下载 720p · 45.4 MiB](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.4.0/hangzhou-seasons-48fps-720p.mp4)　·　[SHA-256](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.4.0/SHA256SUMS)
+
+春雨里，小河直街上撑开一把红伞。等它再次出现，断桥已经落了雪。中间隔着一杯龙井、一池夏荷，还有白居易笔下的桂子和潮头。
+
+从 **第 38 秒** 听起。灵隐的檐铃响过几声，鼓点渐密，片头敲在伞面上的雨点变成了钱塘潮的节奏。第 55 秒，烟花散去，鼓声停在了雪地的第一步之前。
+
+[九帧预览](docs/afterrain-scenes.jpg)　·　[分镜与声音时间表](src/afterrain/README.md)　·　[无笛版配乐源码](src/afterrain/score.py)　·　[本地生成](#最忆是杭州无笛版)　·　[发行说明 v1.4.0](https://github.com/wifecooky/hear-hangzhou/releases/tag/v1.4.0)
 
 ## 听见北京 · 一声鸽哨
 
@@ -117,7 +130,7 @@
 
 一滴水在西湖搭了一程手划船，到龙井村泡开一杯春天。穿过拱宸桥时，它还轻声细语。到了钱塘江，终于忍不住喊了一嗓子。
 
-杭州两版均为 1080p。一滴水版无旁白，单人旁白版由一位女声以水滴的口吻讲述，配有中文字幕。
+《听见杭州》两版均为 1080p。一滴水版无旁白，单人旁白版由一位女声以水滴的口吻讲述，配有中文字幕。
 
 [读十句旁白](assets/voice/lines.txt)　·　[杭州精修版发行页](https://github.com/wifecooky/hear-hangzhou/releases/tag/v1.0.0)　·　[两份 MP4 的 SHA-256 校验值](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.0.0/SHA256SUMS)
 
@@ -140,15 +153,15 @@
 
 千岛湖篇先[分离水滴的共鸣](src/qiandao/drop.py)，再把它写成[旋律与和声](src/qiandao/score.py)。[清音混音](src/qiandao/mix.py)只在画面有动作时点入气泡和车铃，保留水下的回声，去掉了持续的风声与摩擦声。
 
-杭州篇的[音乐脚本](src/music.py)先合成一声 0.85 秒的水滴。把这段声音按不同速度回放，就有了高低不同的音符。取出尾音里的小片段，平滑地交叠，短音就能延展成长音。把水滴起音时的细碎声拉长、叠加，便成了钱塘潮。
+《听见杭州》的[音乐脚本](src/music.py)先合成一声 0.85 秒的水滴。把这段声音按不同速度回放，就有了高低不同的音符。取出尾音里的小片段，平滑地交叠，短音就能延展成长音。把水滴起音时的细碎声拉长、叠加，便成了钱塘潮。
 
 [混音脚本](src/soundmix.py)在同一条配乐上制作两个版本。旁白版会在每句话开始前压低配乐，句子结束后再慢慢恢复。字幕时间也从这十段音频中计算。
 
 ## 本地渲染
 
-三部片都可以离线渲染，正片使用 H.264 视频和 AAC 立体声。杭州、千岛湖为 24 fps，北京另有 48 fps 版。成片保存在 `outputs/`，分镜和中间音轨保存在 `build/`。
+四部片都可以离线渲染，正片使用 H.264 视频和 AAC 立体声。《最忆是杭州》为 48 fps，《听见北京》支持 24 和 48 fps，《听见杭州》和《听见千岛湖》为 24 fps。成片保存在 `outputs/`，分镜和中间音轨保存在 `build/`。
 
-[北京](#北京飞行精修版)　·　[千岛湖水滴拟音版](#千岛湖水滴拟音版)　·　[千岛湖清音版](#千岛湖清音版)　·　[杭州](#杭州精修版)
+[最忆是杭州](#最忆是杭州无笛版)　·　[北京](#北京飞行精修版)　·　[千岛湖水滴拟音版](#千岛湖水滴拟音版)　·　[千岛湖清音版](#千岛湖清音版)　·　[杭州](#杭州精修版)
 
 在 macOS Apple Silicon、Python 3.12、Clang 和 FFmpeg 9.0.2 上验证。需要 C++17 编译器、Make、FFmpeg 和 ffprobe，FFmpeg 需包含 `libx264`、`libx264rgb` 与 AAC 编码器。建议留出至少 4 GB 可用空间。已有源码时，从仓库根目录创建虚拟环境即可。
 
@@ -159,6 +172,20 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
+
+### 最忆是杭州无笛版
+
+先生成 15 张关键帧检查构图，再按每秒 48 帧渲染。只想生成正片时可以跳过第一步。
+
+```sh
+make afterrain-preview
+make -j 4 afterrain
+make afterrain-verify
+```
+
+- `make afterrain` 在 `outputs/` 生成 1080p、720p 两份无笛版 MP4、封面和单独的 M4A 音轨。
+- `make afterrain-sound` 可单独生成钢琴、短弦和鼓组组成的配乐，以及拟音和总混音。三份 WAV 位于 `build/afterrain/audio/`。
+- `make afterrain-verify` 逐帧检查两份成片的 3,456 帧画面和时间戳，并比对两版的 48 kHz 立体声音轨。详见[四季篇制作说明](src/afterrain/README.md)。
 
 ### 北京飞行精修版
 
@@ -228,14 +255,17 @@ make verify
 - `make -j 4 render` 在 `outputs/` 导出 `听见杭州-一滴水版-精修.mp4` 和 `听见杭州-单人旁白版-精修.mp4`。
 - `make verify` 解码两版各 1,056 帧，检查音画时长、采样率、首次落水时间、音轨相关性、异常黑帧和停帧。抽帧总览在 `build/verify/`。
 
-三部片都会复用 `build/` 中未改动的分镜。内存紧张时可把 `-j 4` 改成 `-j 2`。编译器、字体和编码器会影响本地生成的文件，发行页的 SHA-256 用于核对直接下载的 MP4。
+四部片都会复用 `build/` 中未改动的分镜。内存紧张时可把 `-j 4` 改成 `-j 2`。编译器、字体和编码器会影响本地生成的文件，发行页的 SHA-256 用于核对直接下载的 MP4。
 
 ## 源码导览
 
-[杭州与共享绘图代码](src/)　·　[千岛湖](src/qiandao/)　·　[北京](src/beijing/)　·　[验证脚本](tests/)
+[杭州四季篇](src/afterrain/)　·　[听见杭州与共享绘图代码](src/)　·　[千岛湖](src/qiandao/)　·　[北京](src/beijing/)　·　[验证脚本](tests/)
 
 | 想调整 | 源码入口 |
 | --- | --- |
+| 《最忆是杭州》的 15 个镜头、转场与导出 | [edit.py](src/afterrain/edit.py)、[render.py](src/afterrain/render.py) 和 [export.py](src/afterrain/export.py) |
+| 西湖月色、雨巷红伞、夏荷锦鲤与钱塘烟花 | [lake.py](src/afterrain/lake.py)、[canal.py](src/afterrain/canal.py)、[garden.py](src/afterrain/garden.py) 和 [river.py](src/afterrain/river.py) |
+| 无笛版的钢琴、短弦、拟音与混音 | [score.py](src/afterrain/score.py) 中的 `felt`、`silk_pair`、`foley` 和 `mix` |
 | 北京的 13 个镜头与两种帧率 | [timeline.py](src/beijing/timeline.py)、[render.py](src/beijing/render.py) 和 [export.py](src/beijing/export.py) |
 | 前门、太和殿和桥上的行人 | [walk.py](src/beijing/walk.py) 中的 `foot`、`pose` 和 `figure` |
 | 鸽群飞行、翼尖和归巢收翅 | [pigeon.py](src/beijing/pigeon.py)、[wing.py](src/beijing/wing.py) 和 [arrival.py](src/beijing/arrival.py) |

@@ -99,3 +99,7 @@ qiandao-foley-verify: qiandao-foley-sound
 ifneq ($(filter beijing% build/beijing/%,$(MAKECMDGOALS)),)
 include src/beijing/targets.mk
 endif
+
+ifneq ($(filter afterrain% build/afterrain/%,$(MAKECMDGOALS)),)
+include src/afterrain/targets.mk
+endif
