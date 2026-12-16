@@ -7,7 +7,7 @@ SZCLIPS := $(addprefix $(SZB)/s,00.mp4 01.mp4 02.mp4 03.mp4 04.mp4 05.mp4 06.mp4
 SZDRAW := $(addprefix $(SZ)/,art.py aperture.py banks.py course.py garden_detail.py locations.py motion.py skiff.py walk.py water.py film.json) \
           $(addprefix $(SZTOOLS)/,ink.py render.py story.py media.py) $(wildcard assets/fonts/*.ttf assets/fonts/*.otf)
 SZDSP := $(addprefix src/beijing/,synth.py mix.py orchestra.py foley.py timeline.py)
-.PHONY: suzhou suzhou-check suzhou-picture suzhou-audio suzhou-proof suzhou-foley suzhou-verify suzhou-review
+.PHONY: suzhou suzhou-check suzhou-picture suzhou-audio suzhou-proof suzhou-cover suzhou-foley suzhou-verify suzhou-review
 
 $(SZB): | build
 	mkdir -p $@
@@ -22,6 +22,9 @@ suzhou-check: | $(SZB)
 
 suzhou-proof: $(SZB)/ripples.so | suzhou-check
 	$(SZPY) $(SZ)/inspect_frames.py 2.8 9.6 16.37 17.68 23.8 32.24 46.8 61.6
+
+suzhou-cover: $(SZB)/ripples.so | outputs
+	$(SZPY) $(SZ)/cover.py
 
 $(SZB)/s%.mp4: $(SZB)/ripples.so $(SZDRAW) | suzhou-check
 	$(SZPY) $(SZ)/motion.py $*

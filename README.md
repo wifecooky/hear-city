@@ -14,7 +14,7 @@
 | 听见千岛湖 | 60 秒 | 清音版 · [1080p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.1.0/qiandao-clear-1080p.mp4) · [720p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.1.0/qiandao-clear-720p.mp4) |
 | [听见杭州](docs/cover.jpg) | 44 秒 | 1080p · [一滴水版](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.0.0/hear-hangzhou-water.mp4) · [单人旁白版](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.0.0/hear-hangzhou-voice.mp4) |
 
-[本地渲染](#本地渲染)　·　[源码导览](#源码导览)　·　[苏州配乐 Prompt](#苏州配乐-prompt)　·　[千岛湖配乐 Prompt](#千岛湖配乐-prompt)　·　[杭州四季分镜与配乐](src/silkcut/README.md)　·　[北京分镜与动作](docs/beijing.md)　·　[千岛湖音效设计](#水滴拟音版的音效设计)　·　[声音设计 Prompt](#声音设计-prompt)　·　[视频号封面](#视频号封面)
+[本地渲染](#本地渲染)　·　[源码导览](#源码导览)　·　[苏州配乐 Prompt](#苏州配乐-prompt)　·　[千岛湖配乐 Prompt](#千岛湖配乐-prompt)　·　[杭州四季分镜与配乐](src/silkcut/README.md)　·　[北京分镜与动作](docs/beijing.md)　·　[千岛湖音效设计](#水滴拟音版的音效设计)　·　[声音设计 Prompt](#声音设计-prompt)　·　[苏州视频号封面](#苏州视频号封面)　·　[千岛湖视频号封面](#视频号封面)
 
 ## 听见苏州 · 行舟入画
 
@@ -32,6 +32,18 @@
 | 42–66 秒 | 画中的桥拱对上窗外的石桥。沿岸亮灯，橹声再响。 | [民居与灯影](src/suzhou/banks.py) · [36 个拟音事件](src/suzhou/film.json) |
 
 [分镜与生成源码](src/suzhou/)　·　[本地生成](#苏州行舟入画版)　·　[动作与转场检查](#检查动作与转场)
+
+### 苏州视频号封面
+
+<p align="center">
+  <a href="docs/suzhou-channels-3x4.jpg"><img src="docs/suzhou-channels-3x4.jpg" width="33.75%" alt="听见苏州个人主页竖版封面，月亮升上石桥，摇橹船和灯影映在平江河上"></a>
+  <a href="docs/suzhou-channels-4x3.jpg"><img src="docs/suzhou-channels-4x3.jpg" width="60%" alt="听见苏州分享卡片横版封面，柳枝垂在两岸的民居前，摇橹船从桥下驶出"></a>
+</p>
+<p align="center">
+  <a href="docs/suzhou-channels-3x4.jpg">个人主页 · 3∶4 · 1080 × 1440</a>　·　<a href="docs/suzhou-channels-4x3.jpg">分享卡片 · 4∶3 · 1440 × 1080</a>
+</p>
+
+两张封面都取景于片尾的平江河。竖版留出船灯在水里的倒影，横版展开两岸的灯火。点击图片查看原图。按[本地渲染说明](#本地渲染)准备环境后，运行 `make suzhou-cover` 即可用[封面源码](src/suzhou/cover.py)单独生成两张图。
 
 ### 苏州配乐 Prompt
 
@@ -330,6 +342,7 @@ python -m pip install -r requirements.txt
 ### 苏州行舟入画版
 
 ```sh
+make suzhou-cover        # 单独生成视频号主页与分享封面
 make suzhou-proof        # 先检查 8 个关键画面
 make -j 4 suzhou         # 渲染画面和 36 个拟音事件，有本地配乐时一并混音
 make suzhou-verify       # 检查帧数、时间戳、音轨和动作轨迹

@@ -2,7 +2,7 @@
 
 一把素绢扇串起平江河与夏日园林。姑娘画了荷花和石桥，却把桥下的位置空着。她放下扇子，早晨从窗缝里看见的那条船摇进了画里。
 
-[下载正片和 22 秒预览](https://github.com/wifecooky/hear-hangzhou/releases/tag/v1.7.0)　·　[十段分镜与声音时间表](film.json)　·　[配乐 Prompt](../../README.md#苏州配乐-prompt)
+[下载正片和 22 秒预览](https://github.com/wifecooky/hear-hangzhou/releases/tag/v1.7.0)　·　[十段分镜与声音时间表](film.json)　·　[配乐 Prompt](../../README.md#苏州配乐-prompt)　·　[视频号封面](../../README.md#苏州视频号封面)
 
 ![木窗外的晨舟、平江路上的姑娘、扇面与园窗、荷塘、画扇和暮色中的水巷](../../docs/suzhou-scenes.jpg)
 
@@ -29,6 +29,17 @@ make suzhou-verify       # 校验完整影片，将 JSON 报告放在对应的 M
 ```
 
 [构建规则](targets.mk)将中间文件写入 `build/suzhou/`，将成片写入 `outputs/听见苏州-行舟入画/`。只需画面时用 `make -j 4 suzhou-picture`，只听拟音时用 `make suzhou-audio`。即使本地有配乐，`make suzhou-foley` 也会单独生成带画面的拟音版。该分轨保留混音前的电平，整体响度低于含音乐的成片。
+
+## 视频号封面
+
+从仓库根目录运行 `make suzhou-cover`，两张 JPEG 会写入 `outputs/听见苏州-行舟入画/`。无需先渲染正片或准备配乐。
+
+| 用途与原图 | 尺寸 | 构图 |
+| --- | --- | --- |
+| [个人主页](../../docs/suzhou-channels-3x4.jpg) | 1080 × 1440 | 取第 60.38 秒的船位，向上留出题字和月亮，向下保留船影。 |
+| [分享卡片](../../docs/suzhou-channels-4x3.jpg) | 1440 × 1080 | 取第 60.94 秒的船位，拉宽视野，让桥两侧的灯笼和窗格入画。 |
+
+[cover.py](cover.py) 分别设定两张图的取景和题字位置，调用正片的[河街场景](art.py)、[水面倒影](canal.cpp)和[纸纹与暗角](../afterrain/print.cpp)重新绘制。
 
 ## 采样与拟音
 

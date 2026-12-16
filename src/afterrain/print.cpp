@@ -60,13 +60,17 @@ extern "C" void blur(byte4* p, int w, int h,float radius){
         f[0]=val(a.r);f[1]=val(a.g);f[2]=val(a.b);
     }
 }
-extern "C" void tone(byte4* p,int w,int h,int frame,float strength, float fade){
+// Compile each vignette separately to retain the film and cover renderers' rounding.
+template<bool film> void printTone(byte4* p,int w,int h,int frame,float strength,float fade){
     static vector<float> fiber, vignette;
-    if(fiber.size()!=w*h){
+    // Portrait and landscape covers have the same pixel count but different row strides.
+    static int cachedWidth=0, cachedHeight=0;
+    if(cachedWidth!=w || cachedHeight!=h){
+        cachedWidth=w;cachedHeight=h;
         fiber.resize(w*h);vignette.resize(w*h);
         for(int j=0;j<h;j++)for(int i=0;i<w;i++) {
             int k=i+j*w;float x=1600.f*i/w,y=1600.f*j/w;
-            float a=x/800-1,b=y/450-1,s=a*a+b*b;
+            float a=x/800-1,b=(film ? y/450-1 : 2.f*j/h-1),s=a*a+b*b;
             vignette[k]=1.0f-.032f*s*s-.018f*s;
             fiber[k]= (rnd(i,j)-.5f)*10+(noise(x*.078f,y*.075f)-.5f)*5+(noise(x*.32f,y*.24f)-.5f)*9+(noise(x*.017f,y*.02f)-.5f)*5;
         }
@@ -83,4 +87,9 @@ extern "C" void tone(byte4* p,int w,int h,int frame,float strength, float fade){
         f[1]=val((v*(1.056f*f[1]-col+halo.g*(1-f[1]*.00387f))+grain+1.8f)*fade);
         f[2]=val((v*(1.056f*f[2]-col+halo.b*(1-f[2]*.00401f))+grain+3.f-3.f*l)*fade);
     }
+}
+
+extern "C" void tone(byte4* p,int w,int h,int frame,float strength,float fade){
+    if(9*w==16*h) printTone<true>(p,w,h,frame,strength,fade);
+    else printTone<false>(p,w,h,frame,strength,fade);
 }
