@@ -1059,7 +1059,7 @@ def streaks(u, sx, sy, red=False):
         )
 
 
-def sailing(t):
+def sailing(t, *, hero=True):
     u = t - 608 / 24
     sx = 1193 - u * 33
     f.horizon(u, ("377eb2", "f9b377", "ffea92"), sx, 181 + 5 * u, 92)
@@ -1075,7 +1075,8 @@ def sailing(t):
     for i in range(4):
         skiff(39 + i * 513 + u * (17 + i * 4), 526 + i * 15, 0.13 + i * 0.032, u + i, 1 + i % 2)
     skiff(1083 + 48 * u, 646, 0.506, u + 0.95, 1)
-    skiff(241 + u * 101, 702, 1.11, u, 0)
+    if hero:
+        skiff(241 + u * 101, 702, 1.11, u, 0)
     for j in range(3):
         z = [0.81, 1.4, 1.03][j]
         p = (7.81 + j * 0.106) * u + j * 2.67
