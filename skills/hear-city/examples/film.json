@@ -1,0 +1,360 @@
+{
+  "city": "景德镇",
+  "title": "听见景德镇",
+  "motif": "白瓷碗沿的一声轻响",
+  "experience": "跟随一只碗从泥坯到街边早餐，想去亲手拉一回坯，再坐下吃一碗热汤。",
+  "duration": 65,
+  "fps": 48,
+  "music": "Bright, intimate acoustic chamber music in 3/4. Three soft plucked notes answer the ring of porcelain. Human timing, warm piano, light strings, hand drums. Avoid flute solos, synthesizers and trailer hits",
+  "shots": [
+    {
+      "id": "rim",
+      "seconds": 4,
+      "view": "晨光照到白瓷，手指将落未落，先听见一声脆响。",
+      "sound": "碗沿轻响，留足衰减。",
+      "cut": "俯视的碗口化成陶轮。",
+      "cue": "Leave the opening beat bare, then three plucked notes",
+      "events": [
+        {
+          "file": "porcelain.wav",
+          "at": 0.48,
+          "speed": 1,
+          "db": -2,
+          "pan": -0.15
+        },
+        {
+          "file": "porcelain.wav",
+          "at": 2.17,
+          "speed": 1.19,
+          "db": -11,
+          "pan": 0.13
+        }
+      ]
+    },
+    {
+      "id": "wheel",
+      "seconds": 7,
+      "view": "陶轮转动，一团泥在掌心慢慢立起来。",
+      "sound": "轮轴、指腹带水，音量随距离变。",
+      "cut": "手掌上移，视线跟着碗口。",
+      "cue": "Cello pizzicato moves in circles",
+      "events": [
+        {
+          "file": "porcelain.wav",
+          "at": 0.4,
+          "speed": 0.5,
+          "db": -7,
+          "pan": -0.1
+        },
+        {
+          "file": "porcelain.wav",
+          "at": 2.1,
+          "speed": 0.667,
+          "db": -11,
+          "pan": 0.16
+        },
+        {
+          "file": "porcelain.wav",
+          "at": 3.85,
+          "speed": 0.75,
+          "db": -8,
+          "pan": 0.26
+        },
+        {
+          "file": "porcelain.wav",
+          "at": 5.57,
+          "speed": 0.5,
+          "db": -6,
+          "pan": -0.1
+        }
+      ]
+    },
+    {
+      "id": "shape",
+      "seconds": 7,
+      "view": "两手一内一外，碗壁渐薄，碗口打开。",
+      "sound": "轮速慢下来，刮过一道湿泥。",
+      "cut": "沿碗沿方向接画笔。",
+      "cue": "",
+      "events": [
+        {
+          "file": "porcelain.wav",
+          "at": 0.52,
+          "speed": 0.75,
+          "db": -9,
+          "pan": -0.3
+        },
+        {
+          "file": "porcelain.wav",
+          "at": 1.02,
+          "speed": 1,
+          "db": -11,
+          "pan": -0.12
+        },
+        {
+          "file": "porcelain.wav",
+          "at": 2.62,
+          "speed": 1.19,
+          "db": -9,
+          "pan": 0.13
+        },
+        {
+          "file": "porcelain.wav",
+          "at": 4.89,
+          "speed": 0.75,
+          "db": -8,
+          "pan": 0.03
+        }
+      ]
+    },
+    {
+      "id": "brush",
+      "seconds": 7,
+      "view": "笔尖停顿，落下一道弧形青花。",
+      "sound": "轻碰笔洗，留出落笔的安静。",
+      "cut": "笔触收尖，窑火沿弧线亮起。",
+      "cue": "Thin to one piano line for the brush",
+      "events": [
+        {
+          "file": "porcelain.wav",
+          "at": 0.68,
+          "speed": 1.5,
+          "db": -10,
+          "pan": -0.2
+        },
+        {
+          "file": "porcelain.wav",
+          "at": 4.92,
+          "speed": 1.334,
+          "db": -10,
+          "pan": 0.13
+        }
+      ]
+    },
+    {
+      "id": "kiln",
+      "seconds": 8,
+      "view": "镜头退到窑门前。天光换成火光。",
+      "sound": "火星随气流升起，切走后声尾延续。",
+      "cut": "窑门拱顶与街巷出口形状相接。",
+      "cue": "Warm low strings, one soft drum",
+      "events": [
+        {
+          "file": "porcelain.wav",
+          "at": 0.51,
+          "speed": 0.375,
+          "db": -5,
+          "pan": -0.18
+        },
+        {
+          "file": "porcelain.wav",
+          "at": 1.33,
+          "speed": 0.75,
+          "db": -11,
+          "pan": 0.08
+        },
+        {
+          "file": "porcelain.wav",
+          "at": 4.82,
+          "speed": 0.5,
+          "db": -7,
+          "pan": 0.15
+        },
+        {
+          "file": "porcelain.wav",
+          "at": 6.6,
+          "speed": 0.667,
+          "db": -10,
+          "pan": 0.08
+        }
+      ]
+    },
+    {
+      "id": "lane",
+      "seconds": 8,
+      "view": "出窑的瓷器穿过小巷，远处的摊位热闹起来。",
+      "sound": "脚步先入，搁下木箱。",
+      "cut": "近处的木箱掠过，露出街市。",
+      "cue": "Reprise with playful hand percussion",
+      "events": [
+        {
+          "file": "porcelain.wav",
+          "at": -0.21,
+          "speed": 0.5,
+          "db": -9,
+          "pan": -0.4
+        },
+        {
+          "file": "porcelain.wav",
+          "at": 0.54,
+          "speed": 1,
+          "db": -6,
+          "pan": -0.25
+        },
+        {
+          "file": "porcelain.wav",
+          "at": 1.69,
+          "speed": 1.19,
+          "db": -10,
+          "pan": -0.04
+        },
+        {
+          "file": "porcelain.wav",
+          "at": 3.22,
+          "speed": 1.334,
+          "db": -9,
+          "pan": 0.12
+        },
+        {
+          "file": "porcelain.wav",
+          "at": 4.76,
+          "speed": 1.5,
+          "db": -9,
+          "pan": 0.23
+        },
+        {
+          "file": "porcelain.wav",
+          "at": 6.2,
+          "speed": 1.334,
+          "db": -10,
+          "pan": 0.4
+        }
+      ]
+    },
+    {
+      "id": "market",
+      "seconds": 8,
+      "view": "从摊前一只碗拉开，满街瓷器在日光里闪亮。",
+      "sound": "数点瓷响由近及远。",
+      "cut": "人群里认出那道青花，靠近它。",
+      "cue": "A single sweeping string crest, generous and joyful",
+      "events": [
+        {
+          "file": "porcelain.wav",
+          "at": 0.2,
+          "speed": 0.5,
+          "db": -6,
+          "pan": -0.17
+        },
+        {
+          "file": "porcelain.wav",
+          "at": 0.32,
+          "speed": 1,
+          "db": -7,
+          "pan": 0.06
+        },
+        {
+          "file": "porcelain.wav",
+          "at": 0.78,
+          "speed": 1.19,
+          "db": -10,
+          "pan": -0.25
+        },
+        {
+          "file": "porcelain.wav",
+          "at": 1.36,
+          "speed": 1.5,
+          "db": -10,
+          "pan": 0.22
+        },
+        {
+          "file": "porcelain.wav",
+          "at": 2.52,
+          "speed": 1.334,
+          "db": -8,
+          "pan": 0.2
+        },
+        {
+          "file": "porcelain.wav",
+          "at": 3.69,
+          "speed": 1.19,
+          "db": -7,
+          "pan": 0.08
+        },
+        {
+          "file": "porcelain.wav",
+          "at": 4.94,
+          "speed": 1,
+          "db": -8,
+          "pan": 0.12
+        },
+        {
+          "file": "porcelain.wav",
+          "at": 6.08,
+          "speed": 0.75,
+          "db": -8,
+          "pan": -0.2
+        }
+      ]
+    },
+    {
+      "id": "breakfast",
+      "seconds": 8,
+      "view": "热汤落进白瓷碗，坐到街边，视线贴近桌面。",
+      "sound": "汤勺碰碗，呼应开头。",
+      "cut": "热气飘过，给片名留出位置。",
+      "cue": "Strip back to the opening notes behind the spoon",
+      "events": [
+        {
+          "file": "porcelain.wav",
+          "at": 0.47,
+          "speed": 0.5,
+          "db": -6,
+          "pan": 0
+        },
+        {
+          "file": "porcelain.wav",
+          "at": 3.54,
+          "speed": 1.19,
+          "db": -9,
+          "pan": 0.08
+        },
+        {
+          "file": "porcelain.wav",
+          "at": 3.87,
+          "speed": 1.5,
+          "db": -13,
+          "pan": 0.1
+        },
+        {
+          "file": "porcelain.wav",
+          "at": 6.8,
+          "speed": 1.334,
+          "db": -9,
+          "pan": 0.12
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "seconds": 8,
+      "view": "碗留在桌上。热气仍在动，片名停留，日光渐隐。",
+      "sound": "最后一音落定，余响自然散去。",
+      "cut": "题字读完再淡出。",
+      "cue": "Resolve over four seconds, let the last chord ring",
+      "events": [
+        {
+          "file": "porcelain.wav",
+          "at": 0.6,
+          "speed": 1.19,
+          "db": -9,
+          "pan": -0.04
+        },
+        {
+          "file": "porcelain.wav",
+          "at": 2.26,
+          "speed": 1,
+          "db": -4,
+          "pan": 0.02
+        },
+        {
+          "file": "porcelain.wav",
+          "at": 2.26,
+          "speed": 0.5,
+          "db": -15,
+          "pan": 0.03
+        }
+      ]
+    }
+  ]
+}

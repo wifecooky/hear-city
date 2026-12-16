@@ -1,0 +1,103 @@
+# 执行手册
+
+## 环境与示例
+
+只写分镜和生成配乐 Prompt 用 Python 标准库即可。渲染与混音需要 Python 3.12、NumPy、skia-python、FFmpeg 和 ffprobe（含 libx264、AAC、loudnorm）。下面以用户级安装为例。直接从 hear-hangzhou 仓库根目录运行时，把第一行改成 `K="$PWD/skills/hear-city"`。
+
+```sh
+K="$HOME/.agents/skills/hear-city"
+S="$K/scripts"
+python3.12 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r "$K/requirements.txt"
+ffmpeg -version
+ffprobe -version
+```
+
+第一次可先试这个端到端动态分镜。输出留在工作区，不往技能目录写项目文件。
+
+```sh
+P="$PWD/景德镇预演"
+python3 "$S/story.py" init "$P" --example
+python3 "$S/story.py" plan "$P"
+python3 "$S/render.py" board "$P" --art "$P/porcelain.py"
+python3 "$S/cues.py" "$P" --board
+python3 "$S/render.py" covers "$P" --art "$P/porcelain.py"
+```
+
+打开 `$P/build/audition.mp4`。这是 65 秒的节奏测试。几何造型展示运镜和视觉回环，字幕描述拟拍的动作。示范音轨只用一声自制瓷响，37 次触发，暂未加入完整环境拟音或 BGM。声音由 [tap.py](../examples/tap.py) 合成。生成的封面是构图示意。默认用系统中文字体。从 hear-hangzhou 仓库根目录运行时，可为 render 命令添加 `--fonts "$PWD/assets/fonts"`，指定含 `NotoSerifSC-Medium.otf` 和可选 `MaShanZheng-Regular.ttf` 的目录。
+
+## 新城市
+
+```sh
+P="$PWD/新片"
+python3 "$S/story.py" init "$P" --city "苏州" --title "听见苏州" --motif "清晨推开木窗的声音"
+```
+
+脚本会拒绝覆盖已有目录。新建后由创作者按实际城市填写 `film.json`，参考 [完整示例](../examples/film.json)。编辑已有项目时跳过 init。
+
+| 字段 | 填写方法 |
+| --- | --- |
+| city, title, motif, experience | 城市、片名、贯穿声音、游客想亲自体验什么 |
+| fps, duration | 整数帧率与总秒数。镜头秒数之和须一致，总帧数须为整数 |
+| shots | 有序镜头清单，可自由增删、重排。各镜 `id` 唯一，限字母数字、下划线和短横线 |
+| seconds, view, sound, cut | 镜头秒数、可见动作、听到的声音、衔接方式。最后一镜写如何收束。beat 可作为预演卡标题 |
+| music, cue | music 填配乐整体方向，例如速度、节拍、调式、动机与禁用音色。cue 填该镜起点的音乐变化，留空即延续。建议用英文，程序添加秒数。没有 music 时省略 Styles |
+| events | 可选音效列表。每个事件相对本镜开始计时，可提前或延后进入，最终必须完整落在片内 |
+
+```sh
+python3 "$S/story.py" plan "$P"
+python3 "$S/render.py" board "$P"
+```
+
+帧边界按累计秒数统一取整，首帧包含、尾帧不含。`build/分镜.md` 便于审阅，`timeline.json` 供渲染器使用，`Suno-Styles.txt` 是时间对齐的草案。改稿后重新 plan，并重新生成受影响的画面与声音。实际使用的 Prompt、生成参数、素材来源与授权写在 `sources/记录.md`，避免被草案覆盖。脚本不会提交 Suno 请求。
+
+## 画面、封面与音效
+
+没有绘图代码的 board 是动态时间卡。用本城的绘图代码替换时间卡，见 [porcelain.py](../examples/porcelain.py)。只有显式传入 `--art` 才执行对应的本地 Python 文件，先确认其内容。
+
+- `draw(plan, row, u, t)` 每帧调用一次。画布坐标为 1600 × 900，`row["id"]` 标识镜头，u 为镜内进度 0–1，t 为全片绝对秒数。`ink` 提供图形、文字、图层变换和裁剪。预演上方 87、下方 168 个逻辑单位是审片栏。正式母片没有审片栏。
+- 需要连续跨镜动作时，以 t 驱动同一主体的位姿，两镜接续同一条路径。转场占用已有镜头的帧，别额外拼上转场时长。`--shot 镜头id` 可单独看任一镜，文件名带该 id。
+- `cover(plan,w,h)` 分别绘制两种封面。用实际像素布局，标题可读、主体完整。程序输出 `build/profile.jpg` 和 `build/share.jpg`。
+- 将短音效放在 `audio/`。例如在镜头内填 `"events": [{"file":"bell.wav","at":-0.18,"pan":-0.2,"db":-4,"speed":1}]`。at 以秒表示，负数可让声音跨镜先到。pan 从左 −1 到右 1，db 调整音量，speed 同时改变音高和时长。准备好单独裁切和淡出的样本。事件若超出片长或合成超峰，先修节奏和电平。也可直接用自行制作的 48 kHz 效果音整轨。
+
+```sh
+python3 "$S/render.py" board "$P" --art "$P/art.py"
+python3 "$S/cues.py" "$P" --board
+python3 "$S/render.py" master "$P" --art "$P/art.py"
+python3 "$S/render.py" covers "$P" --art "$P/art.py"
+```
+
+`build/` 是可再生成的工作文件夹。默认 48 fps 项目的分镜为 960×540、12 fps，母片为 1920×1080、48 fps。`master.mp4` 只有画面。已有绘制引擎时也可直接使用其母片，无需迁移图形代码。
+
+## 对齐与混音
+
+先按乐句编辑曲子，给关键拟音留出空间，完成尾奏，导出与母片等长的音轨。原曲短时重排或续写，不整首硬拉长。以下命令会锁定同一条效果音、分别调音乐总增益，编码一条 AAC 供该版高清与轻量视频共用。只做一个版本时省略 `--b`。用新的输出目录保存每次导出。
+
+```sh
+D="$P/exports/v01"
+python3 "$S/mix.py" --picture "$P/build/master.mp4" --fx "$P/build/effects.wav" \
+  --a "$P/audio/A-edited.wav" --b "$P/audio/B-edited.wav" --lite --out "$D"
+python3 "$S/verify.py" "$D/A-1080p48.mp4" --other "$D/B-1080p48.mp4" \
+  --project "$P" --report "$D/质检.json"
+```
+
+已有两版成片时，只需带 `--other` 和 `--seconds 65 --fps 48` 做同清晰度对比。单片省略 `--other`。报告路径须未占用。媒体工具按本系列交付规格检查横版 H.264、yuv420p、1080p 或 720p、整数恒定帧率、音画起点与逐帧时间戳、48 kHz AAC 双声道。对比要求两版画面码流相同、解码的声音不同。重新编码的视觉相同影片也可能因码流不同而无法通过此项。
+
+`mix.json` 记载编码前电平，`verify.py` 测成片电平。若统一增益无法兼顾峰值和响度，请回到分轨调整动态。`review` 中的黑场、停帧、首尾电平和响度提示都需要人工判断。脚本不能听出电子感或看出手指错位。
+
+## 视频号备料
+
+```sh
+python3 "$S/pack.py" --video "$D/B-1080p48.mp4" \
+  --profile "$P/build/profile.jpg" --share "$P/build/share.jpg" \
+  --title "听见苏州" --seconds 65 --out "$P/待发布-v01"
+```
+
+示例里的片名和 B 版只用于演示，按本次选版替换。可选 `--mention "核验过的官方号"` 可重复，`--usage "本次音乐使用范围"` 可记录授权。已指定预约时间才传 `--when "年-月-日 时:分"`，例如格式 `YYYY-MM-DD HH:MM`。默认 `--zone Asia/Shanghai --display-zone Asia/Tokyo`，可自定义。拒绝过去时间及夏令时跳过或重复的时刻。换算不代表已确认平台时区。
+
+输出含一条 1080p MP4、两张 JPEG、文案、发布核对单、质检 JSON 和 SHA256SUMS。可在输出目录运行 `shasum -a 256 -c SHA256SUMS`。核对单是本地文件。脚本不会操作浏览器、发布、预约或推送 GitHub。
+
+## 自测
+
+在技能目录运行 `python3 -B -m unittest discover -s tests -v`。使用临时目录、合成短音轨和四秒测试片，无需任何线上账号。

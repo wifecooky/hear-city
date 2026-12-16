@@ -2,6 +2,8 @@
 
 用一个声音，讲一个地方的故事。从杭州的[一滴水](assets/drop.wav)到北京的[一声鸽哨](docs/beijing-whistle.wav)，用代码画出人物和山水，按镜头制作拟音。《听见千岛湖》月夜精修版和《最忆是杭州》四季篇各有两首 Suno 配乐。
 
+**制作下一座城市**　[hear-city 使用方法](#hear-city-使用方法)　·　[下载 Skill ZIP](https://github.com/wifecooky/hear-hangzhou/releases/download/hear-city-v1.0.0/hear-city-v1.0.0.zip)　·　[查看脚本](skills/hear-city/scripts/)
+
 | 作品 | 时长 | 版本与入口 |
 | --- | --- | --- |
 | [听见千岛湖 · 月夜精修](src/lake48/) | 65 秒 | Suno 双配乐 · 48 fps · [A · 1080p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.6.0/qiandao-moonlight-suno-a-48fps-1080p.mp4) · [B · 1080p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.6.0/qiandao-moonlight-suno-b-48fps-1080p.mp4) · [片尾预览与轻量版](#听见千岛湖--月夜精修) |
@@ -208,6 +210,65 @@ Instrumental only, original 72-second acoustic score for a joyful four-season jo
 
 [混音脚本](src/soundmix.py)在同一条配乐上制作两个版本。旁白版会在每句话开始前压低配乐，句子结束后再慢慢恢复。字幕时间也从这十段音频中计算。
 
+## hear-city 使用方法
+
+[hear-city](skills/hear-city/) 把杭州的红伞、北京的鸽哨和千岛湖的月升整理成一套无旁白文旅片制作方法。先选一种当地声音，想清楚游客看完会想去做什么，再安排每一镜的动作、声音和转场。
+
+### 在 Codex 中使用
+
+1. 下载 [hear-city v1.0.0 独立安装包](https://github.com/wifecooky/hear-hangzhou/releases/download/hear-city-v1.0.0/hear-city-v1.0.0.zip)，解压后把整个 `hear-city` 文件夹放进 `~/.agents/skills/`。已有仓库时也可以直接复制 [skills/hear-city](skills/hear-city/) 目录。
+2. 确认入口为 `~/.agents/skills/hear-city/SKILL.md`。在 Codex 新会话里输入 `$hear-city`，带上城市、声音和希望先看到的内容。只做故事策划可以直接开始，渲染前按[执行手册](skills/hear-city/references/commands.md#环境与示例)准备依赖。
+
+> 用 $hear-city 做《听见苏州》。清晨有人推开木窗，桥洞里传来第一声桨响。让观众看完想坐一次早船。先给我看开头和结尾怎样呼应，再做有声分镜，先别渲染正片。
+
+已有两版影片时，也可以附上文件，让它只做审片。
+
+> 用 $hear-city 比较这两版 MP4。检查画面是否一致、音轨是否不同，列出需要回听的时间点，尤其是开场、转场和片尾。
+
+### 用脚本跑通《听见景德镇》
+
+白瓷碗沿的一声轻响，把俯拍的碗口接到转动的陶轮。跟着这只碗走过拉坯、绘制和烧窑，最后回到街边的一碗热汤。下图是 65 秒动态分镜的九个镜头。
+
+![听见景德镇九格分镜，从瓷碗、陶轮和窑火到清晨的街边早餐](docs/hear-city-storyboard.jpg)
+
+脚本可以独立运行。以下命令适用于 macOS 或 Linux 的 Bash、Zsh，需要 Python 3.12、FFmpeg 和 ffprobe。已有仓库时进入仓库根目录，跳过前两行。
+
+```sh
+git clone https://github.com/wifecooky/hear-hangzhou.git
+cd hear-hangzhou
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r skills/hear-city/requirements.txt
+
+S="$PWD/skills/hear-city/scripts"
+P="$PWD/outputs/景德镇预演"
+python "$S/story.py" init "$P" --example
+python "$S/story.py" plan "$P"
+python "$S/render.py" board "$P" --art "$P/porcelain.py" --fonts "$PWD/assets/fonts"
+python "$S/cues.py" "$P" --board
+python "$S/render.py" covers "$P" --art "$P/porcelain.py" --fonts "$PWD/assets/fonts"
+```
+
+打开 `outputs/景德镇预演/build/audition.mp4` 看节奏。示例用[一声合成瓷响](skills/hear-city/examples/porcelain.wav)做拟音，未加配乐。同目录还有 `分镜.md`、`timeline.json`、配乐草案 `Suno-Styles.txt` 和两张封面 `profile.jpg`、`share.jpg`。修改后重跑时跳过 `init`，它会保护已有项目。
+
+### 开始自己的城市
+
+沿用上面的虚拟环境和 `S`，另开一个项目目录。
+
+```sh
+P="$PWD/outputs/听见苏州"
+python "$S/story.py" init "$P" --city "苏州" --motif "桥洞里传来的第一声桨响"
+```
+
+参照[景德镇示例](skills/hear-city/examples/film.json)填写 `$P/film.json`。在 `experience` 写下想邀请游客体验的事，再给每镜填写 `view`、`sound` 和 `cut`，让镜头秒数之和等于片长。填好后运行以下命令查看时间卡。
+
+```sh
+python "$S/story.py" plan "$P"
+python "$S/render.py" board "$P" --fonts "$PWD/assets/fonts"
+```
+
+正式画面需要为新城市绘制场景，可参考 [porcelain.py](skills/hear-city/examples/porcelain.py)。按[导演与审片笔记](skills/hear-city/references/directing.md)细化表演和转场，再按[执行手册](skills/hear-city/references/commands.md#画面封面与音效)制作拟音、合成 A/B 配乐、校验成片和打包视频号素材。脚本只在本地处理文件，Suno 生成和视频号发布需另行操作。
+
 ## 本地渲染
 
 画面可在本地渲染。正片使用 H.264 视频和 AAC 立体声。《听见千岛湖》月夜精修版和《最忆是杭州》为 48 fps，《听见北京》支持 24 和 48 fps，《听见杭州》和千岛湖水下狮城篇为 24 fps。成片保存在 `outputs/`，分镜和中间音轨保存在 `build/`。
@@ -338,6 +399,7 @@ make verify
 
 | 想调整 | 源码入口 |
 | --- | --- |
+| 新城市的分镜、画面、音轨与交付 | [hear-city 技能说明](skills/hear-city/SKILL.md)、[脚本](skills/hear-city/scripts/) 和 [测试](skills/hear-city/tests/) |
 | 千岛湖月夜精修版的 12 段画面、白鹭与红帆 | [render.py](src/lake48/render.py) 和 [crossing.py](src/lake48/crossing.py) |
 | 天屿大桥的日落、月升、灯影和游船返航 | [evening.py](src/lake48/evening.py) |
 | 千岛湖的独立拟音、双配乐混音与钢琴尾奏 | [sound.py](src/lake48/sound.py) 和 [suno.py](src/lake48/suno.py) |

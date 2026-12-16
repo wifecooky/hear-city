@@ -1,0 +1,21 @@
+# 听见一座城 · hear-city
+
+从一句旅行愿望、一种当地声音，做到分镜预演、独立音轨、画面精修、成片校验和视频号素材。适用于本系列的无旁白动画项目。
+
+**日常使用**
+
+> 用 $hear-city 做《听见苏州》。主角是清晨推开木窗的人，从桥洞里传来的船声开始。先做故事和动态分镜，给我看开场与结尾怎么呼应。
+
+> 用 $hear-city 检查这两版 MP4，确认画面一致，找出需要回听的时间点。先别重渲。
+
+**文件入口**
+
+- [技能说明](SKILL.md)与[导演笔记](references/directing.md)
+- [安装依赖、跑示例和使用脚本](references/commands.md)
+- [景德镇分镜](examples/film.json)与[示范绘图代码](examples/porcelain.py)
+
+**移到另一台电脑**
+
+将本目录整体放到 `~/.agents/skills/hear-city/`，确认 `SKILL.md` 直接在该目录下。按执行手册准备依赖。可在新会话中用 `$hear-city` 明确调用。[Codex 技能目录说明](https://developers.openai.com/codex/skills/)
+
+脚本不含上次使用的账号、登录信息或 Suno 原曲。每座城市单独取材、绘制和编排。景德镇示例用于检查分镜节奏，尚未精修。
