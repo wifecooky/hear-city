@@ -36,3 +36,19 @@ afterrain: $(ACLIPS) afterrain-sound | outputs
 
 afterrain-verify: $(ADRAW)
 	$(APY).verify
+
+.PHONY: afterrain-water afterrain-water-remux afterrain-water-sound afterrain-water-verify
+$(ABUILD)/quiet-lake/mix.wav: $(ADIR)/quiet_lake.py $(ABUILD)/audio/mix.wav
+	$(APY).quiet_lake sound
+
+afterrain-water-sound: $(ABUILD)/quiet-lake/mix.wav
+
+afterrain-water: afterrain afterrain-water-sound
+	$(APY).quiet_lake export
+
+# Use the two original v1.4.0 downloads without rendering the scenes again.
+afterrain-water-remux: afterrain-water-sound $(ALIBS) build/fx.so | outputs
+	$(APY).quiet_lake remux
+
+afterrain-water-verify: $(ALIBS) build/fx.so
+	$(APY).quiet_lake verify

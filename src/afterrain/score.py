@@ -568,10 +568,14 @@ def foley():
 
 
 def mix():
-    out = BASE / "audio"
-    out.mkdir(parents=True, exist_ok=True)
     score()
     foley()
+    master(BASE / "audio")
+
+
+def master(out):
+    """Print the current stems into a separate mix directory for each edit."""
+    out.mkdir(parents=True, exist_ok=True)
     hall = space(rng, band(music.score, 44, 11600), 1.84, 0.39, 0.033)
     hall += space(rng, band(pluckbus, 49, 11700), 2.02, 0.38, 0.029)
     hall += space(rng, band(beats, 30, 12800), 0.89, 0.215, 0.018)
