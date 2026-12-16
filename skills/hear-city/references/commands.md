@@ -2,7 +2,7 @@
 
 ## 环境与示例
 
-只写分镜和生成配乐 Prompt 用 Python 标准库即可。渲染与混音需要 Python 3.12、NumPy、skia-python、FFmpeg 和 ffprobe（含 libx264、AAC、loudnorm）。下面以用户级安装为例。直接从 hear-hangzhou 仓库根目录运行时，把第一行改成 `K="$PWD/skills/hear-city"`。
+只写分镜和生成配乐 Prompt 用 Python 标准库即可。渲染与混音需要 Python 3.12、NumPy、skia-python、FFmpeg 和 ffprobe（含 libx264、AAC、loudnorm）。下面以用户级安装为例。直接从 hear-city 仓库根目录运行时，把第一行改成 `K="$PWD/skills/hear-city"`。
 
 ```sh
 K="$HOME/.agents/skills/hear-city"
@@ -25,7 +25,7 @@ python3 "$S/cues.py" "$P" --board
 python3 "$S/render.py" covers "$P" --art "$P/porcelain.py"
 ```
 
-打开 `$P/build/audition.mp4`。这是 65 秒的节奏测试。几何造型展示运镜和视觉回环，字幕描述拟拍的动作。示范音轨只用一声自制瓷响，37 次触发，暂未加入完整环境拟音或 BGM。声音由 [tap.py](../examples/tap.py) 合成。生成的封面是构图示意。默认用系统中文字体。从 hear-hangzhou 仓库根目录运行时，可为 render 命令添加 `--fonts "$PWD/assets/fonts"`，指定含 `NotoSerifSC-Medium.otf` 和可选 `MaShanZheng-Regular.ttf` 的目录。
+打开 `$P/build/audition.mp4`。这是 65 秒的节奏测试。几何造型展示运镜和视觉回环，字幕描述拟拍的动作。示范音轨只用一声自制瓷响，37 次触发，暂未加入完整环境拟音或 BGM。声音由 [tap.py](../examples/tap.py) 合成。生成的封面是构图示意。默认用系统中文字体。从 hear-city 仓库根目录运行时，可为 render 命令添加 `--fonts "$PWD/assets/fonts"`，指定含 `NotoSerifSC-Medium.otf` 和可选 `MaShanZheng-Regular.ttf` 的目录。
 
 ## 新城市
 

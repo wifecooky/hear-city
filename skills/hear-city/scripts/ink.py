@@ -1,4 +1,4 @@
-"""Portable drawing primitives adapted from hear-hangzhou v1.6.0, src/film.py.
+"""Portable drawing primitives adapted from hear-city v1.6.0, src/film.py.
 Coordinates use a logical canvas. A rendering process owns exactly one canvas.
 """
 

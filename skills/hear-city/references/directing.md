@@ -6,9 +6,9 @@
 
 | 作品 | 叙事选择 | 下一次可以沿用的手法 |
 | --- | --- | --- |
-| [最忆是杭州](https://github.com/wifecooky/hear-hangzhou/tree/v1.6.0/src/silkcut) | 春雨里，孩子举起红伞。冬雪落在断桥，同一抹红再出现 | 让一个物件在不同季节归来。雨巷前先看到伞面，再看到脚步，观众能跟上方向 |
-| [听见北京](https://github.com/wifecooky/hear-hangzhou/blob/v1.6.0/docs/beijing.md) | 先闻鸽哨，鸽影扫过红墙，最后两爪轻触木栏 | 声音比主体先到。落地时的减速、接触、缓冲、收翅让全片真正停下来 |
-| [听见千岛湖](https://github.com/wifecooky/hear-hangzhou/tree/v1.6.0/src/lake48) | 从船边潜入水下狮城，回到新安江水电站和群岛。天屿大桥亮灯，船从月下回来 | 同一段水道出现两次。最后 16.5 秒守住同一机位，完整题字停留约 4.6 秒，最后两秒渐暗 |
+| [最忆是杭州](https://github.com/wifecooky/hear-city/tree/v1.6.0/src/silkcut) | 春雨里，孩子举起红伞。冬雪落在断桥，同一抹红再出现 | 让一个物件在不同季节归来。雨巷前先看到伞面，再看到脚步，观众能跟上方向 |
+| [听见北京](https://github.com/wifecooky/hear-city/blob/v1.6.0/docs/beijing.md) | 先闻鸽哨，鸽影扫过红墙，最后两爪轻触木栏 | 声音比主体先到。落地时的减速、接触、缓冲、收翅让全片真正停下来 |
+| [听见千岛湖](https://github.com/wifecooky/hear-city/tree/v1.6.0/src/lake48) | 从船边潜入水下狮城，回到新安江水电站和群岛。天屿大桥亮灯，船从月下回来 | 同一段水道出现两次。最后 16.5 秒守住同一机位，完整题字停留约 4.6 秒，最后两秒渐暗 |
 | [景德镇预演](../examples/film.json) | 先轻叩白瓷，回到陶轮，跟着一只碗走到街边早餐 | 在生活里找到旅行欲望。白模只标出节奏，实景取材和工艺细节仍需核实 |
 
 ## 先做最容易失败的三段
@@ -49,11 +49,11 @@
 - 先听效果音单轨。逐个核对入水、风过伞面、指尖、车铃与落地时刻。安静镜头要允许安静。
 - 再听纯配乐。有故事的乐句优先，A、B 是候选标记，曲风由实际结果决定。生成时长与目标片长可能不同。上次千岛湖的 60 秒提示词最后做成 65 秒片，靠重叠乐句和续写钢琴尾奏收束。
 - 最后以匹配响度的混音对照试听。约 −16 LUFS、真峰值低于 −1 dBTP 是本系列的起点。耳机、手机外放各听一次，留意底噪、强音压过动作、接缝爆音、低音消失和片尾截断。
-- [两部影片的原始 Prompt 和参数](https://github.com/wifecooky/hear-hangzhou/blob/v1.6.0/README.md#千岛湖配乐-prompt)可供对照。按新片节奏重写，逐曲核实用途，区分个人试片和对外商业委托。
+- [两部影片的原始 Prompt 和参数](https://github.com/wifecooky/hear-city/blob/v1.6.0/README.md#千岛湖配乐-prompt)可供对照。按新片节奏重写，逐曲核实用途，区分个人试片和对外商业委托。
 
 ## 去哪里找原代码
 
-已克隆 hear-hangzhou 时优先读仓库根目录下的 `src/`。独立使用时可查[固定版本源码](https://github.com/wifecooky/hear-hangzhou/tree/v1.6.0/src)。只有要精修相关镜头时才读具体文件。
+已克隆 hear-city 时优先读仓库根目录下的 `src/`。独立使用时可查[固定版本源码](https://github.com/wifecooky/hear-city/tree/v1.6.0/src)。只有要精修相关镜头时才读具体文件。
 
 - 红伞、采茶、转场在 `silkcut/parasol.py`、`harvest.py` 和 `flow.cpp`。
 - 鸽子归巢、羽翼、行人分别在 `beijing/arrival.py`、`wing.py` 和 `walk.py`。

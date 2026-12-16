@@ -2,7 +2,7 @@
 
 一把素绢扇串起平江河与夏日园林。姑娘画了荷花和石桥，却把桥下的位置空着。她放下扇子，早晨从窗缝里看见的那条船摇进了画里。
 
-[下载正片和 22 秒预览](https://github.com/wifecooky/hear-hangzhou/releases/tag/v1.7.0)　·　[十段分镜与声音时间表](film.json)　·　[配乐 Prompt](../../README.md#苏州配乐-prompt)　·　[视频号封面](../../README.md#苏州视频号封面)
+[下载正片和 22 秒预览](https://github.com/wifecooky/hear-city/releases/tag/v1.7.0)　·　[十段分镜与声音时间表](film.json)　·　[配乐 Prompt](../../README.md#苏州配乐-prompt)　·　[视频号封面](../../README.md#苏州视频号封面)
 
 ![木窗外的晨舟、平江路上的姑娘、扇面与园窗、荷塘、画扇和暮色中的水巷](../../docs/suzhou-scenes.jpg)
 

@@ -1,7 +1,7 @@
 """Compose the banner, film cover and both WeChat Channels cards from the film's artwork."""
 
+import argparse
 from dataclasses import dataclass
-
 from math import cos, sin
 
 import scenes as q
@@ -282,5 +282,10 @@ def render(layout):
 
 
 if __name__ == "__main__":
-    for layout in (BANNER, FILM, SHARE, PROFILE):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--channels-only", action="store_true", help="只生成视频号主页和分享封面")
+    if not parser.parse_args().channels_only:
+        render(BANNER)
+        render(FILM)
+    for layout in (SHARE, PROFILE):
         render(layout)

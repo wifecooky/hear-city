@@ -1,6 +1,6 @@
 # 听见千岛湖 · 山水之间 · 月夜精修
 
-[下载 Suno A、B 成片与片尾预览](https://github.com/wifecooky/hear-hangzhou/releases/tag/v1.6.0)　·　[原始 Prompt 与生成参数](../../README.md#千岛湖配乐-prompt)
+[下载 Suno A、B 成片与片尾预览](https://github.com/wifecooky/hear-city/releases/tag/v1.6.0)　·　[原始 Prompt 与生成参数](../../README.md#千岛湖配乐-prompt)
 
 全长 65 秒，48 fps，3,120 帧，无旁白。湖面刚亮时，跟白鹭从船边飞到梅峰。游船离岸，视线跟着鱼群潜入水下狮城。新安江水电站后，山谷成了湖，山峰成了岛。骑行、扬帆、船头看夕阳，最后回到灯火亮起的湖面。
 
@@ -17,6 +17,14 @@
 | 55.58–58.41 秒 | 月亮越过山脊，片名和「水下有故城，湖上有千山」依次显现 |
 | 58.41–63 秒 | 片尾文字完整保留约 4.6 秒，钢琴在第 61 秒左右落到主音 |
 | 63–65 秒 | 画面渐暗，游船、倒影和车灯始终在动 |
+
+## 月夜精修版的视频号封面
+
+[个人主页 · 3∶4](../../docs/qiandao-channels-3x4.jpg)　·　[分享卡片 · 4∶3](../../docs/qiandao-channels-4x3.jpg)　·　[系列封面对照](../../README.md#视频号封面)
+
+月夜精修版沿用了水下狮城篇的两张封面。竖版把题字放在红帆和牌坊之间，横版让鱼群从题字下方游向石门。两张图共用[千岛湖封面源码](../qiandao/cover.py)。
+
+在仓库根目录运行 `make lake48-cover`，即可生成 `outputs/qiandao-channels-3x4.jpg` 和 `outputs/qiandao-channels-4x3.jpg`，无需准备视频或音频。
 
 ## 三种听法
 

@@ -15,6 +15,14 @@
 
 [picture.py](picture.py) 调度逐帧绘制和景深。[flow.cpp](flow.cpp) 控制转场前后景的显现顺序。[parasol.py](parasol.py) 让伞骨、花纹、水珠和伞穗随同一把伞转动，背景从石板路过渡到小河直街。改伞时需连同紧接着的石桥转场一起重绘。
 
+## 雨巷精修版的视频号封面
+
+[个人主页 · 3∶4](../../docs/hangzhou-channels-3x4.jpg)　·　[分享卡片 · 4∶3](../../docs/hangzhou-channels-4x3.jpg)　·　[系列封面对照](../../README.md#视频号封面)
+
+竖版把雷峰塔放在船的上方，荷花从两角伸入画面。横版拉开湖心亭与雷峰塔的距离，给船桨留出水面。[cover.py](cover.py) 复用正片的西湖绘图代码，分别安排两幅画的题字、印章与景物。
+
+在仓库根目录运行 `make silkcut-cover`，即可生成 `outputs/hangzhou-channels-3x4.jpg` 和 `outputs/hangzhou-channels-4x3.jpg`，无需准备视频或音频。
+
 ## 配乐与效果音
 
 - [audition.py](audition.py) 分别处理 A、B 两首曲子。保留速度，压低开头较突出的高音，按绝对时间调节音量，和同一条效果音轨合成。

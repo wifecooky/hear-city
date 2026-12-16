@@ -2,7 +2,7 @@
 
 [返回首页](../README.md)　·　[安装依赖](../README.md#本地渲染)　·　[源码](../src/beijing/)　·　[试听鸽哨](beijing-whistle.wav)　·　[封面原图](beijing-cover.jpg)
 
-**[下载飞行精修版 · 1080p · 48 fps](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.3.0/beijing-flight-48fps-1080p.mp4)**　·　[发行说明](https://github.com/wifecooky/hear-hangzhou/releases/tag/v1.3.0)　·　[SHA-256](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.3.0/SHA256SUMS)
+**[下载飞行精修版 · 1080p · 48 fps](https://github.com/wifecooky/hear-city/releases/download/v1.3.0/beijing-flight-48fps-1080p.mp4)**　·　[发行说明](https://github.com/wifecooky/hear-city/releases/tag/v1.3.0)　·　[SHA-256](https://github.com/wifecooky/hear-city/releases/download/v1.3.0/SHA256SUMS)
 
 60 秒，无旁白。开场让鸽哨从画面左边传来，鸽子过了一会儿才出现。到了傍晚，哨声渐弱。在第 52 秒，留意鸽子抓住木栏时的两下轻响。
 

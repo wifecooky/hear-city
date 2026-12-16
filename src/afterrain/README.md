@@ -1,6 +1,6 @@
 # 最忆是杭州 · 四季篇（水声精修版）
 
-[首尾试听 · 12.75 秒](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.4.1/hangzhou-water-preview.mp4)　·　[下载 1080p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.4.1/hangzhou-water-48fps-1080p.mp4)　·　[下载 720p](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.4.1/hangzhou-water-48fps-720p.mp4)　·　[发行说明 v1.4.1](https://github.com/wifecooky/hear-hangzhou/releases/tag/v1.4.1)　·　[返回首页](../../README.md)
+[首尾试听 · 12.75 秒](https://github.com/wifecooky/hear-city/releases/download/v1.4.1/hangzhou-water-preview.mp4)　·　[下载 1080p](https://github.com/wifecooky/hear-city/releases/download/v1.4.1/hangzhou-water-48fps-1080p.mp4)　·　[下载 720p](https://github.com/wifecooky/hear-city/releases/download/v1.4.1/hangzhou-water-48fps-720p.mp4)　·　[发行说明 v1.4.1](https://github.com/wifecooky/hear-city/releases/tag/v1.4.1)　·　[返回首页](../../README.md)
 
 72 秒，48 fps，无旁白。开头和结尾是同一片湖面。人在不同的季节回到这里，听到的水声也变了。白居易《忆江南》串起镜头，春天的小河直街和冬天的断桥上都有一把红伞。
 
@@ -8,7 +8,7 @@
 
 ## 画面和声音
 
-这次只重做了片头和片尾的西湖水声。清晨的桨声比月夜稍近，三潭印月的远船只留下一点水响。画面和[无笛版 v1.4.0](https://github.com/wifecooky/hear-hangzhou/releases/tag/v1.4.0) 一致，第 6 至 60 秒的总混音保留了原版的每个采样。
+这次只重做了片头和片尾的西湖水声。清晨的桨声比月夜稍近，三潭印月的远船只留下一点水响。画面和[无笛版 v1.4.0](https://github.com/wifecooky/hear-city/releases/tag/v1.4.0) 一致，第 6 至 60 秒的总混音保留了原版的每个采样。
 
 [水声合成脚本](quiet_lake.py)里的 `blade` 用几组短促的水声模拟桨叶拨水。`lake` 根据[船夫的动作](../film.py)计算桨叶入水最深的时刻。清晨两次划桨约在第 1.14 和 3.41 秒，月夜约在第 66.32 和 68.96 秒。最后一圈月影散开时，没有额外的水滴声。
 
@@ -42,7 +42,7 @@ make afterrain-water-verify
 
 ### 复用旧版画面
 
-v1.4.1 采用这种方式制作。将 [v1.4.0 高清版](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.4.0/hangzhou-seasons-48fps-1080p.mp4) 和 [轻量版](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.4.0/hangzhou-seasons-48fps-720p.mp4) 分别保存为 `outputs/hangzhou-seasons-48fps-1080p.mp4`、`outputs/hangzhou-seasons-48fps-720p.mp4`。
+v1.4.1 采用这种方式制作。将 [v1.4.0 高清版](https://github.com/wifecooky/hear-city/releases/download/v1.4.0/hangzhou-seasons-48fps-1080p.mp4) 和 [轻量版](https://github.com/wifecooky/hear-city/releases/download/v1.4.0/hangzhou-seasons-48fps-720p.mp4) 分别保存为 `outputs/hangzhou-seasons-48fps-1080p.mp4`、`outputs/hangzhou-seasons-48fps-720p.mp4`。
 
 ```sh
 make afterrain-water-remux
@@ -60,7 +60,7 @@ make afterrain-water-verify
 | `最忆是杭州-首尾水声试听.mp4` | 前 5.25 秒和最后 7.5 秒，接缝处淡入淡出 |
 | `最忆是杭州-无笛版-水声精修.m4a` | 从高清版直接复制的音轨，供本地试听 |
 
-发行页提供三份 MP4 和 [SHA-256 校验值](https://github.com/wifecooky/hear-hangzhou/releases/download/v1.4.1/SHA256SUMS)。本地的[验证脚本](verify.py)会解码两份 72 秒正片，检查画面、时间戳、音频采样和首尾静音。[新版验证](quiet_lake.py)还会比对 M4A 音轨，检查试听片段的 612 帧画面和时长。
+发行页提供三份 MP4 和 [SHA-256 校验值](https://github.com/wifecooky/hear-city/releases/download/v1.4.1/SHA256SUMS)。本地的[验证脚本](verify.py)会解码两份 72 秒正片，检查画面、时间戳、音频采样和首尾静音。[新版验证](quiet_lake.py)还会比对 M4A 音轨，检查试听片段的 612 帧画面和时长。
 
 ## 单独调整声音
 

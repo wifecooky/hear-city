@@ -79,6 +79,10 @@ qiandao-verify: qiandao-sound
 qiandao-cover: $(QDRAW) $(QDIR)/cover.py | outputs
 	$(QPY) ../$(QDIR)/cover.py
 
+.PHONY: channels-covers
+channels-covers:
+	$(MAKE) silkcut-cover lake48-cover suzhou-cover
+
 .PHONY: qiandao-foley-sound qiandao-foley qiandao-foley-remux qiandao-foley-verify
 
 $(QBUILD)/foley/mix.wav: $(QBUILD)/mix.wav $(QDIR)/foley.py assets/qiandao-rhythm.json
