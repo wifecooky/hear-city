@@ -43,6 +43,7 @@ def camera(t):
 @dataclass
 class Arrival:
     t: float
+    fixed_camera: bool = False
 
     def __post_init__(self):
         t = self.t
@@ -61,7 +62,7 @@ class Arrival:
         self.height = (274 + 28 * sin(pi * t / 1.25)) * max(0, 1 - t / 1.25) + 33.8 * sin(
             pi * clamp(t / 1.25)
         ) ** 2
-        self.rail_x, self.rail_y, self.zoom = camera(t)
+        self.rail_x, self.rail_y, self.zoom = (976, 682, 1) if self.fixed_camera else camera(t)
         self.z = magnify(t) * self.zoom
         self.x = self.rail_x + self.zoom * drift(t)
         self.bob = 2.62 * sin(phase - 0.94) * (1 - self.flare)
@@ -206,8 +207,8 @@ def wingbeat(s, side):
         )
 
 
-def draw_landing(t):
-    s = Arrival(t)
+def draw_landing(t, *, fixed_camera=False):
+    s = Arrival(t, fixed_camera=fixed_camera)
     q = smooth((t - 0.18) / 1.12)
     # Contact shadows converge onto two fixed patches when the claws touch.
     oval(

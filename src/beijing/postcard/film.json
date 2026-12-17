@@ -1,0 +1,172 @@
+{
+  "city": "北京",
+  "title": "听见北京",
+  "motif": "快门与鸽哨。先是鸽子抢镜，最后是人在等鸽子。",
+  "experience": "登上景山万春亭，向南拍一张金色的故宫全景。",
+  "duration": 80,
+  "fps": 48,
+  "aspect": "16:9",
+  "music": "Original instrumental score for an animated autumn travel film in Beijing, about 80 seconds. Warm, playful and full of discovery. Live chamber ensemble with human timing, D major, lilting 4/4 around 96 BPM. A bright plucked liuqin makes a short three-note call and muted pizzicato strings answer. A young traveller backs up to fit the Forbidden City into her camera; a cheeky pigeon steals the picture. Leave little rests for two shutter clicks. A nimble yangqin and soft hand percussion quicken up winding stone steps. Around 48 seconds, pull back the curtain for ONE luminous sweeping major-key string melody with warm cello and acoustic piano as a sea of golden palace roofs opens up. Let the music fall to a hush. Repeat the first three notes tenderly with the full ensemble and resolve to a long warm chord with a quiet natural tail. Breath and room between phrases. No vocals, no choir, no speech, no flute, no synths, no heavy drums, no sound effects.",
+  "shots": [
+    {
+      "id": "tram",
+      "seconds": 5,
+      "beat": "愿望",
+      "view": "前门街头，游客写下想拍的照片。",
+      "sound": "有轨电车和纸页",
+      "cut": "车经过画面，切红墙边的相机",
+      "cue": "有轨电车和纸页",
+      "events": []
+    },
+    {
+      "id": "lift",
+      "seconds": 4,
+      "beat": "举机",
+      "view": "赭帽、红围巾、银相机，旅人举起相机。",
+      "sound": "调焦环",
+      "cut": "从眼睛切进取景器",
+      "cue": "调焦环",
+      "events": []
+    },
+    {
+      "id": "tight",
+      "seconds": 4,
+      "beat": "放不下",
+      "view": "太和殿的屋檐挤出了取景框，左右找构图。",
+      "sound": "调焦齿",
+      "cut": "突然退后，跟到脚下",
+      "cue": "调焦齿",
+      "events": []
+    },
+    {
+      "id": "back",
+      "seconds": 4,
+      "beat": "再退几步",
+      "view": "面朝右，向左倒退，脚掌压实，围巾随身体晃动。",
+      "sound": "石板响",
+      "cut": "取景变宽",
+      "cue": "石板响",
+      "events": []
+    },
+    {
+      "id": "spoil",
+      "seconds": 4,
+      "beat": "闯入",
+      "view": "视野里还是只有一座殿。鸽子由左往右飞，金色鸽哨贴近镜头。",
+      "sound": "由远及近的鸽哨与双翅",
+      "cut": "第一次快门定格",
+      "cue": "由远及近的鸽哨与双翅",
+      "events": []
+    },
+    {
+      "id": "oops",
+      "seconds": 2,
+      "beat": "意外的合影",
+      "view": "相纸里一只大鸽子占了大半，宫殿在身后。",
+      "sound": "快门，拨杆回弹",
+      "cut": "切回她的表情",
+      "cue": "快门，拨杆回弹",
+      "events": []
+    },
+    {
+      "id": "look",
+      "seconds": 3,
+      "beat": "哪里来的",
+      "view": "放低相机，笑起来，循声抬眼。",
+      "sound": "扑翼掠过右耳",
+      "cut": "视线向右上",
+      "cue": "扑翼掠过右耳",
+      "events": []
+    },
+    {
+      "id": "ridge",
+      "seconds": 4,
+      "beat": "追过去",
+      "view": "鸽子掠过屋脊走兽，能看清尾羽上的哨子。",
+      "sound": "鸽哨第二次回答",
+      "cut": "带出角楼翘檐",
+      "cue": "鸽哨第二次回答",
+      "events": []
+    },
+    {
+      "id": "moat",
+      "seconds": 4,
+      "beat": "出宫",
+      "view": "沿着筒子河飞向右手的树梢，掠过角楼。",
+      "sound": "水响",
+      "cut": "过树梢，接到高处的亭子",
+      "cue": "水响",
+      "events": []
+    },
+    {
+      "id": "find",
+      "seconds": 5,
+      "beat": "找到高处",
+      "view": "由近处景山指路牌望向万春亭，鸽子掠过山顶。",
+      "sound": "树叶和远哨",
+      "cut": "视线落向石阶",
+      "cue": "树叶和远哨",
+      "events": []
+    },
+    {
+      "id": "ascent",
+      "seconds": 6,
+      "beat": "追到半山",
+      "view": "石阶上，围巾飞扬，相机在胸口随步子摇。近处红柱过画。",
+      "sound": "脚步渐快，最后一级停下",
+      "cut": "跨柱进亭",
+      "cue": "脚步渐快，最后一级停下",
+      "events": []
+    },
+    {
+      "id": "reveal",
+      "seconds": 8,
+      "beat": "视野打开",
+      "view": "从同色楹柱之间望向南方，前景退开，金瓦层层铺到天边。",
+      "sound": "弦乐打开",
+      "cut": "宽景进入取景器",
+      "cue": "弦乐打开",
+      "events": []
+    },
+    {
+      "id": "empty",
+      "seconds": 4,
+      "beat": "还少一位",
+      "view": "取景器锁定了故宫全景，没有快门。",
+      "sound": "调焦停下",
+      "cut": "切到举着相机的旅人",
+      "cue": "调焦停下",
+      "events": []
+    },
+    {
+      "id": "wait",
+      "seconds": 7,
+      "beat": "这回等你",
+      "view": "她放低相机，扭头听，笑着再举起来。",
+      "sound": "右声道传来熟悉的哨子",
+      "cut": "眼睛贴到取景器",
+      "cue": "右声道传来熟悉的哨子",
+      "events": []
+    },
+    {
+      "id": "guest",
+      "seconds": 6,
+      "beat": "入画",
+      "view": "鸽子从右入镜，在画面右侧栏杆上落下，收翅回头。",
+      "sound": "双爪先后点木，鸽哨止",
+      "cut": "第二次按下快门",
+      "cue": "双爪先后点木，鸽哨止",
+      "events": []
+    },
+    {
+      "id": "album",
+      "seconds": 10,
+      "beat": "带走两张照片",
+      "view": "相纸缓缓退入旅行手记，第一次的意外也留在这一页。",
+      "sound": "相纸擦过书页，琴声收住",
+      "cut": "片尾落款后淡出",
+      "cue": "相纸擦过书页，琴声收住",
+      "events": []
+    }
+  ]
+}

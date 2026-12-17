@@ -47,6 +47,10 @@ extern "C" void liquid(unsigned char *im, int w, int h, int line, float t, float
         }
     }
 }
+#ifndef PRINT_GRAIN_GAIN
+#define PRINT_GRAIN_GAIN 1.0f
+#endif
+
 extern "C" void printgrain(unsigned char *im, int w, int h, int f) {
     float s = 1600.f / w;
     static vector<float> tex, vig;
@@ -75,7 +79,7 @@ extern "C" void printgrain(unsigned char *im, int w, int h, int f) {
             float cur = tex[k] + (rnd(i + f * 37, j + f * 17) - .5f) * 6;
             unsigned char *p = im + k * 4;
             for (int ch = 0; ch < 3; ch++)
-                p[ch] = min(255.f, max(.0f, p[ch] * vig[k] + cur + .5f));
+                p[ch] = min(255.f, max(.0f, p[ch] * vig[k] + PRINT_GRAIN_GAIN * cur + .5f));
         }
 }
 extern "C" void join(unsigned char *dst, unsigned char *next, int w, int h, float t, int mode) {

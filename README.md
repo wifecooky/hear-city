@@ -6,17 +6,81 @@
 
 | 作品 | 时长 | 版本与入口 |
 | --- | --- | --- |
+| [听见北京 · 等一声鸽哨](#听见北京--等一声鸽哨) | 80 秒 | 拟音精修版 · [18 秒试看](https://github.com/wifecooky/hear-city/releases/download/v1.10.0/beijing-postcard-foley-18s.mp4) · [1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.10.0/beijing-postcard-foley-1080p48.mp4) · [720p24](https://github.com/wifecooky/hear-city/releases/download/v1.10.0/beijing-postcard-foley-720p24.mp4) · [源码](src/beijing/postcard/) |
 | [听见重庆 · 过江竖屏](#听见重庆--过江竖屏) | 75 秒 | 9∶16 · 48 fps · [1080 × 1920](https://github.com/wifecooky/hear-city/releases/download/v1.9.0/chongqing-river-portrait-48fps-1080x1920.mp4) · [720 × 1280](https://github.com/wifecooky/hear-city/releases/download/v1.9.0/chongqing-river-portrait-48fps-720x1280.mp4) · [封面](docs/chongqing-portrait-9x16.jpg) · [源码](src/chongqing/portrait/) |
 | [听见重庆 · 过江精修](#听见重庆--过江精修) | 75 秒 | 无旁白 · 48 fps · [前 28 秒](https://github.com/wifecooky/hear-city/releases/download/v1.8.0/chongqing-river-suno-48fps-preview.mp4) · [1080p](https://github.com/wifecooky/hear-city/releases/download/v1.8.0/chongqing-river-suno-48fps-1080p.mp4) · [720p](https://github.com/wifecooky/hear-city/releases/download/v1.8.0/chongqing-river-suno-48fps-720p.mp4) · [源码](src/chongqing/) |
 | [听见苏州 · 行舟入画](#听见苏州--行舟入画) | 66 秒 | 无旁白 · 48 fps · [前 22 秒](https://github.com/wifecooky/hear-city/releases/download/v1.7.0/suzhou-fan-suno-48fps-preview.mp4) · [1080p](https://github.com/wifecooky/hear-city/releases/download/v1.7.0/suzhou-fan-suno-48fps-1080p.mp4) · [720p](https://github.com/wifecooky/hear-city/releases/download/v1.7.0/suzhou-fan-suno-48fps-720p.mp4) · [源码](src/suzhou/) |
 | [听见千岛湖 · 月夜精修](src/lake48/) | 65 秒 | Suno 双配乐 · 48 fps · [A · 1080p](https://github.com/wifecooky/hear-city/releases/download/v1.6.0/qiandao-moonlight-suno-a-48fps-1080p.mp4) · [B · 1080p](https://github.com/wifecooky/hear-city/releases/download/v1.6.0/qiandao-moonlight-suno-b-48fps-1080p.mp4) · [片尾预览与轻量版](#听见千岛湖--月夜精修) |
 | [最忆是杭州](src/silkcut/) | 72 秒 | Suno 双配乐 · 48 fps · [A · 1080p](https://github.com/wifecooky/hear-city/releases/download/v1.5.0/hangzhou-suno-a-48fps-1080p.mp4) · [B · 1080p](https://github.com/wifecooky/hear-city/releases/download/v1.5.0/hangzhou-suno-b-48fps-1080p.mp4) · [轻量版与配乐说明](#最忆是杭州--四季篇) |
-| [听见北京](docs/beijing.md) | 60 秒 | 飞行精修版 · 无旁白 · [1080p · 48 fps](https://github.com/wifecooky/hear-city/releases/download/v1.3.0/beijing-flight-48fps-1080p.mp4) |
+| [听见北京 · 一声鸽哨](docs/beijing.md) | 60 秒 | 飞行精修版 · 无旁白 · [1080p · 48 fps](https://github.com/wifecooky/hear-city/releases/download/v1.3.0/beijing-flight-48fps-1080p.mp4) |
 | [听见千岛湖](docs/qiandao-cover.jpg) | 60 秒 | 水滴拟音版 · [1080p](https://github.com/wifecooky/hear-city/releases/download/v1.2.0/qiandao-foley-1080p.mp4) · [720p](https://github.com/wifecooky/hear-city/releases/download/v1.2.0/qiandao-foley-720p.mp4) |
 | 听见千岛湖 | 60 秒 | 清音版 · [1080p](https://github.com/wifecooky/hear-city/releases/download/v1.1.0/qiandao-clear-1080p.mp4) · [720p](https://github.com/wifecooky/hear-city/releases/download/v1.1.0/qiandao-clear-720p.mp4) |
 | [听见杭州](docs/cover.jpg) | 44 秒 | 1080p · [一滴水版](https://github.com/wifecooky/hear-city/releases/download/v1.0.0/hear-hangzhou-water.mp4) · [单人旁白版](https://github.com/wifecooky/hear-city/releases/download/v1.0.0/hear-hangzhou-voice.mp4) |
 
-[视频号封面](#视频号封面)　·　[本地渲染](#本地渲染)　·　[源码导览](#源码导览)　·　[重庆配乐 Prompt](#重庆配乐-prompt)　·　[苏州配乐 Prompt](#苏州配乐-prompt)　·　[千岛湖配乐 Prompt](#千岛湖配乐-prompt)　·　[杭州四季分镜与配乐](src/silkcut/README.md)　·　[北京分镜与动作](docs/beijing.md)　·　[千岛湖音效设计](#水滴拟音版的音效设计)　·　[声音设计 Prompt](#声音设计-prompt)
+[北京配乐 Prompt](#北京配乐-prompt)　·　[北京音效素材来源](#北京音效素材来源)　·　[视频号封面](#视频号封面)　·　[本地渲染](#本地渲染)　·　[源码导览](#源码导览)　·　[重庆配乐 Prompt](#重庆配乐-prompt)　·　[苏州配乐 Prompt](#苏州配乐-prompt)　·　[千岛湖配乐 Prompt](#千岛湖配乐-prompt)　·　[杭州四季分镜与配乐](src/silkcut/README.md)　·　[北京飞行版分镜与动作](docs/beijing.md)　·　[千岛湖音效设计](#水滴拟音版的音效设计)　·　[声音设计 Prompt](#声音设计-prompt)
+
+## 听见北京 · 等一声鸽哨
+
+[![《听见北京》拟音精修版。景山万春亭前，一只带着金色鸽哨的鸽子落在栏杆上，身后是金色的故宫全景。](docs/beijing-postcard.jpg)](https://github.com/wifecooky/hear-city/releases/tag/v1.10.0)
+
+她想把整座故宫拍进一张照片。退了几步，取景框里还是只有太和殿。一按快门，鸽子又抢了镜。她循着哨声登上景山，终于能拍下全景了。这回，她却放下了相机，等那只鸽子回来。
+
+**拟音精修版 · 80 秒 · 无旁白**　[18 秒试看](https://github.com/wifecooky/hear-city/releases/download/v1.10.0/beijing-postcard-foley-18s.mp4) · [1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.10.0/beijing-postcard-foley-1080p48.mp4) · [720p24](https://github.com/wifecooky/hear-city/releases/download/v1.10.0/beijing-postcard-foley-720p24.mp4) · [单听拟音，带画面](https://github.com/wifecooky/hear-city/releases/download/v1.10.0/beijing-postcard-effects-only-720p24.mp4) · [校验值](https://github.com/wifecooky/hear-city/releases/download/v1.10.0/SHA256SUMS)
+
+18 秒试看保留了铛铛车、第一次抢镜和鸽子落栏后的第二声快门。完整版共 16 个镜头，1080p 版为 48 fps，720p 轻量版为 24 fps。[分镜和生成源码](src/beijing/postcard/) · [本地渲染](#北京拟音精修版) · [发行页 v1.10.0](https://github.com/wifecooky/hear-city/releases/tag/v1.10.0) · [另看 60 秒飞行精修版](#听见北京--一声鸽哨)
+
+### 北京配乐 Prompt
+
+成片由两首 Suno 器乐曲剪辑而成，选用[《听见千岛湖 · 山水之间》A](https://suno.com/song/ade2e19a-f7c3-4742-94d9-f3f76c2787f8) 和 [《最忆是杭州 · 四季》A](https://suno.com/song/0a293f08-bf89-4684-aedb-05d688975629)。开头先听见电车，第一次按下快门时音乐暂退。镜头越过红柱，弦乐伴着万千屋顶展开，最后由钢琴收住。
+
+| 成片时间 | 原曲起点 | 画面与声音 |
+| --- | --- | --- |
+| 1.91–20.84 秒 | 千岛湖 A，0 秒 | 拨弦跟着举机与倒退，在鸽子抢镜前淡出 |
+| 25.89–64.75 秒 | 千岛湖 A，17.23 秒 | 飞越屋脊，登上景山，等鸽哨再响 |
+| 63.83–79.84 秒 | 杭州 A，56.41 秒 | 大提琴接入钢琴，留出落栏与第二次快门的空间 |
+
+三组提示词均用 Suno Advanced、v6-mini，Lyrics 留空，Weirdness 和 Style Influence 均为 50，关闭 Max Mode 和 Personalize。千岛湖和杭州分别指定 60 秒和 72 秒。北京另以自动时长生成了[试听 A](https://suno.com/song/bfa3788e-d66c-462e-a554-66d8db1a7ced) 和[试听 B](https://suno.com/song/d6f58c7e-406f-422c-8694-ba3d6e3b6591)，这两首未用于发行视频。[提示词文件](src/beijing/postcard/sources/) · [配乐剪辑代码](src/beijing/postcard/score.py)
+
+<details>
+<summary>千岛湖 A · 入片配乐 · 展开 Styles 原文</summary>
+
+```text
+Instrumental only. A 60-second original acoustic nature documentary score for Qiandao Lake, China. Joyful sense of discovery, clear D major pentatonic, lilting 6/8, breathing tempos. Begin at once with a memorable A D B A F# call on bright plucked Chinese ruan, answered by warm piano. At 5s the camera flies above emerald islands, flowing harp and buoyant cellos. At 14s dive underwater, thin to felt piano and low bowed strings, a gentle echo of a sunken city, curious and luminous. At 25s break into daylight with one deep live drum and an ascending string line. At 34s playful pizzicato and hand percussion for cycling. At 39s unfurl a glorious soaring violin melody over red sails. Breathe at 44s, one expansive golden sunset at 49s. At 54s reprise the opening on soft piano, resolve by 58s with natural decay. Real players and wood. No voices, humming, choir, flutes, dizi, synths, beats, electronic pads, trailer hits, field recordings or effects.
+```
+
+</details>
+<details>
+<summary>杭州 A · 入片尾奏 · 展开 Styles 原文</summary>
+
+```text
+Instrumental only, original 72-second acoustic score for a joyful four-season journey through Hangzhou. Luminous G major, Chinese pentatonic melody, a lilting 6/8 boat rhythm, human rubato. Start immediately with a memorable rising four-note D G A B motif on soft upright piano, answered by delicate silk-string pipa and a few pearly yangqin notes. At 6s, playful pizzicato cello and violins skip with the footsteps. Open to sunlit hills at 16s. Thin out to two quiet notes at 21s for tea. At 25s the strings carry a lyrical, expansive summer melody. Take a breath at 38s. One exhilarating orchestral crest from 44 to 55s with live skin drums and sweeping bowed strings. A clean pause as snow falls at 55s. Slower solo piano reprise with warm cello, resolve by 69s and let the room decay. Natural wood, intimate real players. No voices, singing, choir, flutes, dizi, synths, electronic beats, trailer hits, sound effects or field recordings.
+```
+
+</details>
+<details>
+<summary>《听见北京 · 等一声鸽哨》· 试听曲，未入片 · 展开 Styles 原文</summary>
+
+```text
+Original instrumental score for an animated autumn travel film in Beijing, about 80 seconds. Warm, playful and full of discovery. Live chamber ensemble with human timing, D major, lilting 4/4 around 96 BPM. A bright plucked liuqin makes a short three-note call and muted pizzicato strings answer. A young traveller backs up to fit the Forbidden City into her camera; a cheeky pigeon steals the picture. Leave little rests for two shutter clicks. A nimble yangqin and soft hand percussion quicken up winding stone steps. Around 48 seconds, pull back the curtain for ONE luminous sweeping major-key string melody with warm cello and acoustic piano as a sea of golden palace roofs opens up. Let the music fall to a hush. Repeat the first three notes tenderly with the full ensemble and resolve to a long warm chord with a quiet natural tail. Breath and room between phrases. No vocals, no choir, no speech, no flute, no synths, no heavy drums, no sound effects.
+```
+
+</details>
+
+### 北京音效素材来源
+
+下列七份录音来自 Freesound，均标注为 [CC0](https://creativecommons.org/publicdomain/zero/1.0/)，用来为动画拟音。铛铛车声取自历史电车录音，并非前门现场采录。[新增录音和来源文件](assets/beijing/field/) · [采样剪辑](src/beijing/postcard/field.py) · [拟音时间表](src/beijing/postcard/sources/foley.json)
+
+| 声音 | 录音作者与原始页面 | 片中处理 |
+| --- | --- | --- |
+| 前门铛铛车 | craigsmith · [G50-01-Trolley Street Scene.wav](https://freesound.org/people/craigsmith/sounds/437592/) | 双铃分别在 0.680 和 1.063 秒响起。另剪车轮声，让它随车向画面右侧靠近。 |
+| 老式胶片单反 | khenshom · [Old SLR film camera film advance lever and shutter button click](https://freesound.org/people/khenshom/sounds/516486/) | 第 21 秒和第 70 秒各用同一台相机的一次真实快门，第二次稍轻。 |
+| 鸽子扑翼 | 5ro4 · [pigeons flying wings noise.wav](https://freesound.org/people/5ro4/sounds/701283/) | 截取四段短促的翅声，跟随画面里向下拍翼的时刻。 |
+| 衣料与扇风 | _stubb · [Wing Flap 2.wav](https://freesound.org/people/_stubb/sounds/389633/) | 用外套抖动的低频补足近景的风声，也用在举机和放下相机时。 |
+| 石面脚步 | SecureSubset · [Footsteps - Stone, Rock, Concrete, Cement](https://freesound.org/people/SecureSubset/sounds/813622/) | 从六次落脚中选取片段，按鞋底接地和登阶节奏排列。 |
+| 纸页 | pierreluclandry · [Turning a page in a book](https://freesound.org/people/pierreluclandry/sounds/840192/) | 取翻页声的轻擦部分，配合两张相纸先后滑入手记。 |
+| 筒子河水声 | AugustSandberg · [Kayaking in calm weather](https://freesound.org/people/AugustSandberg/sounds/509323/) | 沿用[苏州篇水声片段](assets/suzhou/water.wav)，在角楼倒影镜头中分两次进入。 |
+
+[鸽哨与爪尖触木声](src/beijing/foley.py)由程序合成。哨声随飞行方向移动，在鸽子落下前收住。两只脚相隔两帧触木，等翅膀折好后才响起第二声快门。[混音代码](src/beijing/postcard/sync.py)记录了声像、音量和淡入淡出。成片供个人非商业欣赏，仓库不附独立 Suno 原曲。
 
 ## 听见重庆 · 过江竖屏
 
@@ -439,7 +503,7 @@ make -j 4 suzhou-review
 
 画面可在本地渲染。正片使用 H.264 视频和 AAC 立体声。《听见重庆》《听见苏州》《听见千岛湖》月夜精修版和《最忆是杭州》为 48 fps，《听见北京》支持 24 和 48 fps，《听见杭州》和千岛湖水下狮城篇为 24 fps。成片保存在 `outputs/`，分镜和中间音轨保存在 `build/`。
 
-[重庆过江竖屏版](#重庆过江竖屏版)　·　[重庆过江精修版](#重庆过江精修版)　·　[苏州行舟入画版](#苏州行舟入画版)　·　[千岛湖月夜精修版](#千岛湖月夜精修版)　·　[最忆是杭州](#最忆是杭州双配乐版)　·　[北京](#北京飞行精修版)　·　[千岛湖水滴拟音版](#千岛湖水滴拟音版)　·　[千岛湖清音版](#千岛湖清音版)　·　[杭州](#杭州精修版)
+[北京拟音精修版](#北京拟音精修版)　·　[重庆过江竖屏版](#重庆过江竖屏版)　·　[重庆过江精修版](#重庆过江精修版)　·　[苏州行舟入画版](#苏州行舟入画版)　·　[千岛湖月夜精修版](#千岛湖月夜精修版)　·　[最忆是杭州](#最忆是杭州双配乐版)　·　[北京](#北京飞行精修版)　·　[千岛湖水滴拟音版](#千岛湖水滴拟音版)　·　[千岛湖清音版](#千岛湖清音版)　·　[杭州](#杭州精修版)
 
 在 macOS Apple Silicon、Python 3.12、Clang 和 FFmpeg 9.0.2 上验证。需要 C++17 编译器、Make、FFmpeg 和 ffprobe，FFmpeg 需包含 `libx264`、`libx264rgb` 与 AAC 编码器。建议留出至少 4 GB 可用空间。已有源码时，从仓库根目录创建虚拟环境即可。
 
@@ -450,6 +514,16 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
+
+### 北京拟音精修版
+
+```sh
+make beijing-postcard-check    # 18 条接触轨迹、两张检查图和封面
+make beijing-postcard-sound    # 生成拟音和混音，无需渲染画面
+make beijing-postcard          # 生成两档完整影片、18 秒试看和独立拟音视频
+```
+
+结果写入 `outputs/beijing-postcard/`。没有原曲时可离线生成带拟音的全片。有权使用两首 Suno A 原曲时，分别放在 `build/lake48/suno/A.m4a` 和 `build/silkcut/suno/A.m4a`。已有无声母片时，可用 `make beijing-postcard-mux` 重新混音封装。详见[北京拟音精修版制作说明](src/beijing/postcard/)。
 
 ### 重庆过江竖屏版
 
@@ -598,7 +672,7 @@ make verify
 
 ## 源码导览
 
-[苏州行舟入画版](src/suzhou/)　·　[千岛湖月夜精修版](src/lake48/)　·　[杭州四季篇](src/silkcut/)　·　[水声精修版](src/afterrain/)　·　[听见杭州与共享绘图代码](src/)　·　[千岛湖水下狮城篇](src/qiandao/)　·　[北京](src/beijing/)　·　[验证脚本](tests/)
+[北京拟音精修版](src/beijing/postcard/)　·　[苏州行舟入画版](src/suzhou/)　·　[千岛湖月夜精修版](src/lake48/)　·　[杭州四季篇](src/silkcut/)　·　[水声精修版](src/afterrain/)　·　[听见杭州与共享绘图代码](src/)　·　[千岛湖水下狮城篇](src/qiandao/)　·　[北京](src/beijing/)　·　[验证脚本](tests/)
 
 | 想调整 | 源码入口 |
 | --- | --- |
@@ -616,7 +690,8 @@ make verify
 | 西湖月色、雨巷红伞、夏荷锦鲤与钱塘烟花 | [lake.py](src/afterrain/lake.py)、[canal.py](src/afterrain/canal.py)、[garden.py](src/afterrain/garden.py) 和 [river.py](src/afterrain/river.py) |
 | 西湖桨声、首尾水波与试听片段 | [quiet_lake.py](src/afterrain/quiet_lake.py) 中的 `blade`、`lake` 和 `preview` |
 | 无笛版的钢琴、短弦、拟音与混音 | [score.py](src/afterrain/score.py) 中的 `felt`、`silk_pair`、`foley` 和 `mix` |
-| 北京的 13 个镜头与两种帧率 | [timeline.py](src/beijing/timeline.py)、[render.py](src/beijing/render.py) 和 [export.py](src/beijing/export.py) |
+| 北京拟音精修版的 16 个镜头、举机动作与两次定格 | [shots.py](src/beijing/postcard/shots.py)、[traveller.py](src/beijing/postcard/traveller.py) 和 [album.py](src/beijing/postcard/album.py) |
+| 北京飞行精修版的 13 个镜头与两种帧率 | [timeline.py](src/beijing/timeline.py)、[render.py](src/beijing/render.py) 和 [export.py](src/beijing/export.py) |
 | 前门、太和殿和桥上的行人 | [walk.py](src/beijing/walk.py) 中的 `foot`、`pose` 和 `figure` |
 | 鸽群飞行、翼尖和归巢收翅 | [pigeon.py](src/beijing/pigeon.py)、[wing.py](src/beijing/wing.py) 和 [arrival.py](src/beijing/arrival.py) |
 | 北京的配乐、鸽哨与环境拟音 | [orchestra.py](src/beijing/orchestra.py)、[foley.py](src/beijing/foley.py) 和 [mix.py](src/beijing/mix.py) |

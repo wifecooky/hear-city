@@ -59,3 +59,8 @@ beijing-docs: beijing-preview beijing-sound
 	printf "file '%s.jpg'\n" dawn qianmen corner overlook lake home > outputs/beijing/selection.txt
 	ffmpeg -nostdin -v error -y -f concat -i outputs/beijing/selection.txt \
 	    -vf 'scale=512:288:flags=lanczos,tile=3x2' -frames:v 1 -q:v 2 -update 1 docs/beijing-scenes.jpg
+
+# The 80-second postcard uses an isolated edit and leaves the 60-second film intact.
+.PHONY: beijing-postcard beijing-postcard-check beijing-postcard-sound beijing-postcard-mux
+beijing-postcard beijing-postcard-check beijing-postcard-sound beijing-postcard-mux:
+	PYTHON="$(PYTHON)" CXX="$(CXX)" sh src/beijing/postcard/build.sh $@

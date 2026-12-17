@@ -249,7 +249,7 @@ def urn():
         poly([(-5, -267), (11, -293, -4, -267, 3, -277), (9, -274, 13, -267, 4, -263)], "ffce54")
 
 
-def palace(t, *, disc_alpha=1.0):
+def palace(t, *, disc_alpha=1.0, flock=True):
     u = t / 5.5
     heaven(t, 2, 1245, 131, 64, disc_alpha=disc_alpha)
     mountains(t, 2, 517)
@@ -272,7 +272,8 @@ def palace(t, *, disc_alpha=1.0):
             )
     z = 0.886 + 0.214 * u
     imperial(x=800 - 725 * z, y=437 - 338 * z, w=1450, h=743, z=z, scale=1.43)
-    group(t, 165 + 391 * t, 122 + 24 * sin(t), 0.19, 1, 8, 15)
+    if flock:
+        group(t, 165 + 391 * t, 122 + 24 * sin(t), 0.19, 1, 8, 15)
     with move(800 - 800 * dolly, 800 + 71 * u - 800 * dolly, dolly):
         walk.visitors(t, walk.COURT)
     glow(1255, 162, 501, "ffbe52", 0.18)
@@ -358,7 +359,7 @@ def willows(seed):
     bricks(0, 363, 1324, 52, 27, "725548", "49292b", rng)
 
 
-def corner(t, *, disc_alpha=1.0):
+def corner(t, *, disc_alpha=1.0, flock=True):
     k = t / 4
     heaven(t, 3, 1131 - 16 * k, 232 + 10 * k, 82, 554, disc_alpha=disc_alpha)
     mountains(t, 3, 468)
@@ -376,7 +377,8 @@ def corner(t, *, disc_alpha=1.0):
     for x, y in [(405, 727), (121, 749), (732, 824), (1316, 609)]:
         f.ripple(x - 37 * t, y, (t + x * 0.1) % 3.77, 158, 0.146, "fff6c9", 0.64, 0.57)
     glow(1181, 203, 469, "ffe89c", 0.31)
-    group(t, 1603 - 291 * t, 219 - 28 * t, 0.209, -1, 9, 79)
+    if flock:
+        group(t, 1603 - 291 * t, 219 - 28 * t, 0.209, -1, 9, 79)
     f.willow(-64 - k * 116, 0, 1.11, t, 33, 21)
     branch(t, False, -469 - k * 82, -132, 0.94, 222, 1)
     scatter(t, 18, 10)
