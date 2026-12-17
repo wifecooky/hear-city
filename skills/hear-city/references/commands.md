@@ -24,7 +24,7 @@ python3 "$P/porcelain_guide.py"
 python3 "$S/render.py" animatic "$P" --art "$P/porcelain_story.py" --audio "$P/build/guide.wav"
 ```
 
-打开 `$P/build/animatic.mp4`。默认用系统中文字体。从仓库根目录运行时可追加 `--fonts "$PWD/assets/fonts"`。重新试片时跳过 init。横屏[绘图示例](../examples/porcelain_story.py)和[临时拟音](../examples/porcelain_guide.py)为原九镜时长设计，改故事时要同步改绘图和声音。该示例用合成瓷响、拉坯、窑火、木车和倒汤声判断节奏，未加旁白或 BGM。
+打开 `$P/build/animatic.mp4`。生成后停在[待确认](#分镜确认)。默认用系统中文字体。从仓库根目录运行时可追加 `--fonts "$PWD/assets/fonts"`。重新试片时跳过 init。横屏[绘图示例](../examples/porcelain_story.py)和[临时拟音](../examples/porcelain_guide.py)为原九镜时长设计，改故事时要同步改绘图和声音。该示例用合成瓷响、拉坯、窑火、木车和倒汤声判断节奏，未加旁白或 BGM。
 
 原先的几何白模、带审片栏的时间卡与封面示例继续保留，用于内部测试。以下命令沿用同一帧表，调用另外一套简化绘图。输出包括 `whitebox.mp4`、`audition.mp4` 和封面图，旧示范音轨只用一声瓷响。
 
@@ -44,29 +44,27 @@ python3 "$S/render.py" covers "$P" --art "$P/porcelain.py"
 P="$PWD/景德镇竖屏"
 python3 "$S/story.py" init "$P" --example --portrait
 python3 "$S/story.py" plan "$P"
-python3 "$S/render.py" board "$P" --art "$P/porcelain.py"
-python3 "$S/cues.py" "$P" --board
-python3 "$S/render.py" master "$P" --art "$P/porcelain.py"
+python3 "$P/porcelain_guide.py"
+python3 "$S/render.py" animatic "$P" --art "$P/porcelain.py"
 python3 "$S/render.py" covers "$P" --art "$P/porcelain.py"
 ```
 
 | 画幅 | 逻辑画布 | 动态分镜 | 高清母片 | `--lite` 轻量版 |
 | --- | --- | --- | --- | --- |
-| 16:9 | 1600 × 900 | 960 × 540 | 1920 × 1080 | 1280 × 720 |
-| 9:16 | 900 × 1600 | 540 × 960 | 1080 × 1920 | 720 × 1280 |
+| 16:9 | 1600 × 900 | 1280 × 720 | 1920 × 1080 | 1280 × 720 |
+| 9:16 | 900 × 1600 | 720 × 1280 | 1080 × 1920 | 720 × 1280 |
 
 **横版项目加做竖版**时，保留原来的 `film.json`，逐条命令传 `--portrait`。示例使用上面“环境与示例”的横版项目及新版绘图文件。旧版绘图代码需先适配[竖屏机位](directing.md#竖屏构图与复查)。
 
 ```sh
 P="$PWD/景德镇预演"
 python3 "$S/story.py" plan "$P" --portrait
-python3 "$S/render.py" board "$P" --portrait --art "$K/examples/porcelain.py"
-python3 "$S/cues.py" "$P" --portrait --board
-python3 "$S/render.py" master "$P" --portrait --art "$K/examples/porcelain.py"
+python3 "$S/render.py" animatic "$P" --portrait --art "$K/examples/porcelain.py" --audio "$P/build/guide.wav"
+python3 "$S/review.py" status "$P" --portrait
 python3 "$S/render.py" covers "$P" --portrait --art "$K/examples/porcelain.py"
 ```
 
-主画幅写入 `build/`，另一画幅写入 `build/9x16/` 或 `build/16x9/`，其中的 `audition.mp4` 是有拟音的预演。混音时使用对应目录的 `master.mp4` 和 `effects.wav`，用不同的 `--out` 目录保留两版。`mix.py` 自动识别画幅。`verify.py`、`continuity.py`、`recheck.py` 检查另一画幅时同样传入 `--portrait` 或 `--aspect 16:9`。
+主画幅写入 `build/`，另一画幅写入 `build/9x16/` 或 `build/16x9/`，各自的 `animatic.mp4` 和 `review.json` 分别对应待看视频和确认记录。两种画幅分开确认。竖版示例采用简化构图。混音时使用对应目录的 `master.mp4` 和 `effects.wav`，用不同的 `--out` 目录保留两版。`mix.py` 自动识别画幅。`verify.py`、`continuity.py`、`recheck.py` 检查另一画幅时同样传入 `--portrait` 或 `--aspect 16:9`。
 
 ## 新城市
 
@@ -83,7 +81,7 @@ python3 "$S/story.py" init "$P" --city "苏州" --title "听见苏州" --motif "
 | aspect | 画幅，`16:9` 或 `9:16`。两种画幅共用镜头时长和声音事件 |
 | fps, duration | 整数帧率与总秒数。镜头秒数之和须一致，总帧数须为整数 |
 | shots | 有序镜头清单，可自由增删、重排。各镜 `id` 唯一，限字母数字、下划线和短横线 |
-| seconds, view, sound, cut | 镜头秒数、可见动作、听到的声音、衔接方式。最后一镜写如何收束。beat 可作为预演卡标题 |
+| seconds, view, sound, cut | 镜头秒数、可见动作、听到的声音、衔接方式。最后一镜写如何收束。beat 可作为预演卡标题。关键动作可另记在 motion 字段中，变更时重新送看 |
 | music, cue | music 填配乐整体方向，例如速度、节拍、调式、动机与禁用音色。cue 填该镜起点的音乐变化，留空即延续。建议用英文，程序添加秒数。没有 music 时省略 Styles |
 | events | 可选音效列表。每个事件相对本镜开始计时，可提前或延后进入，最终必须完整落在片内 |
 
@@ -94,13 +92,44 @@ python3 "$S/render.py" board "$P"
 
 帧边界按累计秒数统一取整，首帧包含、尾帧不含。`build/分镜.md` 便于审阅，`timeline.json` 供渲染器使用，`Suno-Styles.txt` 是时间对齐的草案。改稿后重新 plan，并重新生成受影响的画面与声音。实际使用的 Prompt、生成参数、素材来源与授权写在 `sources/记录.md`，避免被草案覆盖。脚本不会提交 Suno 请求。
 
+## 分镜确认
+
+**先给用户看整片。** 按目标画幅画出能辨认的城市、人物与关键动作。用环境声和跟动作同步的临时拟音把故事连起来。音乐可以后定。已编排 `events` 的项目可先用 `python3 "$S/cues.py" "$P"` 生成 `effects.wav`。完整分镜依次选用显式 `--audio`、当前画幅输出目录里的 `guide.wav` 或 `effects.wav`。
+
+```sh
+python3 "$S/render.py" animatic "$P" --art "$P/art.py"
+python3 "$S/review.py" status "$P"
+```
+
+生成整片会登记新的待确认版本，打印视频路径和版本号。助手在对话里直接给出可播放的 MP4、版本号、故事线和关键时间点，说明临时声音。请用户一起看故事是否让人想去、镜头能否接上、动作是否自然。**到这里停下，等待用户反馈。** 白模、时间卡、骨架、静帧、片段和技术检查都不能替代这次看片。
+
+**收到反馈后再分两种情况处理。**
+
+- 要改故事、镜头或动作时，先运行 `python3 "$S/review.py" revise "$P"` 撤销原记录，更新分镜及对应绘图，再送看完整新版本。只改了绘图代码里的走位也一样。只同意部分内容时不执行 `approve`。
+- 用户看片后明确同意当前版的故事、镜头和动作，例如“这版 OK，可以精渲”，由助手用**用户实际看到的版本号**记录。用户不必自己运行命令。以下命令与出分镜分开执行，不要自动读取最新版本号代签。
+
+```sh
+python3 "$S/review.py" approve "$P" --version "$SEEN_VERSION" --story --shots --motion
+```
+
+**确认后精渲。** `style` 和 `master` 在载入绘图前检查本画幅记录，`--shot` 和 `--cache` 也会检查。改配乐、音效事件、样帧位置可沿用原确认。重新生成整片分镜会重新进入待确认状态。`review.json` 与分镜 MP4 请一起保留。
+
+```sh
+python3 "$S/render.py" style "$P" --art "$P/art.py"
+python3 "$S/render.py" master "$P" --art "$P/art.py"
+```
+
+外部引擎把成片等长的预览导出到对应画幅的 `animatic.mp4`，用 `python3 "$S/review.py" submit "$P"` 登记。内置渲染器自动登记，无需重复操作。外部精渲命令前执行 `python3 "$S/review.py" require "$P"`，检查失败就停止。所有命令对追加画幅都须传相同的 `--portrait` 或 `--aspect`。
+
+脚本检查画幅、时长、画面变化、明显色彩与可听声音，视频格式为短边 720 或 1080 的 H.264，48 kHz AAC 双声道。记录关联 `film.json` 的视觉内容和视频校验值。脚本无法判断叙事质量、识别所有绘图代码改动或读取用户对话，需由助手核对本次反馈并如实记录。
+
 ## 分镜、白模、动作与样帧
 
 先按 [v2.0 动作复用手册](rig.md) 为 `art.py` 增加绘制函数。新阶段共享 `film.json` 的帧表和 `--shot` 选镜方式。竖屏优先调用带 `_portrait` 后缀的函数。动态分镜、白模与骨架使用独立入口，缺少相应函数时会提示补画。
 
 | 模式 | 绘制函数 | 48 fps 项目的默认输出 |
 | --- | --- | --- |
-| `animatic` | `draw_animatic(plan,row,u,t)` | 看片用的彩色动态分镜，短边 720，24 fps。可用 `--audio` 加临时声轨。竖屏可实现 `draw_animatic_portrait` |
+| `animatic` | `draw_animatic(plan,row,u,t)` | 看片用的彩色动态分镜，短边 720，24 fps。整片需有声，`--shot` 可单独无声试片。竖屏可实现 `draw_animatic_portrait` |
 | `whitebox` | `draw_whitebox(plan,row,u,t)` | 短边 360，12 fps。可用 `--audio` 同步临时声音 |
 | `rig` | `draw_rig(plan,row,u,t)` | 短边 720，48 fps。自行画接触点、骨架和特写 |
 | `style` | `draw(plan,row,u,t)` | 短边 1080，每镜一张 PNG。可在镜头填写 `"style_at": [0,0.5,1]`，按本镜首末帧之间的位置采样 |
@@ -120,11 +149,10 @@ python3 "$S/render.py" board "$P"
 ```sh
 python3 "$S/render.py" board "$P" --art "$P/art.py"
 python3 "$S/cues.py" "$P" --board
-python3 "$S/render.py" master "$P" --art "$P/art.py"
 python3 "$S/render.py" covers "$P" --art "$P/art.py"
 ```
 
-`build/` 是可再生成的工作文件夹。默认 48 fps 项目的分镜为 12 fps，母片为 48 fps。`master.mp4` 只有画面。已有绘制引擎时也可直接使用其母片，无需迁移图形代码。
+`build/` 是可再生成的工作文件夹。默认 48 fps 项目的 `board` 时间卡和 `audition.mp4` 为 12 fps，`animatic` 为 24 fps，母片为 48 fps。`master.mp4` 只有画面。已有绘制引擎时也可直接使用其母片，无需迁移图形代码。
 
 ## 动作与转场检查
 

@@ -6,6 +6,7 @@ import subprocess as sp
 import sys
 import tempfile
 import unittest
+from review_fixture import accept_fixture
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import framing
@@ -87,9 +88,12 @@ class PortraitTest(unittest.TestCase):
         (p / "film.json").write_text(json.dumps(plan), encoding="utf8")
         art = p / "porcelain.py"
         run("story.py", "plan", p)
-        for mode in ("board", "covers", "master"):
+        for mode in ("board", "covers"):
             run("render.py", mode, p, "--art", art)
         run("cues.py", p, "--board")
+        run("render.py", "animatic", p, "--art", art)
+        accept_fixture(p)
+        run("render.py", "master", p, "--art", art)
         self.assertEqual(dimensions(b / "audition.mp4"), (540, 960))
         for name, shape in (
             ("profile", (1080, 1440)),

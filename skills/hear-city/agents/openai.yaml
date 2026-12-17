@@ -1,4 +1,4 @@
 interface:
   display_name: "听见一座城"
-  short_description: "从彩色动态分镜到城市文旅动画，复用手部骨架、服饰与动作，支持横竖屏"
-  default_prompt: "用 $hear-city 做一支无旁白城市文旅片，先用有声彩色动态分镜讲清旅行故事，再试关键动作、看精修样帧，最后精修成片。"
+  short_description: "先看全片有声彩色动态分镜，确认故事、镜头和动作后再精渲，支持横竖屏"
+  default_prompt: "用 $hear-city 做一支无旁白城市文旅片，先把全片有声彩色动态分镜给我看，等我确认故事、镜头和动作后再精渲。"

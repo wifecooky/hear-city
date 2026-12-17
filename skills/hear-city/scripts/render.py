@@ -12,6 +12,7 @@ import numpy as np
 import skia as sk
 
 import ink
+import review
 from framing import PORTRAIT, add_aspect, layout, size
 from ink import rect, text, line, oval, move
 from story import load
@@ -85,6 +86,23 @@ def covers(folder, plan, art, fonts):
 def render(args):
     plan, rows = load(args.folder)
     plan, out = layout(args.folder, plan, args.aspect)
+    if args.mode in ("style", "master"):
+        review.require(plan, out)
+    full_preview = args.mode == "animatic" and args.shot is None
+    if full_preview and args.audio is None:
+        args.audio = next(
+            (
+                out / name
+                for name in ("guide.wav", "effects.wav")
+                if (out / name).is_file()
+            ),
+            None,
+        )
+        if not args.audio:
+            raise ValueError(
+                "整片分镜需要声音。请传 --audio，或准备本画幅的 guide.wav / cues.py 生成的 effects.wav。"
+            )
+        print(f"分镜音轨 {args.audio}")
     aspect = plan["aspect"]
     cw, ch = plan["canvas"]
     art = {}
@@ -119,7 +137,7 @@ def render(args):
         next(
             i
             for i in range(max(1, fps // (24 if animatic else 12)), 0, -1)
-            if fps % i == 0
+            if fps % i == 0 and (not full_preview or rows[-1]["end"] % i == 0)
         )
         if preview
         else 1
@@ -164,6 +182,10 @@ def render(args):
             f"apad,atrim=duration={length}",
             "-c:a",
             "aac",
+            "-ar",
+            "48000",
+            "-ac",
+            "2",
             "-b:a",
             "192k",
         ]
@@ -291,6 +313,9 @@ def render(args):
             return
         if enc.returncode:
             raise ValueError(f"FFmpeg 编码失败 {enc.returncode}")
+        if full_preview:
+            review.submit(plan, out, tmp)
+            return
         tmp.replace(dst)
     finally:
         tmp.unlink(missing_ok=True)
@@ -309,10 +334,14 @@ if __name__ == "__main__":
     )
     parser.add_argument("--fonts", type=Path)
     parser.add_argument("--shot")
-    parser.add_argument("--audio", type=Path, help="按整片时轴对齐的白模临时音轨")
+    parser.add_argument(
+        "--audio",
+        type=Path,
+        help="整片临时音轨。完整 animatic 默认查找本画幅的 guide.wav 或 effects.wav",
+    )
     parser.add_argument("--cache", type=Path, help="分层缓存目录，需实现 draw_layers")
     add_aspect(parser)
     try:
         render(parser.parse_args())
-    except (ValueError, OSError) as e:
+    except (ValueError, OSError, sp.CalledProcessError) as e:
         raise SystemExit(str(e)) from None

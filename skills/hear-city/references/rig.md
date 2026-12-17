@@ -15,11 +15,10 @@ python3 "$S/story.py" plan "$P"
 PYTHONPATH="$S" python3 -B "$D/audit.py" --report "$P/build/check.json"
 python3 "$S/render.py" whitebox "$P" --art "$D/study.py" --cache "$P/cache"
 python3 "$S/render.py" rig "$P" --art "$D/study.py"
-python3 "$S/render.py" style "$P" --art "$D/study.py"
 ffmpeg -v error -n -i "$P/build/rig.mp4" -an -vf 'setpts=2*PTS' -r 24 -c:v libx264 -crf 16 "$P/build/rig-slow.mp4"
 ```
 
-看 `build/whitebox.mp4` 的动作幅度、`rig.mp4` 的手腕和指位、`rig-slow.mp4` 的换向、`style-*.png` 的肤色与袖口。只查一段时在 render 命令末尾加 `--shot sugar` 等。加 `--portrait` 将采用另一套排版，文件写到 `build/9x16/`。缺中文字体时给 render 命令追加 `--fonts` 和字体目录。
+看 `build/whitebox.mp4` 的动作幅度、`rig.mp4` 的手腕和指位、`rig-slow.mp4` 的换向。整片通过[分镜确认](commands.md#分镜确认)后，用 `style` 检查肤色与袖口。只查一段时在 render 命令末尾加 `--shot sugar` 等。加 `--portrait` 将采用另一套排版，文件写到 `build/9x16/`。缺中文字体时给 render 命令追加 `--fonts` 和字体目录。
 
 | 试片秒数 | 镜头 | 取样范围，末帧不含 | 复用与检查 |
 | --- | --- | --- | --- |

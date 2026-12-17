@@ -202,6 +202,9 @@ def compile_plan(folder, aspect=None):
         lines[4],
         f"配乐草案 {len(draft)} 字符" if draft else "未填写 music，不生成配乐草案。",
     )
+    print(
+        "新片或重剪先用 render.py animatic 交付全片有声彩色动态分镜。用户确认故事、镜头和动作后再精渲。"
+    )
     if (rows[-1]["end"] - rows[-1]["first"]) / fps < 4:
         print("审片提醒：末镜不足 4 秒，复核落款阅读时间及尾奏。")
 

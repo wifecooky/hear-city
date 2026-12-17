@@ -8,6 +8,7 @@ import json
 import sys
 import tempfile
 import unittest
+from review_fixture import accept_fixture
 from unittest.mock import patch
 import subprocess as sp
 
@@ -140,9 +141,11 @@ class FilmTest(unittest.TestCase):
             (folder / "film.json").write_text(json.dumps(plan))
             art = folder / "porcelain.py"
             run("story.py", "plan", folder)
+            run("cues.py", folder)
+            run("render.py", "animatic", folder, "--art", folder / "porcelain_story.py")
+            accept_fixture(folder)
             run("render.py", "master", folder, "--art", art)
             run("render.py", "covers", folder, "--art", art)
-            run("cues.py", folder)
             b = folder / "build"
             out = folder / "exports" / "test"
             music = folder / "audio" / "guide.wav"

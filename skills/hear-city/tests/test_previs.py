@@ -6,6 +6,7 @@ import subprocess as sp
 import sys
 import tempfile
 import unittest
+from review_fixture import accept_fixture
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -81,6 +82,15 @@ class Previs(unittest.TestCase):
             (360, 640, "6", "12/1"),
         )
         self.assertAlmostEqual(float(tracks[1]["duration"]), 0.5, places=2)
+        self.assertFalse((self.b / "9x16/review.json").exists())
+        self.render(
+            "animatic",
+            "--cache",
+            self.cache,
+            "--audio",
+            ROOT / "examples" / "porcelain.wav",
+        )
+        accept_fixture(self.p)
         self.render("style")
         self.assertEqual(len(list(self.b.glob("style-*.png"))), 3)
         self.assertFalse((self.b / "master.mp4").exists())
@@ -127,13 +137,16 @@ class Previs(unittest.TestCase):
                 S / "render.py",
                 "animatic",
                 self.p,
+                "--shot",
+                "sugar",
                 "--portrait",
                 "--art",
                 f,
             ],
             stdout=sp.DEVNULL,
         )
-        v = media.streams(self.b / "9x16/animatic.mp4")[0]
+        self.assertFalse((self.b / "9x16/review.json").exists())
+        v = media.streams(self.b / "9x16/animatic-sugar.mp4")[0]
         self.assertEqual((v["width"], v["height"], v["nb_frames"]), (720, 1280, "12"))
 
     def test_missing_whitebox_never_draws_finished_art(self):

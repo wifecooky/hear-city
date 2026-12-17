@@ -302,6 +302,11 @@ def draw_portrait(plan, row, u, t):
         rect(0, 0, 900, 1600, "0b2034", smooth((u - 0.76) / 0.24))
 
 
+def draw_animatic_portrait(plan, row, u, t):
+    """Use the simplified vertical timing study for the portrait example."""
+    draw_portrait(plan, row, u, t)
+
+
 def draw_whitebox(plan, row, u, t):
     """Stage all nine beats with the delivery camera and timing, without painting detail."""
     w, h = plan["canvas"]
