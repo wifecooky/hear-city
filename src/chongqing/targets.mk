@@ -51,3 +51,5 @@ chongqing chongqing-foley: chongqing-picture chongqing-audio | outputs
 chongqing-review: chongqing-picture
 chongqing-verify chongqing-review: chongqing-check
 	$(CQPY) $(CQ)/finish.py $(if $(filter chongqing-review,$@),review,verify)
+
+include $(CQ)/portrait/targets.mk

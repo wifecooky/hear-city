@@ -2,6 +2,8 @@
 
 [1080p 原片](https://github.com/wifecooky/hear-city/releases/download/v1.8.0/chongqing-river-suno-48fps-1080p.mp4) · [720p 与前 28 秒预览](https://github.com/wifecooky/hear-city/releases/tag/v1.8.0) · [分镜和声音事件](film.json) · [Suno Prompt](suno-styles.txt) · [生成参数与剪辑说明](../../README.md#重庆配乐-prompt)
 
+[手机竖屏版与 9∶16 封面](../../README.md#听见重庆--过江竖屏) · [竖屏生成源码和复现命令](portrait/)
+
 ![电梯、李子坝单轨、山城巷、灯笼、九宫格火锅、索道车门、过江、洪崖洞和南滨路](../../docs/chongqing-scenes.jpg)
 
 全片 75 秒，共 3,600 帧。按 1600 × 900 的场景坐标逐帧绘制到 1920 × 1080 的画面，以 48 fps 输出 H.264 视频和 48 kHz 双声道 AAC。发布版实测响度 −16.2 LUFS，真峰值 −3.32 dBTP。
