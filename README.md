@@ -2,7 +2,7 @@
 
 杭州的[一滴水](assets/drop.wav)、千岛湖的浪花、北京的[一声鸽哨](docs/beijing-whistle.wav)、苏州平江河上的木橹、重庆二十二层的一声到站铃。每部动画从一种声音出发。这里收录成片、逐帧绘图源码、拟音、配乐提示词和视频号封面。
 
-**制作下一座城市**　[hear-city 使用方法](#hear-city-使用方法)　·　[下载 Skill v1.2.0 ZIP](https://github.com/wifecooky/hear-city/releases/download/hear-city-v1.2.0/hear-city-v1.2.0.zip)　·　[查看脚本](skills/hear-city/scripts/)
+**制作下一座城市**　[hear-city 使用方法](#hear-city-使用方法)　·　[手机竖屏用法](#制作手机竖屏版)　·　[下载 Skill v1.3.0 ZIP](https://github.com/wifecooky/hear-city/releases/download/hear-city-v1.3.0/hear-city-v1.3.0.zip)　·　[查看脚本](skills/hear-city/scripts/)
 
 | 作品 | 时长 | 版本与入口 |
 | --- | --- | --- |
@@ -289,7 +289,7 @@ Instrumental only, original 72-second acoustic score for a joyful four-season jo
 
 ### 在 Codex 中使用
 
-1. 下载 [hear-city v1.2.0 独立安装包](https://github.com/wifecooky/hear-city/releases/download/hear-city-v1.2.0/hear-city-v1.2.0.zip)（[SHA-256](https://github.com/wifecooky/hear-city/releases/download/hear-city-v1.2.0/SHA256SUMS)），解压后把整个 `hear-city` 文件夹放进 `~/.agents/skills/`。已有仓库时也可以直接复制 [skills/hear-city](skills/hear-city/) 目录。
+1. 下载 [hear-city v1.3.0 独立安装包](https://github.com/wifecooky/hear-city/releases/download/hear-city-v1.3.0/hear-city-v1.3.0.zip)（[SHA-256](https://github.com/wifecooky/hear-city/releases/download/hear-city-v1.3.0/SHA256SUMS)），解压后把整个 `hear-city` 文件夹放进 `~/.agents/skills/`。已有仓库时也可以直接复制 [skills/hear-city](skills/hear-city/) 目录。
 2. 确认入口为 `~/.agents/skills/hear-city/SKILL.md`。在 Codex 新会话里输入 `$hear-city`，带上城市、声音和希望先看到的内容。只做故事策划可以直接开始，渲染前按[执行手册](skills/hear-city/references/commands.md#环境与示例)准备依赖。
 
 > 用 $hear-city 做《听见苏州》。清晨有人推开木窗，桥洞里传来第一声桨响。让观众看完想坐一次早船。先给我看开头和结尾怎样呼应，再做有声分镜，先别渲染正片。
@@ -341,6 +341,48 @@ python "$S/render.py" board "$P" --fonts "$PWD/assets/fonts"
 ```
 
 正式画面需要为新城市绘制场景，可参考 [porcelain.py](skills/hear-city/examples/porcelain.py)。按[导演与审片笔记](skills/hear-city/references/directing.md)细化表演和转场，再按[执行手册](skills/hear-city/references/commands.md#画面封面与音效)制作拟音、合成 A/B 配乐、校验成片和打包视频号素材。脚本只在本地处理文件，Suno 生成和视频号发布需另行操作。
+
+### 制作手机竖屏版
+
+[hear-city v1.3.0](https://github.com/wifecooky/hear-city/releases/tag/hear-city-v1.3.0) 支持在 Codex 里直接指定画幅。
+
+> 用 $hear-city --portrait 做《听见重庆》。从二十二层电梯门打开开始，跟着红衣姑娘坐索道过江。无旁白，先做 9:16 有声动态分镜。
+
+| 选项 | 动态分镜 | 无声母片 | 混音时加 `--lite` |
+| --- | --- | --- | --- |
+| `--portrait` 或 `--aspect 9:16` | 540 × 960 | 1080 × 1920 | 720 × 1280 |
+| `--aspect 16:9`（新项目默认） | 960 × 540 | 1920 × 1080 | 1280 × 720 |
+
+**新建竖屏项目**只需在 `init` 时指定一次，选择会写入 `film.json` 的 `aspect`。按[上面的环境说明](#用脚本跑通听见景德镇)安装依赖后，从仓库根目录运行以下示例。
+
+```sh
+S="$PWD/skills/hear-city/scripts"
+P="$PWD/outputs/景德镇竖屏"
+python "$S/story.py" init "$P" --example --portrait
+python "$S/story.py" plan "$P"
+python "$S/render.py" board "$P" --art "$P/porcelain.py" --fonts "$PWD/assets/fonts"
+python "$S/cues.py" "$P" --board
+python "$S/render.py" master "$P" --art "$P/porcelain.py" --fonts "$PWD/assets/fonts"
+python "$S/render.py" covers "$P" --art "$P/porcelain.py" --fonts "$PWD/assets/fonts"
+```
+
+打开 `$P/build/audition.mp4` 看有声分镜。`master.mp4` 是 48 fps 无声母片。`portrait.jpg` 是独立的 9:16 海报，另有视频号主页图 `profile.jpg` 和分享图 `share.jpg`。创作新城市时，把 `--example` 换成 `--city "成都" --motif "茶碗轻碰碗盖"`，按[新城市流程](#开始自己的城市)填写分镜并绘制场景。
+
+**已有横版加做竖版**时，跳过 `init`，给本次的分镜、渲染和试听命令都加上 `--portrait`。以下命令沿用前面的景德镇横版项目。竖版写入 `$P/build/9x16/`，原有 `film.json` 和横版文件保持不变。
+
+```sh
+P="$PWD/outputs/景德镇预演"
+ART="$PWD/skills/hear-city/examples/porcelain.py"
+python "$S/story.py" plan "$P" --portrait
+python "$S/render.py" board "$P" --portrait --art "$ART" --fonts "$PWD/assets/fonts"
+python "$S/cues.py" "$P" --portrait --board
+python "$S/render.py" master "$P" --portrait --art "$ART" --fonts "$PWD/assets/fonts"
+python "$S/render.py" covers "$P" --portrait --art "$ART" --fonts "$PWD/assets/fonts"
+```
+
+竖屏优先调用 [`draw_portrait`](skills/hear-city/examples/porcelain.py)，也可以在 `draw` 里读取 `plan["canvas"]`，按 900 × 1600 的逻辑画布重新安排人物、地标和运镜。旧代码若写死横屏坐标，需要先适配构图。混音时选用同一目录的 `master.mp4` 和 `effects.wav`，给竖版指定独立的 `--out` 目录。校验追加的竖版时用 `verify.py 影片.mp4 --project "$P" --portrait`。
+
+[双画幅命令](skills/hear-city/references/commands.md#选择画幅) · [竖屏构图与检查](skills/hear-city/references/directing.md#竖屏构图与复查) · [混音和导出](skills/hear-city/references/commands.md#对齐与混音) · [视频号备料](skills/hear-city/references/commands.md#视频号备料) · [重庆竖版成片](#听见重庆--过江竖屏)
 
 ### 检查动作与转场
 

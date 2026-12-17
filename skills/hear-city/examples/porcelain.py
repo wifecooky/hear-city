@@ -1,4 +1,4 @@
-"""A motion study, not a finished city film. Drawn at 1600 × 900."""
+"""A timing study with landscape and portrait compositions."""
 
 from math import sin, cos, pi, exp
 from ink import line, oval, poly, move, glow, rect, smooth, text, vert, clip, path
@@ -47,9 +47,10 @@ def bowl(x, y, z, base=SEA, decoration=1, depth=1):
         oval(0, -61, 231, depth * 33, vert(-95, -33, "a6c3c7", "f9f5e5"))
 
 
-def street(t):
-    rect(0, 0, 1600, 900, vert(0, 700, "83b1bc", "f4e4c2"))
-    oval(1096, 308, 120, 120, "ffedbb")
+def street(t, tall=False):
+    top = -205 if tall else 0
+    rect(0, top, 1600, 900 - top, vert(top, 700, "83b1bc", "f4e4c2"))
+    oval(1002 if tall else 1096, 308, 120, 120, "ffedbb")
     for j in range(3):
         pts = [
             (
@@ -88,10 +89,9 @@ def steam(t, x=800, y=507):
         poly(pts, MILK, 0.52 + 0.2 * cos(2.7 * t + j), 5)
 
 
-def draw(plan, row, u, t):
+def workshop(plan, row, u, t):
     key = row["id"]
     e = smooth(u)
-    rect(0, 0, 1600, 900, vert(0, 900, "afced3", "fcebc9"))
     if key in ("rim", "wheel"):
         r = 225 + 63 * e if key == "rim" else 288 + 50 * e
         k = 0 if key == "rim" else smooth(u / 0.55)
@@ -154,7 +154,6 @@ def draw(plan, row, u, t):
                 BLUE,
             )
     elif key == "kiln":
-        rect(0, 0, 1600, 900, INK)
         rect(401, 399, 798, 467, "923b2d")
         oval(800, 414, 399, 299, "923b2d")
         glow(800, 492, 441, "fca64c", 0.99)
@@ -163,6 +162,14 @@ def draw(plan, row, u, t):
             x = 800 + (295 - 128 * v) * sin(j * 1.3) + 12 * cos(v * 8 + j)
             oval(x, 717 - 533 * v, 2 + 2 * v, 7 + 2 * sin(j), "ffde77", sin(pi * v))
         bowl(800, 546, 0.98, "643930")
+
+
+def draw(plan, row, u, t):
+    key = row["id"]
+    e = smooth(u)
+    rect(0, 0, 1600, 900, INK if key == "kiln" else vert(0, 900, "afced3", "fcebc9"))
+    if key in ("rim", "wheel", "shape", "brush", "kiln"):
+        workshop(plan, row, u, t)
     elif key in ("lane", "market"):
         street(t - 33)
         if key == "lane":
@@ -221,3 +228,75 @@ def cover(plan, w, h):
         limit=0.82 * w,
     )
     line(w * 0.44, h * 0.32, w * 0.56, h * 0.32, "de8860", 6)
+
+
+def draw_portrait(plan, row, u, t):
+    """Reposition the artwork at native 900 × 1600 coordinates."""
+    key = row["id"]
+    e = smooth(u)
+    if key in ("rim", "wheel", "shape", "brush", "kiln"):
+        rect(0, 0, 900, 1600, vert(0, 1600, "659aa9", "c5dbd5", "ffe2b7"))
+        for x in (-530, -230, 300):
+            poly([(x, 0), (x + 210, 0), (x + 930, 1600), (x + 720, 1600)], MILK, 0.19)
+        # Keep the rim round and the drawing hand's full travel in frame.
+        scale = {"shape": 0.88, "brush": 0.75, "kiln": 1.02}.get(key, 1.12)
+        if key == "kiln":
+            rect(0, 0, 900, 1600, INK)
+            rect(43, 760, 814, 840, vert(760, 1600, "923b2d", "291c24"))
+        if key == "brush":
+            oval(450, 1000, 362, 79, INK, 0.13)
+            for x in (325, 569):
+                oval(x, 1145, 100, 46, MILK)
+                oval(x, 1145, 85, 34, BLUE if x < 450 else SEA)
+        with move(450, 744, scale), move(-800, -408):
+            workshop(plan, row, u, t)
+        return
+
+    # Stack sky, mountains, shopfront and table along the tall axis.
+    with move(-430, 220, 1.1):
+        street(min(t - 33, 16), tall=True)
+    rect(0, 1090, 900, 510, vert(1090, 1600, "426e7d", "284f5a"))
+    if key == "lane":
+        with move(450, 0, 1 + 4 * e, 1):
+            for side in (-1, 1):
+                with move(0, 0, side, 1):
+                    poly(
+                        [
+                            (0, -5),
+                            (0, 439),
+                            (171, 439, 260, 556, 260, 757),
+                            (260, 1600),
+                            (460, 1600),
+                            (460, -5),
+                        ],
+                        INK,
+                    )
+        return
+    if key == "market":
+        with move(450, 908, 1.32 - 0.65 * e):
+            for j in range(2):
+                rect(
+                    -900,
+                    27 + j * 307,
+                    1800,
+                    720 if j else 312,
+                    "b47b50" if j else "84513a",
+                )
+                for i in range(-2, 3):
+                    bowl(i * 523 + j * 262, j * 307, 0.94, BLUE if (i + j) % 2 else SEA)
+        return
+    if key not in ("breakfast", "return"):
+        raise ValueError(f"未绘制 {key}")
+    rect(0, 0, 900, 1600, BLUE, 0.52 if key == "return" else 0.52 * e)
+    rect(0, 1043, 900, 557, vert(1043, 1600, "e2b97b", "955235"))
+    bowl(450, 960, 1.35, BLUE)
+    oval(450, 886, 276, 33, "cd863a")
+    with move(450, 891, 1.24):
+        steam(t, 0, 0)
+    if key == "breakfast":
+        with move(525 + 114 * e, 898 - 56 * e, 0.94, rot=-46 - 9 * sin(u * pi)):
+            line(0, 0, 323, 0, MILK, 18)
+            oval(0, 0, 57, 19, MILK)
+    else:
+        text(plan["title"], 450, 450, 124, MILK, True, smooth(u * 5), True, limit=738)
+        rect(0, 0, 900, 1600, "0b2034", smooth((u - 0.76) / 0.24))

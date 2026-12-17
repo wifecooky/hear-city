@@ -27,6 +27,38 @@ python3 "$S/render.py" covers "$P" --art "$P/porcelain.py"
 
 打开 `$P/build/audition.mp4`。这是 65 秒的节奏测试。几何造型展示运镜和视觉回环，字幕描述拟拍的动作。示范音轨只用一声自制瓷响，37 次触发，暂未加入完整环境拟音或 BGM。声音由 [tap.py](../examples/tap.py) 合成。生成的封面是构图示意。默认用系统中文字体。从 hear-city 仓库根目录运行时，可为 render 命令添加 `--fonts "$PWD/assets/fonts"`，指定含 `NotoSerifSC-Medium.otf` 和可选 `MaShanZheng-Regular.ttf` 的目录。
 
+## 选择画幅
+
+新项目用 `--portrait` 或 `--aspect 9:16`。只在创建时指定，之后自动读取 `film.json` 的 `aspect`。横屏用 `--aspect 16:9`。旧项目未写该字段时默认横屏。两种画幅都支持 `--example` 和 `--city`。
+
+```sh
+P="$PWD/景德镇竖屏"
+python3 "$S/story.py" init "$P" --example --portrait
+python3 "$S/story.py" plan "$P"
+python3 "$S/render.py" board "$P" --art "$P/porcelain.py"
+python3 "$S/cues.py" "$P" --board
+python3 "$S/render.py" master "$P" --art "$P/porcelain.py"
+python3 "$S/render.py" covers "$P" --art "$P/porcelain.py"
+```
+
+| 画幅 | 逻辑画布 | 动态分镜 | 高清母片 | `--lite` 轻量版 |
+| --- | --- | --- | --- | --- |
+| 16:9 | 1600 × 900 | 960 × 540 | 1920 × 1080 | 1280 × 720 |
+| 9:16 | 900 × 1600 | 540 × 960 | 1080 × 1920 | 720 × 1280 |
+
+**横版项目加做竖版**时，保留原来的 `film.json`，逐条命令传 `--portrait`。示例使用上面“环境与示例”的横版项目及新版绘图文件。旧版绘图代码需先适配[竖屏机位](directing.md#竖屏构图与复查)。
+
+```sh
+P="$PWD/景德镇预演"
+python3 "$S/story.py" plan "$P" --portrait
+python3 "$S/render.py" board "$P" --portrait --art "$K/examples/porcelain.py"
+python3 "$S/cues.py" "$P" --portrait --board
+python3 "$S/render.py" master "$P" --portrait --art "$K/examples/porcelain.py"
+python3 "$S/render.py" covers "$P" --portrait --art "$K/examples/porcelain.py"
+```
+
+主画幅写入 `build/`，另一画幅写入 `build/9x16/` 或 `build/16x9/`，其中的 `audition.mp4` 是有拟音的预演。混音时使用对应目录的 `master.mp4` 和 `effects.wav`，用不同的 `--out` 目录保留两版。`mix.py` 自动识别画幅。`verify.py`、`continuity.py`、`recheck.py` 检查另一画幅时同样传入 `--portrait` 或 `--aspect 16:9`。
+
 ## 新城市
 
 ```sh
@@ -39,6 +71,7 @@ python3 "$S/story.py" init "$P" --city "苏州" --title "听见苏州" --motif "
 | 字段 | 填写方法 |
 | --- | --- |
 | city, title, motif, experience | 城市、片名、贯穿声音、游客想亲自体验什么 |
+| aspect | 画幅，`16:9` 或 `9:16`。两种画幅共用镜头时长和声音事件 |
 | fps, duration | 整数帧率与总秒数。镜头秒数之和须一致，总帧数须为整数 |
 | shots | 有序镜头清单，可自由增删、重排。各镜 `id` 唯一，限字母数字、下划线和短横线 |
 | seconds, view, sound, cut | 镜头秒数、可见动作、听到的声音、衔接方式。最后一镜写如何收束。beat 可作为预演卡标题 |
@@ -56,9 +89,9 @@ python3 "$S/render.py" board "$P"
 
 没有绘图代码的 board 是动态时间卡。用本城的绘图代码替换时间卡，见 [porcelain.py](../examples/porcelain.py)。只有显式传入 `--art` 才执行对应的本地 Python 文件，先确认其内容。
 
-- `draw(plan, row, u, t)` 每帧调用一次。画布坐标为 1600 × 900，`row["id"]` 标识镜头，u 为镜内进度 0–1，t 为全片绝对秒数。`ink` 提供图形、文字、图层变换和裁剪。预演上方 87、下方 168 个逻辑单位是审片栏。正式母片没有审片栏。
+- `draw(plan, row, u, t)` 每帧调用一次。从 `plan["canvas"]` 取逻辑宽高，`plan["aspect"]` 取画幅。竖屏优先调用同签名的 `draw_portrait`，没有该函数时使用 `draw`。`row["id"]` 标识镜头，u 为镜内进度 0–1，t 为全片绝对秒数。`ink` 提供图形、文字、图层变换和裁剪。横屏预演的审片栏占上方 87、下方 168，竖屏占上方 110、下方 320 个逻辑单位。正式母片没有审片栏。旧画面写死横屏坐标时，需重排主体、运镜和转场，脚本不会自动改构图。
 - 需要连续跨镜动作时，以 t 驱动同一主体的位姿，两镜接续同一条路径。转场占用已有镜头的帧，别额外拼上转场时长。`--shot 镜头id` 可单独看任一镜，文件名带该 id。
-- `cover(plan,w,h)` 分别绘制两种封面。用实际像素布局，标题可读、主体完整。程序输出 `build/profile.jpg` 和 `build/share.jpg`。
+- `cover(plan,w,h)` 按传入的实际像素宽高独立构图。两种画幅都输出 `profile.jpg` 和 `share.jpg`。竖屏项目再绘制一张 `portrait.jpg`（1080 × 1920）。
 - 将短音效放在 `audio/`。例如在镜头内填 `"events": [{"file":"bell.wav","at":-0.18,"pan":-0.2,"db":-4,"speed":1}]`。at 以秒表示，负数可让声音跨镜先到。pan 从左 −1 到右 1，db 调整音量，speed 同时改变音高和时长。准备好单独裁切和淡出的样本。事件若超出片长或合成超峰，先修节奏和电平。也可直接用自行制作的 48 kHz 效果音整轨。
 
 ```sh
@@ -68,7 +101,7 @@ python3 "$S/render.py" master "$P" --art "$P/art.py"
 python3 "$S/render.py" covers "$P" --art "$P/art.py"
 ```
 
-`build/` 是可再生成的工作文件夹。默认 48 fps 项目的分镜为 960×540、12 fps，母片为 1920×1080、48 fps。`master.mp4` 只有画面。已有绘制引擎时也可直接使用其母片，无需迁移图形代码。
+`build/` 是可再生成的工作文件夹。默认 48 fps 项目的分镜为 12 fps，母片为 48 fps。`master.mp4` 只有画面。已有绘制引擎时也可直接使用其母片，无需迁移图形代码。
 
 ## 动作与转场检查
 
@@ -145,9 +178,9 @@ python3 "$S/verify.py" "$D/A-1080p48.mp4" --other "$D/B-1080p48.mp4" \
   --project "$P" --report "$D/质检.json"
 ```
 
-已有两版成片时，只需带 `--other` 和 `--seconds 65 --fps 48` 做同清晰度对比。单片省略 `--other`。报告路径须未占用。媒体工具按本系列交付规格检查横版 H.264、yuv420p、1080p 或 720p、整数恒定帧率、音画起点与逐帧时间戳、48 kHz AAC 双声道。对比要求两版画面码流相同、解码的声音不同。重新编码的视觉相同影片也可能因码流不同而无法通过此项。
+已有两版成片时，只需带 `--other` 和 `--seconds 65 --fps 48` 做同清晰度对比。单片省略 `--other`。报告路径须未占用。媒体工具检查 16:9 或 9:16、H.264、yuv420p、方形像素、无旋转标记、短边 1080 或 720、整数恒定帧率、音画起点与逐帧时间戳、48 kHz AAC 双声道。对比要求两版画面码流相同、解码的声音不同。重新编码的视觉相同影片也可能因码流不同而无法通过此项。
 
-`mix.json` 记载编码前电平，`verify.py` 测成片电平。若统一增益无法兼顾峰值和响度，请回到分轨调整动态。`review` 中的黑场、停帧、首尾电平和响度提示都需要人工判断。脚本不能听出电子感或看出手指错位。
+文件名的 `1080p` 与 `720p` 按短边标注，竖版沿用 `A-1080p48.mp4` 和 `A-720p48.mp4`。`mix.json` 记载画幅和编码前电平，`verify.py` 测成片电平。若统一增益无法兼顾峰值和响度，请回到分轨调整动态。`review` 中的黑场、停帧、首尾电平和响度提示都需要人工判断。脚本不能听出电子感或看出手指错位。
 
 ## 视频号备料
 
@@ -159,8 +192,8 @@ python3 "$S/pack.py" --video "$D/B-1080p48.mp4" \
 
 示例里的片名和 B 版只用于演示，按本次选版替换。可选 `--mention "核验过的官方号"` 可重复，`--usage "本次音乐使用范围"` 可记录授权。已指定预约时间才传 `--when "年-月-日 时:分"`，例如格式 `YYYY-MM-DD HH:MM`。默认 `--zone Asia/Shanghai --display-zone Asia/Tokyo`，可自定义。拒绝过去时间及夏令时跳过或重复的时刻。换算不代表已确认平台时区。
 
-输出含一条 1080p MP4、两张 JPEG、文案、发布核对单、质检 JSON 和 SHA256SUMS。可在输出目录运行 `shasum -a 256 -c SHA256SUMS`。核对单是本地文件。脚本不会操作浏览器、发布、预约或推送 GitHub。
+横屏和竖屏都可以打包。用 `--poster "$P/build/portrait.jpg"` 可另附 9:16 海报，主页和分享图仍分别传 `--profile` 和 `--share`。输出含一条短边 1080 的 MP4、两张或三张 JPEG、文案、发布核对单、质检 JSON 和 SHA256SUMS。可在输出目录运行 `shasum -a 256 -c SHA256SUMS`。核对单是本地文件。脚本不会操作浏览器、发布、预约或推送 GitHub。
 
 ## 自测
 
-在技能目录运行 `python3 -B -m unittest discover -s tests -v`。使用临时目录、合成短音轨和四秒测试片，无需任何线上账号。
+在技能目录运行 `python3 -B -m unittest discover -s tests -v`。使用临时目录、合成短音轨和横竖屏测试片，无需任何线上账号。

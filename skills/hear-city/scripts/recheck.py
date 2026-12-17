@@ -6,13 +6,14 @@ from pathlib import Path
 import subprocess as sp
 
 from continuity import excerpts
+from framing import add_aspect
 from media import FF, guard, local, picture, stage, streams
 from story import load
 
 
-def decoded(path, fps, frames):
+def decoded(path, fps, frames, aspect=None):
     audio = any(s["codec_type"] == "audio" for s in streams(path))
-    meta = picture(path, audio=audio, fps=fps)
+    meta = picture(path, audio=audio, fps=fps, aspect=aspect)
     if meta["frames"] != frames:
         raise ValueError(f"{path} 帧数与分镜不符，不能按原帧号对照")
     raw = sp.check_output(
@@ -40,19 +41,20 @@ def decoded(path, fps, frames):
     ]
     if len(hashes) != frames:
         raise ValueError(f"{path} 解码帧数异常")
-    return meta["width"], hashes
+    return meta, hashes
 
 
-def compare(project, before, after, shots):
+def compare(project, before, after, shots, aspect=None):
     plan, rows = load(project)
     fps, frames = plan["fps"], rows[-1]["end"]
     changed = set(shots)
     unknown = changed - {row["id"] for row in rows}
     if unknown:
         raise ValueError(f"分镜里没有这些镜头 {sorted(unknown)}")
-    w1, old = decoded(before, fps, frames)
-    w2, new = decoded(after, fps, frames)
-    if w1 != w2:
+    aspect = aspect or plan.get("aspect")
+    first, old = decoded(before, fps, frames, aspect)
+    second, new = decoded(after, fps, frames, aspect)
+    if (first["width"], first["height"]) != (second["width"], second["height"]):
         raise ValueError("请使用同分辨率的两个版本")
     diffs, review, cuts = [], [], []
     for row in rows:
@@ -87,7 +89,9 @@ def compare(project, before, after, shots):
     return dict(
         fps=fps,
         frames=frames,
-        width=w1,
+        width=first["width"],
+        height=first["height"],
+        aspect=first["aspect"],
         planned=sorted(changed),
         differences=diffs,
         cuts=cuts,
@@ -124,10 +128,11 @@ def main():
     p.add_argument("--clips", type=Path)
     p.add_argument("--report", type=Path)
     p.add_argument("--strict", action="store_true")
+    add_aspect(p)
     args = p.parse_args()
     if args.clips and not args.shot:
         p.error("导出接缝对照时请指定 --shot")
-    result = compare(args.project, args.before, args.after, args.shot)
+    result = compare(args.project, args.before, args.after, args.shot, args.aspect)
     if args.clips:
         clips(args.before, args.after, result, args.clips)
     output = json.dumps(result, ensure_ascii=False, indent=2)

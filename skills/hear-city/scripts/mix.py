@@ -7,6 +7,7 @@ import subprocess as sp
 
 import numpy as np
 
+from framing import size
 from media import FF, PCM, guard, local, meter, pcm, picture, stage, video_hash
 
 
@@ -50,7 +51,9 @@ def main():
     with stage(a.out) as folder:
         sources = [local(a.picture)]
         lite = folder / "lite.mp4"
-        if a.lite and v["height"] > 720:
+        short = min(v["width"], v["height"])
+        if a.lite and short > 720:
+            w, h = size(v["aspect"], 720)
             sp.run(
                 [
                     *FF,
@@ -58,7 +61,7 @@ def main():
                     sources[0],
                     "-an",
                     "-vf",
-                    "scale=1280:720:flags=lanczos",
+                    f"scale={w}:{h}:flags=lanczos,setsar=1",
                     "-c:v",
                     "libx264",
                     "-crf",
@@ -80,6 +83,7 @@ def main():
             sources.append(lite)
         report = {
             "picture": a.picture.name,
+            "aspect": v["aspect"],
             "effects": a.fx.name,
             "target_lufs": a.target,
             "mixes": {},
@@ -105,8 +109,8 @@ def main():
             audio = folder / f"{k}.m4a"
             sp.run([*FF, "-i", stem, "-c:a", "aac", "-b:a", "288k", audio], check=True)
             for src, base_hash in zip(sources, base_hashes, strict=True):
-                height = 720 if src == lite else v["height"]
-                out = folder / f"{k}-{height}p{v['fps']}.mp4"
+                edge = 720 if src == lite else short
+                out = folder / f"{k}-{edge}p{v['fps']}.mp4"
                 sp.run(
                     [
                         *FF,
@@ -128,7 +132,7 @@ def main():
                     ],
                     check=True,
                 )
-                picture(out, True, v["fps"], v["seconds"])
+                picture(out, True, v["fps"], v["seconds"], aspect=v["aspect"])
                 if video_hash(out) != base_hash:
                     raise ValueError("封装后画面码流改变")
             audio.unlink()

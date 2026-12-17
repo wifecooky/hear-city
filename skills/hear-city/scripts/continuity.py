@@ -8,6 +8,7 @@ import subprocess as sp
 
 import numpy as np
 
+from framing import add_aspect, size
 from media import FF, guard, picture, stage, streams
 from story import load
 
@@ -223,7 +224,10 @@ def excerpts(video, report, dest):
     fps = report["fps"]
     secs = report["frames"] / fps
     audio = any(i["codec_type"] == "audio" for i in streams(video))
-    picture(video, audio=audio, fps=fps, seconds=secs)
+    meta = picture(
+        video, audio=audio, fps=fps, seconds=secs, aspect=report.get("aspect")
+    )
+    w, h = size(meta["aspect"], 540)
     with stage(dest) as directory:
         manifest = []
         ranges = sorted(set((r["first"], r["end"]) for r in report["tracks"]))
@@ -242,7 +246,7 @@ def excerpts(video, report, dest):
                     "0:v:0",
                     "-an",
                     "-vf",
-                    f"scale=960:540,setpts={speed}*(PTS-STARTPTS)",
+                    f"scale={w}:{h},setsar=1,setpts={speed}*(PTS-STARTPTS)",
                     "-r",
                     f"{fps}/{speed}",
                     "-frames:v",
@@ -285,11 +289,14 @@ def main():
     p.add_argument("--video", type=Path)
     p.add_argument("--clips", type=Path)
     p.add_argument("--strict", action="store_true")
+    add_aspect(p)
     args = p.parse_args()
     if bool(args.video) != bool(args.clips):
         p.error("--video 和 --clips 应一起提供")
     plan, rows = load(args.project)
     result = inspect_file(args.tracks, plan["fps"], rows[-1]["end"])
+    if args.aspect or "aspect" in plan:
+        result["aspect"] = args.aspect or plan["aspect"]
     if args.video:
         excerpts(args.video, result, args.clips)
     output = json.dumps(result, ensure_ascii=False, indent=2)

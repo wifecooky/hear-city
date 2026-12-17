@@ -7,6 +7,8 @@ from pathlib import Path
 import re
 import shutil
 
+from framing import LANDSCAPE, add_aspect, layout, size
+
 # Replace the beats, not just the place names. The example is opt-in.
 BEATS = [
     ("起声", 4),
@@ -21,7 +23,8 @@ BEATS = [
 ]
 
 
-def start(folder, city, title=None, motif="", example=False):
+def start(folder, city, title=None, motif="", example=False, aspect=LANDSCAPE):
+    size(aspect, 900)
     if folder.exists():
         raise ValueError(f"已有路径，保留原稿。请选择新目录：{folder}")
     if not example and not (city and city.strip()):
@@ -31,8 +34,8 @@ def start(folder, city, title=None, motif="", example=False):
         (folder / d).mkdir()
     if example:
         src = Path(__file__).resolve().parents[1] / "examples"
-        for name in ("film.json", "porcelain.py"):
-            shutil.copyfile(src / name, folder / name)
+        draft = json.loads((src / "film.json").read_text(encoding="utf8"))
+        shutil.copyfile(src / "porcelain.py", folder / "porcelain.py")
         shutil.copyfile(src / "porcelain.wav", folder / "audio/porcelain.wav")
     else:
         draft = {
@@ -57,9 +60,10 @@ def start(folder, city, title=None, motif="", example=False):
                 for i, (beat, duration) in enumerate(BEATS, 1)
             ],
         }
-        (folder / "film.json").write_text(
-            json.dumps(draft, indent=2, ensure_ascii=False) + "\n", encoding="utf8"
-        )
+    draft["aspect"] = aspect
+    (folder / "film.json").write_text(
+        json.dumps(draft, indent=2, ensure_ascii=False) + "\n", encoding="utf8"
+    )
     (folder / "sources" / "记录.md").write_text(
         "# 制作记录\n\n## 取材\n\n地理、历史、四季与路线的核实来源\n\n"
         "## 音乐\n\n记录每条实际输入的 Prompt、生成工具、模型、参数、曲目来源、日期、用途和使用授权。"
@@ -81,6 +85,7 @@ def require(obj, fields, label):
 
 def timeline(plan):
     require(plan, ["city", "title", "motif", "experience"], "创意")
+    size(plan.get("aspect", LANDSCAPE), 900)
     fps = plan.get("fps")
     if type(fps) is not int or not 1 <= fps <= 120:
         raise ValueError("fps 需为 1 到 120 的整数")
@@ -145,17 +150,18 @@ def styles(plan, rows):
     )
 
 
-def compile_plan(folder):
+def compile_plan(folder, aspect=None):
     p, rows = load(folder)
-    b = folder / "build"
-    b.mkdir(exist_ok=True)
+    p, b = layout(folder, p, aspect)
     fps = p["fps"]
+    aspect = p["aspect"]
+    w, h = size(aspect, 1080)
     lines = [
         f"# {p['title']}",
         "",
         p["experience"],
         "",
-        f"以「{p['motif']}」贯穿全片。{p['duration']} 秒，{fps} fps，共 {rows[-1]['end']} 帧。",
+        f"以「{p['motif']}」贯穿全片。{aspect}，{w} × {h}，{p['duration']} 秒，{fps} fps，共 {rows[-1]['end']} 帧。",
         "",
         "| 秒 | 帧区间（不含末帧） | 镜头 | 画面 | 声音 | 接续 |",
         "|---|---|---|---|---|---|",
@@ -177,7 +183,12 @@ def compile_plan(folder):
         )
     (b / "分镜.md").write_text("\n".join(lines) + "\n", encoding="utf8")
     (b / "timeline.json").write_text(
-        json.dumps(dict(p, shots=rows), ensure_ascii=False, indent=2) + "\n",
+        json.dumps(
+            dict(p, shots=rows),
+            ensure_ascii=False,
+            indent=2,
+        )
+        + "\n",
         encoding="utf8",
     )
     draft = styles(p, rows)
@@ -204,12 +215,15 @@ def main():
     args.add_argument("--city")
     new.add_argument("--title")
     new.add_argument("--motif", default="")
-    actions.add_parser("plan").add_argument("folder", type=Path)
+    add_aspect(new, LANDSCAPE)
+    plan = actions.add_parser("plan")
+    plan.add_argument("folder", type=Path)
+    add_aspect(plan)
     a = parser.parse_args()
     if a.action == "init":
-        start(a.folder, a.city, a.title, a.motif, a.example)
+        start(a.folder, a.city, a.title, a.motif, a.example, a.aspect)
     else:
-        compile_plan(a.folder)
+        compile_plan(a.folder, a.aspect)
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""Render a timed workprint, a silent master, or two independently drawn covers."""
+"""Render the project's timed workprint, silent master or independent covers."""
 
 import argparse
 from pathlib import Path
@@ -9,6 +9,7 @@ import numpy as np
 import skia as sk
 
 import ink
+from framing import PORTRAIT, add_aspect, layout, size
 from ink import rect, text, line, oval, move
 from story import load
 
@@ -23,6 +24,30 @@ def surface(w, h, scale, fonts):
 
 def slate(plan, row, pos, total, index, count):
     blue = "183c51"
+    if plan["aspect"] == PORTRAIT:
+        rect(0, 0, 900, 110, "f8f6f0")
+        rect(0, 1280, 900, 320, "f8f6f0")
+        text(f"{plan['title']}  /  分镜", 40, 70, 38, blue, limit=480)
+        text(f"{index + 1:02d} / {count:02d}", 550, 69, 30, blue, limit=140)
+        text(f"{pos:05.2f} s", 713, 69, 30, "a04127", limit=155)
+        view = row["view"].strip()
+        split = len(view)
+        if split > 21:
+            mid = (len(view) + 1) // 2
+            breaks = [
+                i + 1
+                for i, c in enumerate(view)
+                if c in "，。！？、" and abs(i + 1 - mid) <= 5
+            ]
+            split = min(breaks, key=lambda i: abs(i - mid), default=mid)
+        text(view[:split], 40, 1351, 38, blue, limit=820)
+        text(view[split:], 40, 1404, 38, blue, limit=820)
+        line(40, 1441, 860, 1441, blue, 1, 0.3)
+        text("听  ·  " + row["sound"], 40, 1497, 32, "9a422c", limit=820)
+        text("接  ·  " + row["cut"], 40, 1551, 32, blue, limit=820)
+        rect(0, 1589, 900, 11, "dfddd6")
+        rect(0, 1589, 900 * pos / total, 11, "a04127")
+        return
     rect(0, 0, 1600, 87, "f8f6f0")
     rect(0, 732, 1600, 168, "f8f6f0")
     text(f"{plan['title']}     /     分镜预演", 56, 58, 33, blue, limit=995)
@@ -40,7 +65,10 @@ def slate(plan, row, pos, total, index, count):
 def covers(folder, plan, art, fonts):
     if "cover" not in art:
         raise ValueError("请给 --art 提供独立的 cover(plan, w, h) 构图函数")
-    for w, h, name in [(1080, 1440, "profile"), (1440, 1080, "share")]:
+    layouts = [(1080, 1440, "profile"), (1440, 1080, "share")]
+    if plan["aspect"] == PORTRAIT:
+        layouts.append((*size(PORTRAIT, 1080), "portrait"))
+    for w, h, name in layouts:
         buf, surf = surface(w, h, 1, fonts)
         rect(0, 0, w, h, "f8f5ed")
         art["cover"](plan, w, h)
@@ -53,19 +81,22 @@ def covers(folder, plan, art, fonts):
 
 def render(args):
     plan, rows = load(args.folder)
+    plan, out = layout(args.folder, plan, args.aspect)
+    aspect = plan["aspect"]
+    cw, ch = plan["canvas"]
     art = runpy.run_path(str(args.art)) if args.art else {}
-    out = args.folder / "build"
-    out.mkdir(exist_ok=True)
     if args.mode == "covers":
         return covers(out, plan, art, args.fonts)
     board = args.mode == "board"
-    if not board and "draw" not in art:
+    draw = art.get("draw_portrait") if aspect == PORTRAIT else None
+    draw = draw or art.get("draw")
+    if not board and draw is None:
         raise ValueError("母片需要 --art 自绘场景。没有绘图代码时只做 board。")
     fps = plan["fps"]
     stride = (
         next(i for i in range(max(1, fps // 12), 0, -1) if fps % i == 0) if board else 1
     )
-    w, h = (960, 540) if board else (1920, 1080)
+    w, h = size(aspect, 540 if board else 1080)
     indices = [
         i for i, r in enumerate(rows) if args.shot is None or r["id"] == args.shot
     ]
@@ -91,7 +122,7 @@ def render(args):
         "-",
         "-an",
         "-vf",
-        "scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p",
+        "scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p,setsar=1",
         "-colorspace",
         "bt709",
         "-color_trc",
@@ -110,7 +141,7 @@ def render(args):
         "+faststart",
         tmp,
     ]
-    buf, surf = surface(w, h, w / 1600, args.fonts)
+    buf, surf = surface(w, h, w / cw, args.fonts)
     try:
         with sp.Popen(cmd, stdin=sp.PIPE) as enc:
             for i in indices:
@@ -120,25 +151,33 @@ def render(args):
                 for n in range(n0, row["end"], stride):
                     u = (n - first) / max(1, row["end"] - first - 1)
                     t = n / fps
-                    rect(0, 0, 1600, 900, "e9e8df")
+                    rect(0, 0, cw, ch, "e9e8df")
                     with move():
-                        if "draw" in art:
-                            art["draw"](plan, row, u, t)
+                        if draw:
+                            draw(plan, row, u, t)
                         else:
+                            center = ch / 2 - (100 if aspect == PORTRAIT else 0)
                             text(
                                 row.get("beat") or row["id"],
-                                800,
-                                350,
+                                cw / 2,
+                                center - 100,
                                 105,
                                 "213f50",
                                 True,
-                                limit=1290,
+                                limit=cw * 0.81,
                             )
                             text(
-                                plan["motif"], 800, 480, 46, "9b4734", True, limit=1300
+                                plan["motif"],
+                                cw / 2,
+                                center + 30,
+                                46,
+                                "9b4734",
+                                True,
+                                limit=cw * 0.82,
                             )
-                            line(460, 578, 1140, 578, "224859", 3)
-                            oval(460 + 680 * u, 578, 13, 13, "a3402d")
+                            x = cw / 2 - 340
+                            line(x, center + 128, x + 680, center + 128, "224859", 3)
+                            oval(x + 680 * u, center + 128, 13, 13, "a3402d")
                     if board:
                         slate(plan, row, t, rows[-1]["end"] / fps, i, len(rows))
                     surf.getCanvas().flush()
@@ -160,6 +199,7 @@ if __name__ == "__main__":
     )
     parser.add_argument("--fonts", type=Path)
     parser.add_argument("--shot")
+    add_aspect(parser)
     try:
         render(parser.parse_args())
     except (ValueError, OSError) as e:

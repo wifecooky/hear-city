@@ -7,6 +7,7 @@ import subprocess as sp
 
 import numpy as np
 
+from framing import add_aspect, layout, size
 from media import FF, PCM, RATE, guard, local, streams
 from story import load
 
@@ -72,11 +73,11 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder", type=Path)
     p.add_argument("--board", action="store_true")
+    add_aspect(p)
     args = p.parse_args()
     plan, shots = load(args.folder)
     sound = stem(args.folder, plan, shots)
-    dest = args.folder / "build"
-    dest.mkdir(exist_ok=True)
+    plan, dest = layout(args.folder, plan, args.aspect)
     tmp = dest / "effects.part.wav"
     final = dest / "effects.wav"
     sp.run(
@@ -88,6 +89,8 @@ def main():
     if args.board:
         video = dest / "board.mp4"
         stream = streams(video)[0]
+        if (stream["width"], stream["height"]) != size(plan["aspect"], 540):
+            raise ValueError("预演尺寸与项目画幅不一致，请重跑 render.py board")
         if abs(float(stream["duration"]) - len(sound) / RATE) > 0.09:
             raise ValueError("预演与音轨时长不一致，请重跑 render.py board")
         tmp = dest / "audition.part.mp4"

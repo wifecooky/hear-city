@@ -9,10 +9,12 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
+from framing import ASPECTS, size
+
 RATE = 48000
 FF = ["ffmpeg", "-hide_banner", "-nostdin", "-xerror", "-v", "error"]
 PCM = ["-ar", str(RATE), "-ac", "2", "-f", "f32le"]
-FORMATS = [(1920, 1080), (1280, 720)]
+FORMATS = {size(aspect, short): aspect for aspect in ASPECTS for short in (1080, 720)}
 
 
 def local(path):
@@ -45,7 +47,7 @@ def streams(path):
     )["streams"]
 
 
-def picture(path, audio=True, fps=None, seconds=None):
+def picture(path, audio=True, fps=None, seconds=None, *, aspect=None):
     data = streams(path)
     videos = [i for i in data if i["codec_type"] == "video"]
     sounds = [i for i in data if i["codec_type"] == "audio"]
@@ -57,7 +59,18 @@ def picture(path, audio=True, fps=None, seconds=None):
         raise ValueError(f"帧率不符 {rate}，预期 {fps or '固定整数帧率'}")
     shape = (v["width"], v["height"])
     if v["codec_name"] != "h264" or shape not in FORMATS or v["pix_fmt"] != "yuv420p":
-        raise ValueError("母片要求横版 1080p 或 720p、H.264、yuv420p")
+        raise ValueError("母片要求 16:9 或 9:16、短边 1080 或 720、H.264、yuv420p")
+    actual = FORMATS[shape]
+    if aspect is not None and aspect != actual:
+        raise ValueError(f"{path} 画幅为 {actual}，预期 {aspect}")
+    rotations = [v.get("tags", {}).get("rotate", 0)]
+    rotations.extend(d.get("rotation", 0) for d in v.get("side_data_list", []))
+    if any(float(r) % 360 for r in rotations) or v.get("sample_aspect_ratio") not in (
+        None,
+        "N/A",
+        "1:1",
+    ):
+        raise ValueError("请输出方形像素、无旋转标记的原生横屏或竖屏视频")
     stamps = sp.check_output(
         [
             "ffprobe",
@@ -93,6 +106,7 @@ def picture(path, audio=True, fps=None, seconds=None):
     return {
         "width": shape[0],
         "height": shape[1],
+        "aspect": actual,
         "fps": int(rate),
         "frames": len(pts),
         "seconds": float(length),

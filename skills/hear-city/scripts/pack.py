@@ -55,6 +55,9 @@ def make(a):
     dates = convert_time(a.when, a.zone, a.display_zone) if a.when else []
     cover(a.profile, (1080, 1440))
     cover(a.share, (1440, 1080))
+    poster = getattr(a, "poster", None)
+    if poster:
+        cover(poster, (1080, 1920))
     with stage(a.out) as dest:
         report = inspect(a.video, a.fps, a.seconds)
         title = a.title.strip()
@@ -64,13 +67,19 @@ def make(a):
         caption = "\n".join(filter(None, [title, " ".join("@" + m for m in names)]))
         schedule = "\n".join(dates) if dates else "未指定时间。仅供备料，不安排发表。"
         checks = []
-        if a.video.suffix.lower() != ".mp4" or report["width"] != 1920:
-            raise ValueError("此发布模板使用 1080p MP4 正片")
-        for src, name in [
+        if (
+            a.video.suffix.lower() != ".mp4"
+            or min(report["width"], report["height"]) != 1080
+        ):
+            raise ValueError("请使用 1920 × 1080 或 1080 × 1920 的 MP4 正片")
+        files = [
             (a.video, "01-正片.mp4"),
             (a.profile, "02-主页封面-3x4.jpg"),
             (a.share, "03-分享封面-4x3.jpg"),
-        ]:
+        ]
+        if poster:
+            files.append((poster, "04-竖屏封面-9x16.jpg"))
+        for src, name in files:
             path = dest / name
             shutil.copyfile(local(src), path)
             checksum = digest(path)
@@ -83,7 +92,7 @@ def make(a):
         )
         brief = f"""# {title} · 发布核对单
 
-仅完成本地备料，未提交预约。源文件为 {a.video.name}，{report["seconds"]:g} 秒，{report["fps"]} fps，1080p。
+仅完成本地备料，未提交预约。源文件为 {a.video.name}，{report["seconds"]:g} 秒，{report["fps"]} fps，{report["width"]} × {report["height"]}（{report["aspect"]}）。
 
 ## 发表内容
 
@@ -94,7 +103,7 @@ def make(a):
 {schedule}
 
 两个时区若均列出，表示同一时刻，只发一次。核对后台时区，不提前、改期或改成立即发布。
-个人主页用 02，分享卡片用 03。检查题字和主角是否完整。
+个人主页用 02，分享卡片用 03。{"04 是独立竖屏海报。" if poster else ""}检查题字和主角是否完整。
 
 ## 提交前后
 
@@ -125,6 +134,7 @@ if __name__ == "__main__":
     for option in ("video", "profile", "share", "out"):
         p.add_argument("--" + option, type=Path, required=True)
     p.add_argument("--title", required=True)
+    p.add_argument("--poster", type=Path, help="另附一张 1080 × 1920 竖屏 JPEG")
     p.add_argument("--mention", action="append", default=[])
     p.add_argument("--usage", default="")
     p.add_argument("--fps", type=int, default=48)

@@ -9,14 +9,16 @@ import subprocess as sp
 
 import numpy as np
 
+from framing import add_aspect, size
 from media import FF, RATE, guard, local, meter, pcm, picture, video_hash
 from story import load
 from continuity import inspect_file
 
 
-def inspect(path, fps=None, seconds=None):
-    meta = picture(path, True, fps, seconds)
+def inspect(path, fps=None, seconds=None, *, aspect=None):
+    meta = picture(path, True, fps, seconds, aspect=aspect)
     fps = meta["fps"]
+    w, h = size(meta["aspect"], 63)
     raw = sp.check_output(
         [
             *FF,
@@ -25,7 +27,7 @@ def inspect(path, fps=None, seconds=None):
             "-map",
             "0:v:0",
             "-vf",
-            "scale=112:63",
+            f"scale={w}:{h}",
             "-fps_mode",
             "passthrough",
             "-pix_fmt",
@@ -35,7 +37,7 @@ def inspect(path, fps=None, seconds=None):
             "-",
         ]
     )
-    frames = np.frombuffer(raw, "uint8").reshape(-1, 112 * 63)
+    frames = np.frombuffer(raw, "uint8").reshape(-1, w * h)
     if len(frames) != meta["frames"]:
         raise ValueError(f"{path} 解码帧数与时间戳数量不符")
     luma = frames.mean(axis=1)
@@ -96,13 +98,17 @@ def main():
     p.add_argument("--fps", type=int)
     p.add_argument("--seconds", type=str)
     p.add_argument("--report", type=Path)
+    add_aspect(p)
     a = p.parse_args()
     if a.project:
         if a.seconds or a.fps:
             p.error("--project 自带时长和帧率")
         plan, _ = load(a.project)
         a.seconds, a.fps = plan["duration"], plan["fps"]
-    rows = [inspect(f, a.fps, a.seconds) for f in [a.video, a.other] if f]
+        a.aspect = a.aspect or plan.get("aspect")
+    rows = [
+        inspect(f, a.fps, a.seconds, aspect=a.aspect) for f in [a.video, a.other] if f
+    ]
     result = {"movies": rows}
     result["continuity"] = (
         inspect_file(a.tracks, rows[0]["fps"], rows[0]["frames"])
