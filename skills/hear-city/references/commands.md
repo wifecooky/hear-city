@@ -14,18 +14,27 @@ ffmpeg -version
 ffprobe -version
 ```
 
-第一次可先试这个端到端动态分镜。输出留在工作区，不往技能目录写项目文件。
+第一次可以先跑 65 秒的横屏故事《燕子碗》。默认看有声的彩色动态分镜。先认出早餐碗上的燕子，再看它怎么从师傅笔下到游客手里。
 
 ```sh
 P="$PWD/景德镇预演"
 python3 "$S/story.py" init "$P" --example
 python3 "$S/story.py" plan "$P"
+python3 "$P/porcelain_guide.py"
+python3 "$S/render.py" animatic "$P" --art "$P/porcelain_story.py" --audio "$P/build/guide.wav"
+```
+
+打开 `$P/build/animatic.mp4`。默认用系统中文字体。从仓库根目录运行时可追加 `--fonts "$PWD/assets/fonts"`。重新试片时跳过 init。横屏[绘图示例](../examples/porcelain_story.py)和[临时拟音](../examples/porcelain_guide.py)为原九镜时长设计，改故事时要同步改绘图和声音。该示例用合成瓷响、拉坯、窑火、木车和倒汤声判断节奏，未加旁白或 BGM。
+
+原先的几何白模、带审片栏的时间卡与封面示例继续保留，用于内部测试。以下命令沿用同一帧表，调用另外一套简化绘图。输出包括 `whitebox.mp4`、`audition.mp4` 和封面图，旧示范音轨只用一声瓷响。
+
+```sh
+python3 "$S/cues.py" "$P"
+python3 "$S/render.py" whitebox "$P" --art "$P/porcelain.py" --audio "$P/build/effects.wav"
 python3 "$S/render.py" board "$P" --art "$P/porcelain.py"
 python3 "$S/cues.py" "$P" --board
 python3 "$S/render.py" covers "$P" --art "$P/porcelain.py"
 ```
-
-打开 `$P/build/audition.mp4`。这是 65 秒的节奏测试。几何造型展示运镜和视觉回环，字幕描述拟拍的动作。示范音轨只用一声自制瓷响，37 次触发，暂未加入完整环境拟音或 BGM。声音由 [tap.py](../examples/tap.py) 合成。生成的封面是构图示意。默认用系统中文字体。从 hear-city 仓库根目录运行时，可为 render 命令添加 `--fonts "$PWD/assets/fonts"`，指定含 `NotoSerifSC-Medium.otf` 和可选 `MaShanZheng-Regular.ttf` 的目录。
 
 ## 选择画幅
 
@@ -84,6 +93,20 @@ python3 "$S/render.py" board "$P"
 ```
 
 帧边界按累计秒数统一取整，首帧包含、尾帧不含。`build/分镜.md` 便于审阅，`timeline.json` 供渲染器使用，`Suno-Styles.txt` 是时间对齐的草案。改稿后重新 plan，并重新生成受影响的画面与声音。实际使用的 Prompt、生成参数、素材来源与授权写在 `sources/记录.md`，避免被草案覆盖。脚本不会提交 Suno 请求。
+
+## 分镜、白模、动作与样帧
+
+先按 [v2.0 动作复用手册](rig.md) 为 `art.py` 增加绘制函数。新阶段共享 `film.json` 的帧表和 `--shot` 选镜方式。竖屏优先调用带 `_portrait` 后缀的函数。动态分镜、白模与骨架使用独立入口，缺少相应函数时会提示补画。
+
+| 模式 | 绘制函数 | 48 fps 项目的默认输出 |
+| --- | --- | --- |
+| `animatic` | `draw_animatic(plan,row,u,t)` | 看片用的彩色动态分镜，短边 720，24 fps。可用 `--audio` 加临时声轨。竖屏可实现 `draw_animatic_portrait` |
+| `whitebox` | `draw_whitebox(plan,row,u,t)` | 短边 360，12 fps。可用 `--audio` 同步临时声音 |
+| `rig` | `draw_rig(plan,row,u,t)` | 短边 720，48 fps。自行画接触点、骨架和特写 |
+| `style` | `draw(plan,row,u,t)` | 短边 1080，每镜一张 PNG。可在镜头填写 `"style_at": [0,0.5,1]`，按本镜首末帧之间的位置采样 |
+| `master` | `draw(plan,row,u,t)` | 短边 1080，48 fps，无声 MP4 |
+
+白模沿整片时轴抽样，不强制把极短镜头延长。使用非 48 帧的项目时，预演按原帧率的整数分频抽帧。只有一两帧的快切单独查原帧。分镜和白模临时声音输入是从整片零点开始的本地音轨，选镜后自动取对应段，过短补静音、过长截断。正片仍用独立分轨混音。
 
 ## 画面、封面与音效
 

@@ -9,13 +9,16 @@ import skia as sk
 
 C = None
 fonts = {}
+_font_dir = None
 
 
 def prepare(canvas, font_dir=None):
-    global C
+    global C, _font_dir
     C = canvas
-    if fonts:
+    if fonts and font_dir == _font_dir:
         return
+    fonts.clear()
+    glyph_runs.cache_clear()
     regular = ([font_dir / "NotoSerifSC-Medium.otf"] if font_dir else []) + [
         Path("/System/Library/Fonts/Hiragino Sans GB.ttc"),
         Path("/System/Library/Fonts/STHeiti Medium.ttc"),
@@ -35,17 +38,47 @@ def prepare(canvas, font_dir=None):
         if brush and brush.exists()
         else fonts["text"]
     )
+    _font_dir = font_dir
+
+
+@lru_cache(maxsize=1024)
+def glyph_runs(words, brush=False):
+    """Use the other face for missing glyphs. Never silently draw the .notdef box."""
+    primary, fallback = ("brush", "text") if brush else ("text", "brush")
+    runs = []
+    for char in words:
+        face = next(
+            (
+                f
+                for f in (primary, fallback)
+                if fonts[f] and fonts[f].unicharToGlyph(ord(char))
+            ),
+            None,
+        )
+        if face is None:
+            raise ValueError(f"字幕缺字 U+{ord(char):04X} {char!r}，请更换字体或文字")
+        if runs and runs[-1][0] == face:
+            runs[-1] = (face, runs[-1][1] + char)
+        else:
+            runs.append((face, char))
+    return tuple(runs)
 
 
 def text(words, x, y, size, color, center=False, alpha=1, brush=False, limit=None):
-    font = sk.Font(fonts["brush" if brush else "text"], size)
-    width = font.measureText(words)
+    def measure(s):
+        spans = [
+            (sk.Font(fonts[key], s), word) for key, word in glyph_runs(words, brush)
+        ]
+        return spans, sum(font.measureText(word) for font, word in spans)
+
+    spans, width = measure(size)
     if limit and width > limit:
-        font = sk.Font(fonts["brush" if brush else "text"], size * limit / width)
-        width = font.measureText(words)
+        spans, width = measure(size * limit / width)
     if center:
         x -= width / 2
-    C.drawString(words, x, y, font, paint(color, alpha))
+    for font, word in spans:
+        C.drawString(word, x, y, font, paint(color, alpha))
+        x += font.measureText(word)
 
 
 def clamp(x, a=0, b=1):
@@ -170,13 +203,17 @@ def move(x=0, y=0, sc=1, sy=None, rot=0):
     if rot:
         C.rotate(rot)
     C.scale(sc, sc if sy is None else sy)
-    yield
-    C.restore()
+    try:
+        yield
+    finally:
+        C.restore()
 
 
 @contextmanager
 def clip(p):
     C.save()
     C.clipPath(p, True)
-    yield
-    C.restore()
+    try:
+        yield
+    finally:
+        C.restore()

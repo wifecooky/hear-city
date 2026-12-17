@@ -35,7 +35,8 @@ def start(folder, city, title=None, motif="", example=False, aspect=LANDSCAPE):
     if example:
         src = Path(__file__).resolve().parents[1] / "examples"
         draft = json.loads((src / "film.json").read_text(encoding="utf8"))
-        shutil.copyfile(src / "porcelain.py", folder / "porcelain.py")
+        for filename in ("porcelain.py", "porcelain_story.py", "porcelain_guide.py"):
+            shutil.copyfile(src / filename, folder / filename)
         shutil.copyfile(src / "porcelain.wav", folder / "audio/porcelain.wav")
     else:
         draft = {

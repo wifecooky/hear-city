@@ -2,7 +2,7 @@
 
 杭州的[一滴水](assets/drop.wav)、千岛湖的浪花、北京的[一声鸽哨](docs/beijing-whistle.wav)、苏州平江河上的木橹、重庆二十二层的一声到站铃。每部动画从一种声音出发。这里收录成片、逐帧绘图源码、拟音、配乐提示词和视频号封面。
 
-**制作下一座城市**　[hear-city 使用方法](#hear-city-使用方法)　·　[手机竖屏用法](#制作手机竖屏版)　·　[下载 Skill v1.3.0 ZIP](https://github.com/wifecooky/hear-city/releases/download/hear-city-v1.3.0/hear-city-v1.3.0.zip)　·　[查看脚本](skills/hear-city/scripts/)
+**制作下一座城市**　[hear-city v2.0 使用方法](#hear-city-使用方法)　·　[成都与苏州动作验证](#成都与苏州动作验证)　·　[手机竖屏](#制作手机竖屏版)　·　[下载 Skill v2.0.0](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.0.0/hear-city-v2.0.0.zip)　·　[全部脚本](skills/hear-city/scripts/)
 
 | 作品 | 时长 | 版本与入口 |
 | --- | --- | --- |
@@ -285,26 +285,35 @@ Instrumental only, original 72-second acoustic score for a joyful four-season jo
 
 ## hear-city 使用方法
 
-[hear-city](skills/hear-city/) 把杭州的红伞、北京的鸽哨、千岛湖的月升、苏州的绢扇和重庆的梯坎整理成一套无旁白文旅片制作方法。先选一种当地声音，想清楚游客看完会想去做什么，再安排每一镜的动作、声音和转场。
+[hear-city v2.0.0](https://github.com/wifecooky/hear-city/releases/tag/hear-city-v2.0.0) 用一种当地声音串起旅行故事。第一轮先看**有声彩色动态分镜**，认得出谁在什么地方、做了什么、为什么换场，再挑最难的动作看原速和半速。人物、运镜和转场确定后再做精修样帧、整片渲染与混音。几何白模只用来快速检查时间、机位和遮挡。
 
 ### 在 Codex 中使用
 
-1. 下载 [hear-city v1.3.0 独立安装包](https://github.com/wifecooky/hear-city/releases/download/hear-city-v1.3.0/hear-city-v1.3.0.zip)（[SHA-256](https://github.com/wifecooky/hear-city/releases/download/hear-city-v1.3.0/SHA256SUMS)），解压后把整个 `hear-city` 文件夹放进 `~/.agents/skills/`。已有仓库时也可以直接复制 [skills/hear-city](skills/hear-city/) 目录。
-2. 确认入口为 `~/.agents/skills/hear-city/SKILL.md`。在 Codex 新会话里输入 `$hear-city`，带上城市、声音和希望先看到的内容。只做故事策划可以直接开始，渲染前按[执行手册](skills/hear-city/references/commands.md#环境与示例)准备依赖。
+1. 下载 [hear-city-v2.0.0.zip](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.0.0/hear-city-v2.0.0.zip)（[SHA-256 校验表](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.0.0/SHA256SUMS)），解压后把整个 `hear-city` 文件夹放进 `~/.agents/skills/`。已有仓库也可直接复制 [skills/hear-city](skills/hear-city/)。
+2. 确认入口是 `~/.agents/skills/hear-city/SKILL.md`。在新会话中调用 `$hear-city`。按[执行手册](skills/hear-city/references/commands.md#环境与示例)安装渲染依赖。
 
-> 用 $hear-city 做《听见苏州》。清晨有人推开木窗，桥洞里传来第一声桨响。让观众看完想坐一次早船。先给我看开头和结尾怎样呼应，再做有声分镜，先别渲染正片。
+> 用 $hear-city --portrait 做《听见成都》。从一只糖画鸟开始。无旁白，先给我看完整的彩色动态分镜，人物、地点和转场要能看懂，暂时不用精渲。
 
-已有两版影片时，也可以附上文件，让它只做审片。
+> 用 $hear-city 把苏州的握扇动作换成成都茶馆的青绿绣袖。先看手腕特写、原速和半速，核对换向时扇柄有没有滑动。
 
-> 用 $hear-city 比较这两版 MP4。检查画面是否一致、音轨是否不同，列出需要回听的时间点，尤其是开场、转场和片尾。
+### 成都与苏州动作验证
 
-### 用脚本跑通《听见景德镇》
+[![左侧为两城原场景，右侧为握点特写和骨架。点击下载 18 秒原速视频](docs/hear-city-2.0/actions.jpg)](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.0.0/hear-city-2.0-actions.mp4)
 
-白瓷碗沿的一声轻响，把俯拍的碗口接到转动的陶轮。跟着这只碗走过拉坯、绘制和烧窑，最后回到街边的一碗热汤。下图是 65 秒动态分镜的九个镜头。
+**[原速 · 18 秒 · 48 fps](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.0.0/hear-city-2.0-actions.mp4)**　·　[半速 · 36 秒 · 24 fps](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.0.0/hear-city-2.0-slow.mp4)　·　[骨架叠图](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.0.0/hear-city-2.0-rig.mp4)　·　[横屏白模](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.0.0/hear-city-2.0-whitebox.mp4)　·　[竖屏白模](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.0.0/hear-city-2.0-whitebox-portrait.mp4)
 
-![听见景德镇九格分镜，从瓷碗、陶轮和窑火到清晨的街边早餐](docs/hear-city-storyboard.jpg)
+| 原速时段 | 场景 | 重点看哪里 |
+| --- | --- | --- |
+| 0–5 秒 | 成都拿糖画 | 拇指藏在竹签后，食指压在前面，抬腕时皮肤接入袖口 |
+| 5–10 秒 | 成都茶馆摇团扇 | 扇面随腕部摆动，观察扇柄和手指的相对位置 |
+| 10–14 秒 | 苏州沿河举扇 | 沿用同一握法，换橙色袖口和扇柄尺寸，检查从行走到举扇的衔接 |
+| 14–18 秒 | 苏州摇橹 | 远手握橹，近手牵绳。船篷部分遮住人物时，看右上角特写 |
 
-脚本可以独立运行。以下命令适用于 macOS 或 Linux 的 Bash、Zsh，需要 Python 3.12、FFmpeg 和 ffprobe。已有仓库时进入仓库根目录，跳过前两行。
+原速与半速保留同一组 864 帧，均为 1600 × 900 静音视频。按双手分别统计，共检查 1,056 个手部姿态。右上特写的 2,112 个指位采样通过本例的肤色检查。[逐镜结果](docs/hear-city-2.0/poses.json) · [分层缓存实测](docs/hear-city-2.0/cache.json) · [手臂与 21 点手部骨架](skills/hear-city/scripts/handrig.py) · [袖口与手型](skills/hear-city/scripts/costume.py)
+
+### 用脚本复查四段动作
+
+在 macOS 或 Linux 的 Bash、Zsh 下使用 Python 3.12、FFmpeg 和 ffprobe。已有仓库时从根目录开始，跳过前两行。脚本会在 `outputs` 下生成本地预览。
 
 ```sh
 git clone https://github.com/wifecooky/hear-city.git
@@ -314,15 +323,36 @@ source .venv/bin/activate
 python -m pip install -r skills/hear-city/requirements.txt
 
 S="$PWD/skills/hear-city/scripts"
+D="$PWD/skills/hear-city/examples/gestures"
+P="$PWD/outputs/两城动作试片"
+mkdir -p "$P"
+cp "$D/film.json" "$P/film.json"
+python "$S/story.py" plan "$P"
+PYTHONPATH="$S" python -B "$D/audit.py" --report "$P/build/check.json"
+python "$S/render.py" rig "$P" --art "$D/study.py" --fonts "$PWD/assets/fonts"
+python "$S/render.py" style "$P" --art "$D/study.py" --fonts "$PWD/assets/fonts"
+```
+
+打开 `$P/build/rig.mp4` 和 `style-*.png`。在渲染命令末尾加 `--shot oar` 只看摇橹，加 `--portrait` 查看竖屏排版。独立包使用[两城轨迹](skills/hear-city/examples/gestures/)重放简化场景。下载的原速与半速视频另外接入了两城原工程，复现左侧场景需要对应版本的绘图源码与本机依赖。如何接入新道具、换服饰和按层复用，见[动作复用手册](skills/hear-city/references/rig.md)。
+
+### 用脚本跑通《听见景德镇》
+
+《燕子碗》从早餐桌开始。镜头回到几天前，师傅拉坯、画燕子、烧窑、送瓷。到了瓷市，红衣游客接过观众认得的那只碗。回到街边粉店，汤勺再碰一次碗沿。
+
+![《燕子碗》九镜分镜，从早餐碗上的青花燕子回到制瓷作坊，经过瓷市，再回到早餐桌](docs/hear-city-2.0/porcelain-story.jpg)
+
+沿用上面的虚拟环境，在仓库根目录运行以下命令。首次创建项目时运行 `init`，重做分镜时跳过这一行。
+
+```sh
+S="$PWD/skills/hear-city/scripts"
 P="$PWD/outputs/景德镇预演"
 python "$S/story.py" init "$P" --example
 python "$S/story.py" plan "$P"
-python "$S/render.py" board "$P" --art "$P/porcelain.py" --fonts "$PWD/assets/fonts"
-python "$S/cues.py" "$P" --board
-python "$S/render.py" covers "$P" --art "$P/porcelain.py" --fonts "$PWD/assets/fonts"
+python "$P/porcelain_guide.py"
+python "$S/render.py" animatic "$P" --art "$P/porcelain_story.py" --audio "$P/build/guide.wav" --fonts "$PWD/assets/fonts"
 ```
 
-打开 `outputs/景德镇预演/build/audition.mp4` 看节奏。示例用[一声合成瓷响](skills/hear-city/examples/porcelain.wav)做拟音，未加配乐。同目录还有 `分镜.md`、`timeline.json`、配乐草案 `Suno-Styles.txt` 和两张封面 `profile.jpg`、`share.jpg`。修改后重跑时跳过 `init`，它会保护已有项目。
+打开 `$P/build/animatic.mp4`，横屏 65 秒，1280 × 720，24 fps。[分镜绘图](skills/hear-city/examples/porcelain_story.py)和[临时拟音](skills/hear-city/examples/porcelain_guide.py)为这九镜设计。片中没有旁白或 BGM。制作其他城市时为新故事重新安排场景与声音。原有的[几何草图](docs/hear-city-storyboard.jpg)、时间卡、封面和角色测试保留在[执行手册](skills/hear-city/references/commands.md)中。
 
 ### 开始自己的城市
 
@@ -340,11 +370,11 @@ python "$S/story.py" plan "$P"
 python "$S/render.py" board "$P" --fonts "$PWD/assets/fonts"
 ```
 
-正式画面需要为新城市绘制场景，可参考 [porcelain.py](skills/hear-city/examples/porcelain.py)。按[导演与审片笔记](skills/hear-city/references/directing.md)细化表演和转场，再按[执行手册](skills/hear-city/references/commands.md#画面封面与音效)制作拟音、合成 A/B 配乐、校验成片和打包视频号素材。脚本只在本地处理文件，Suno 生成和视频号发布需另行操作。
+时间卡只用来排时长。参考[彩色分镜绘图](skills/hear-city/examples/porcelain_story.py)编写本城的 `draw_animatic`，用 `render.py animatic` 看故事，再以 `rig` 验动作、`style` 出精修样帧、`master` 渲染无声母片。按[导演与审片笔记](skills/hear-city/references/directing.md)细化表演和转场，再按[执行手册](skills/hear-city/references/commands.md#画面封面与音效)制作拟音、合成 A/B 配乐、校验成片和打包视频号素材。脚本只在本地处理文件，Suno 生成和视频号发布需另行操作。
 
 ### 制作手机竖屏版
 
-[hear-city v1.3.0](https://github.com/wifecooky/hear-city/releases/tag/hear-city-v1.3.0) 支持在 Codex 里直接指定画幅。
+v2.0 沿用 `--portrait` 和 `--aspect 9:16`。新项目可为彩色分镜单独实现 `draw_animatic_portrait`。下方命令用原有景德镇几何示例演示双画幅和封面。
 
 > 用 $hear-city --portrait 做《听见重庆》。从二十二层电梯门打开开始，跟着红衣姑娘坐索道过江。无旁白，先做 9:16 有声动态分镜。
 

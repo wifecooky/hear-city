@@ -1,0 +1,62 @@
+{
+  "sugar": {
+    "frames": 240,
+    "poses": 240,
+    "max": {
+      "contact": 1.3865786563371785e-06,
+      "slip": 9.059720511572777e-07,
+      "bone": 4.263256414560601e-14,
+      "elbow_step": 0.9587520938227001,
+      "tilt": 48.0232637581067
+    },
+    "coverage_samples": 12720,
+    "minimum_alpha": 255,
+    "encoded_pads": 480,
+    "bad_pads": 0
+  },
+  "tea": {
+    "frames": 240,
+    "poses": 240,
+    "max": {
+      "contact": 1.4459070891703618e-06,
+      "slip": 9.393939279789265e-07,
+      "bone": 4.263256414560601e-14,
+      "elbow_step": 1.2340405018521654,
+      "tilt": 54.41142191876497
+    },
+    "coverage_samples": 12720,
+    "minimum_alpha": 255,
+    "encoded_pads": 480,
+    "bad_pads": 0
+  },
+  "silk": {
+    "frames": 192,
+    "poses": 192,
+    "max": {
+      "contact": 1.2301605103459679e-06,
+      "slip": 1.0583412652920288e-06,
+      "bone": 4.263256414560601e-14,
+      "elbow_step": 1.6391289870833683,
+      "tilt": 43.12933481250686
+    },
+    "coverage_samples": 10176,
+    "minimum_alpha": 255,
+    "encoded_pads": 384,
+    "bad_pads": 0
+  },
+  "oar": {
+    "frames": 192,
+    "poses": 384,
+    "max": {
+      "contact": 1.22865651541737e-06,
+      "slip": 9.059419880941277e-14,
+      "bone": 1.0658141036401503e-14,
+      "elbow_step": 1.6670404023002234,
+      "tilt": 53.847938116934266
+    },
+    "coverage_samples": 48000,
+    "minimum_alpha": 255,
+    "encoded_pads": 768,
+    "bad_pads": 0
+  }
+}

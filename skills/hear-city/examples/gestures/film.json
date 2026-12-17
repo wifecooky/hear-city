@@ -1,0 +1,11 @@
+{
+  "city":"成都与苏州","title":"一双手，两座城","motif":"握住、摇动与带回",
+  "experience":"观察竹签、团扇与摇橹在手里如何受力。四段动作试片，保留原镜时间。",
+  "fps":48,"duration":18,
+  "shots":[
+    {"id":"sugar","source":32,"seconds":5,"view":"成都 · 拈起糖画","sound":"竹签轻触","cut":"沿竹签换到扇柄。"},
+    {"id":"tea","source":46,"seconds":5,"view":"成都 · 茶馆摇扇","sound":"扇面拂过衣襟","cut":"同一握姿，换一座城。"},
+    {"id":"silk","source":12,"seconds":4,"view":"苏州 · 沿河举扇","sound":"脚步停，扇坠回摆","cut":"从扇柄到橹柄。"},
+    {"id":"oar","source":7.75,"seconds":4,"view":"苏州 · 摇橹过桥","sound":"水声随划动起落","cut":"留出一趟回橹。"}
+  ]
+}

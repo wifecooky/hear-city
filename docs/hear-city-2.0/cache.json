@@ -1,0 +1,23 @@
+{
+  "cold": {
+    "gesture.draw": 216,
+    "label.draw": 4,
+    "label.hit": 212,
+    "paper.draw": 1,
+    "paper.hit": 215
+  },
+  "warm": {
+    "gesture.hit": 216,
+    "label.hit": 216,
+    "paper.hit": 216
+  },
+  "edit": "sugar, x +4, [1.0s,1.5s)",
+  "partial": {
+    "gesture.draw": 6,
+    "gesture.hit": 210,
+    "label.hit": 216,
+    "paper.hit": 216
+  },
+  "warm_matches_cold": true,
+  "partial_matches_fresh": true
+}

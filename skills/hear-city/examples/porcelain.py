@@ -300,3 +300,129 @@ def draw_portrait(plan, row, u, t):
     else:
         text(plan["title"], 450, 450, 124, MILK, True, smooth(u * 5), True, limit=738)
         rect(0, 0, 900, 1600, "0b2034", smooth((u - 0.76) / 0.24))
+
+
+def draw_whitebox(plan, row, u, t):
+    """Stage all nine beats with the delivery camera and timing, without painting detail."""
+    w, h = plan["canvas"]
+    tall = w < h
+    key = row["id"]
+    e = smooth(u)
+    light, mid, dark = "f6f7f5", "afbabc", "475861"
+    rect(0, 0, w, h, "d9dedd")
+
+    def vessel(x, y, z):
+        with move(x, y, z):
+            poly([(-247, -61), (-155, 157, 157, 157, 247, -61)], light)
+            rect(-75, 93, 150, 23, mid, rounding=6)
+            oval(0, -61, 247, 41, mid)
+            oval(0, -61, 247, 41, dark, 1, 4)
+
+    if key in ("rim", "wheel", "shape", "brush", "kiln"):
+        k = {"shape": 0.88, "brush": 0.75, "kiln": 1.02}.get(key, 1.12) if tall else 1
+        with move(w / 2, 744 if tall else 408, k), move(-800, -408):
+            if key in ("rim", "wheel"):
+                r = 225 + 63 * e if key == "rim" else 288 + 50 * e
+                oval(800, 408, r, r, light)
+                oval(800, 408, r - 7, r - 7, dark, 1, 6)
+                with move(800, 408, rot=t * 66):
+                    line(0, 20 - r, 0, 50 - r, dark, 8)
+                if key == "rim":
+                    age = t - 0.48
+                    if age > 0:
+                        oval(
+                            800,
+                            408,
+                            r + 76 * age,
+                            r + 76 * age,
+                            dark,
+                            exp(-age * 1.8),
+                            5,
+                        )
+                    text(plan["title"], 800, 434, 68, dark, True)
+                else:
+                    oval(800, 408, r - 55, r - 55, mid, smooth(u / 0.55))
+            elif key == "shape":
+                oval(800, 605, 447, 66, dark)
+                y = 540 - 230 * e
+                r = 170 + 179 * e
+                poly(
+                    [
+                        (646, 600),
+                        (573, 565, 800 - r, y),
+                        (800 + r, y),
+                        (1014, 600, 954, 606),
+                    ],
+                    light,
+                )
+                oval(800, y, r, 55, mid)
+            elif key == "brush":
+                vessel(800, 465, 2.13)
+                x = 368 + e * 864
+                y = 575 - (e - 0.5) ** 2 * 280 - 113 * smooth((u - 0.9) * 10)
+                line(368, 505, x, y, dark, 8)
+                with move(x, y, 0.85, rot=38):
+                    line(0, -630, 0, 0, dark, 28)
+            else:
+                oval(800, 414, 399, 299, dark)
+                rect(401, 399, 798, 467, dark)
+                oval(800, 492, 310 + 6 * sin(t * 3), 280, mid)
+                vessel(800, 546, 0.98)
+        return
+    yy = 1090 if tall else 620
+    for j in range(-2, 15):
+        x = j * 160 - 15 * min(t - 33, 16)
+        rect(x, yy - 195, 148, 195, mid)
+        poly([(x - 9, yy - 195), (x + 74, yy - 259), (x + 156, yy - 195)], dark)
+    rect(0, yy, w, h - yy, mid)
+    if key == "lane":
+        span = (260 if tall else 403) * (1 + e * (4 if tall else 2.7))
+        for side in (-1, 1):
+            with move(w / 2, 0, side, 1):
+                poly(
+                    [
+                        (0, 0),
+                        (0, h * 0.2),
+                        (span, h * 0.2, span, h * 0.48),
+                        (span, h),
+                        (w * 1.7, h),
+                        (w * 1.7, 0),
+                    ],
+                    dark,
+                )
+    elif key == "market":
+        with move(
+            w / 2, 908 if tall else 655, 1.32 - 0.65 * e if tall else 1.17 - 0.59 * e
+        ):
+            for j in range(2 if tall else 1):
+                for i in range(-5, 6):
+                    vessel(
+                        i * (523 if tall else 496) + j * 262,
+                        j * 307,
+                        0.94 if tall else 0.9,
+                    )
+    else:
+        vessel(w / 2, 960 if tall else 551, 1.35 if tall else 1.06)
+        if key == "breakfast":
+            x, y, angle = (
+                (525 + 114 * e, 898 - 56 * e, -46)
+                if tall
+                else (866 + 127 * e, 502 - 38 * e, -37)
+            )
+            with move(x, y, 0.94 if tall else 1, rot=angle - 9 * sin(u * pi)):
+                line(0, 0, 323, 0, dark, 18)
+                oval(0, 0, 57, 19, dark)
+        elif key == "return":
+            text(
+                plan["title"],
+                w / 2,
+                450 if tall else 315,
+                124,
+                dark,
+                True,
+                smooth(u * 5),
+                limit=w * 0.82,
+            )
+            rect(0, 0, w, h, dark, smooth((u - 0.76) / 0.24))
+        else:
+            raise ValueError(f"请为 {key} 设计白模")

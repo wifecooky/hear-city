@@ -3,6 +3,9 @@
 import argparse
 from pathlib import Path
 import runpy
+import sys
+import json
+from layercache import Layers
 import subprocess as sp
 
 import numpy as np
@@ -84,26 +87,86 @@ def render(args):
     plan, out = layout(args.folder, plan, args.aspect)
     aspect = plan["aspect"]
     cw, ch = plan["canvas"]
-    art = runpy.run_path(str(args.art)) if args.art else {}
+    art = {}
+    if args.art:
+        sys.path.insert(0, str(args.art.resolve().parent))
+        try:
+            art = runpy.run_path(str(args.art))
+        finally:
+            sys.path.pop(0)
     if args.mode == "covers":
         return covers(out, plan, art, args.fonts)
     board = args.mode == "board"
-    draw = art.get("draw_portrait") if aspect == PORTRAIT else None
-    draw = draw or art.get("draw")
-    if not board and draw is None:
-        raise ValueError("母片需要 --art 自绘场景。没有绘图代码时只做 board。")
+    white = args.mode == "whitebox"
+    keyframes = args.mode == "style"
+    animatic = args.mode == "animatic"
+    preview = white or board or animatic
+    hook = {
+        "whitebox": "draw_whitebox",
+        "rig": "draw_rig",
+        "animatic": "draw_animatic",
+    }.get(args.mode, "draw")
+    draw = art.get(hook + "_portrait") if aspect == PORTRAIT else None
+    draw = draw or art.get(hook)
+    if args.cache and "draw_layers" not in art:
+        raise ValueError("--cache 需要分层函数 draw_layers")
+    if not board and draw is None and not args.cache:
+        raise ValueError(f"{args.mode} 需要 --art 中的 {hook} 函数")
+    if args.audio and not preview:
+        raise ValueError("--audio 用于白模或分镜，正片请用 mix.py")
     fps = plan["fps"]
     stride = (
-        next(i for i in range(max(1, fps // 12), 0, -1) if fps % i == 0) if board else 1
+        next(
+            i
+            for i in range(max(1, fps // (24 if animatic else 12)), 0, -1)
+            if fps % i == 0
+        )
+        if preview
+        else 1
     )
-    w, h = size(aspect, 540 if board else 1080)
+    w, h = size(
+        aspect,
+        360
+        if white
+        else 540
+        if board
+        else 720
+        if animatic or args.mode == "rig"
+        else 1080,
+    )
     indices = [
         i for i, r in enumerate(rows) if args.shot is None or r["id"] == args.shot
     ]
     if not indices:
         raise ValueError("未找到指定的镜头 id")
+    if keyframes:
+        for i in indices:
+            row = rows[i]
+            for u in row.get("style_at", [0.5]):
+                if not 0 <= u <= 1:
+                    raise ValueError("style_at 取 0 到 1 的镜头内位置")
     dst = out / (args.mode + ("-" + args.shot if args.shot else "") + ".mp4")
     tmp = dst.with_suffix(".part.mp4")
+    audio = []
+    if args.audio:
+        start = rows[indices[0]]["first"] / fps
+        length = (rows[indices[-1]]["end"] / fps) - start
+        audio = [
+            "-ss",
+            str(start),
+            "-i",
+            str(args.audio.resolve(strict=True)),
+            "-map",
+            "0:v:0",
+            "-map",
+            "1:a:0",
+            "-af",
+            f"apad,atrim=duration={length}",
+            "-c:a",
+            "aac",
+            "-b:a",
+            "192k",
+        ]
     cmd = [
         "ffmpeg",
         "-nostdin",
@@ -120,7 +183,7 @@ def render(args):
         str(fps // stride),
         "-i",
         "-",
-        "-an",
+        *(audio or ["-an"]),
         "-vf",
         "scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p,setsar=1",
         "-colorspace",
@@ -134,26 +197,59 @@ def render(args):
         "-threads",
         "4",
         "-preset",
-        "veryfast" if board else "fast",
+        "veryfast" if preview else "fast",
         "-crf",
-        "18" if board else "16",
+        "18" if preview else "16",
         "-movflags",
         "+faststart",
         tmp,
     ]
     buf, surf = surface(w, h, w / cw, args.fonts)
+    cache = None
+    if args.cache:
+        fonts = (
+            sorted(
+                f
+                for f in args.fonts.iterdir()
+                if f.suffix.lower() in (".otf", ".ttf", ".ttc")
+            )
+            if args.fonts
+            else []
+        )
+        cache = Layers(
+            args.cache,
+            w,
+            h,
+            cw,
+            fps,
+            args.mode,
+            fonts=fonts,
+            sources=[args.art, __file__],
+        )
+    from contextlib import nullcontext
+
     try:
-        with sp.Popen(cmd, stdin=sp.PIPE) as enc:
+        with nullcontext(None) if keyframes else sp.Popen(cmd, stdin=sp.PIPE) as enc:
             for i in indices:
                 row = rows[i]
                 first = row["first"]
                 n0 = first if args.shot else first + (-first) % stride
-                for n in range(n0, row["end"], stride):
+                frames = range(n0, row["end"], stride)
+                if keyframes:
+                    frames = sorted(
+                        {
+                            first + round(pos * (row["end"] - first - 1))
+                            for pos in row.get("style_at", [0.5])
+                        }
+                    )
+                for n in frames:
                     u = (n - first) / max(1, row["end"] - first - 1)
                     t = n / fps
                     rect(0, 0, cw, ch, "e9e8df")
                     with move():
-                        if draw:
+                        if cache:
+                            art["draw_layers"](cache, args.mode, plan, row, u, t, n)
+                        elif draw:
                             draw(plan, row, u, t)
                         else:
                             center = ch / 2 - (100 if aspect == PORTRAIT else 0)
@@ -181,7 +277,18 @@ def render(args):
                     if board:
                         slate(plan, row, t, rows[-1]["end"] / fps, i, len(rows))
                     surf.getCanvas().flush()
-                    enc.stdin.write(buf.data)
+                    if keyframes:
+                        file = out / f"style-{row['id']}-{n:06}.png"
+                        surf.makeImageSnapshot().save(
+                            str(file), sk.EncodedImageFormat.kPNG, 100
+                        )
+                        print(file)
+                    else:
+                        enc.stdin.write(buf.data)
+        if cache:
+            print(json.dumps(dict(cache.stats), sort_keys=True))
+        if keyframes:
+            return
         if enc.returncode:
             raise ValueError(f"FFmpeg 编码失败 {enc.returncode}")
         tmp.replace(dst)
@@ -192,13 +299,18 @@ def render(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=["board", "master", "covers"])
+    parser.add_argument(
+        "mode",
+        choices=["board", "whitebox", "animatic", "rig", "style", "master", "covers"],
+    )
     parser.add_argument("folder", type=Path)
     parser.add_argument(
         "--art", type=Path, help="明确指定、已审阅的本地 Python 绘图源码"
     )
     parser.add_argument("--fonts", type=Path)
     parser.add_argument("--shot")
+    parser.add_argument("--audio", type=Path, help="按整片时轴对齐的白模临时音轨")
+    parser.add_argument("--cache", type=Path, help="分层缓存目录，需实现 draw_layers")
     add_aspect(parser)
     try:
         render(parser.parse_args())
