@@ -1,0 +1,335 @@
+{
+  "city": "重庆",
+  "title": "听见重庆",
+  "motif": "一声到站铃，落到车轮和阶梯上，最后从江上的汽笛里听见回音",
+  "experience": "和红衣姑娘一起，傍晚坐一回长江索道，在最后一栋楼退开时看江面铺满眼前。",
+  "duration": 75,
+  "fps": 48,
+  "music": "Chongqing at golden hour. Acoustic travel score, D major, 112 bpm, syncopated 4/4. Rising A D call. No synth or flute",
+  "shots": [
+    {
+      "id": "lift",
+      "seconds": 4,
+      "beat": "门开",
+      "view": "电梯停在二十二层。红衣姑娘迈向门外，眼前竟是街市。",
+      "sound": "到站铃与移门",
+      "cut": "越过她的肩膀，看向栏杆外",
+      "cue": "A small upward piano call, leave air.",
+      "events": [
+        {
+          "file": "01-Lift.wav",
+          "at": 0.187
+        },
+        {
+          "file": "02-Slide.wav",
+          "at": 0.63
+        },
+        {
+          "file": "03-Tread0.wav",
+          "at": 1.34
+        },
+        {
+          "file": "03-Tread1.wav",
+          "at": 1.852
+        },
+        {
+          "file": "03-Tread2.wav",
+          "at": 2.364
+        },
+        {
+          "file": "03-Tread3.wav",
+          "at": 2.876
+        }
+      ]
+    },
+    {
+      "id": "height",
+      "seconds": 3.5,
+      "beat": "低头",
+      "view": "镜头倾下去，悬空天桥下还有一条街，黄色出租车驶过。",
+      "sound": "由远而近的行车声",
+      "cut": "沿车流向右横移，近处楼体挡住下层公路，李子坝站露出。",
+      "cue": "",
+      "events": [
+        {
+          "file": "04-Cab.wav",
+          "at": 0.36
+        },
+        {
+          "file": "05-Train.wav",
+          "at": 3.218
+        }
+      ]
+    },
+    {
+      "id": "rail",
+      "seconds": 8.5,
+      "beat": "穿楼",
+      "view": "列车沿梁转弯，第一节车厢内露出姑娘的红衣和围巾。",
+      "sound": "车轮过梁，车厢节奏",
+      "cut": "跟着车窗里的红衣向右走。坡上树干掠过，石阶在树后出现。",
+      "cue": "Pizzicato cellos catch the train rhythm.",
+      "events": [
+        {
+          "file": "06-OverBeam.wav",
+          "at": 0.08
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "seconds": 9.5,
+      "beat": "下梯坎",
+      "view": "姑娘交替移重下台阶，视线从脚边抬向店里的小猫。",
+      "sound": "鞋跟、瓷碗和短促的猫叫",
+      "cut": "近处的灯笼逐渐占满视野，圆弧与铜锅内沿相接。",
+      "cue": "Nimble wooden taps chasing plucked strings.",
+      "events": [
+        {
+          "file": "07-Stone00.wav",
+          "at": 0.114
+        },
+        {
+          "file": "07-Stone01.wav",
+          "at": 0.62254
+        },
+        {
+          "file": "07-Stone02.wav",
+          "at": 1.15669
+        },
+        {
+          "file": "07-Stone03.wav",
+          "at": 1.72671
+        },
+        {
+          "file": "07-Stone04.wav",
+          "at": 2.30896
+        },
+        {
+          "file": "07-Stone05.wav",
+          "at": 2.86866
+        },
+        {
+          "file": "07-Stone06.wav",
+          "at": 3.40177
+        },
+        {
+          "file": "07-Stone07.wav",
+          "at": 3.92758
+        },
+        {
+          "file": "07-Stone08.wav",
+          "at": 4.46645
+        },
+        {
+          "file": "07-Stone09.wav",
+          "at": 5.02287
+        },
+        {
+          "file": "07-Stone10.wav",
+          "at": 5.57848
+        },
+        {
+          "file": "07-Stone11.wav",
+          "at": 6.11461
+        },
+        {
+          "file": "07-Stone12.wav",
+          "at": 6.6354
+        },
+        {
+          "file": "07-Stone13.wav",
+          "at": 7.16171
+        },
+        {
+          "file": "07-Stone14.wav",
+          "at": 7.71579
+        },
+        {
+          "file": "07-Stone15.wav",
+          "at": 8.29985
+        },
+        {
+          "file": "07-Stone16.wav",
+          "at": 8.87996
+        },
+        {
+          "file": "08-China.wav",
+          "at": 4.43
+        },
+        {
+          "file": "08-Bowl.wav",
+          "at": 4.612
+        },
+        {
+          "file": "09-Cat.wav",
+          "at": 6.201
+        },
+        {
+          "file": "10-Simmer0.wav",
+          "at": 8.92
+        },
+        {
+          "file": "10-Simmer1.wav",
+          "at": 8.92
+        }
+      ]
+    },
+    {
+      "id": "pot",
+      "seconds": 7,
+      "beat": "一锅红",
+      "view": "桌面俯拍，九宫格火锅翻滚。红油漂开，蒸汽从近处升起。",
+      "sound": "沸腾声、碗沿一响",
+      "cut": "蒸汽升起，铜锅中间两道隔板接到索道车门的边框。",
+      "cue": "A quiet, mischievous piano phrase.",
+      "events": [
+        {
+          "file": "11-Rim.wav",
+          "at": 3.66
+        },
+        {
+          "file": "11-Chopsticks.wav",
+          "at": 3.576
+        }
+      ]
+    },
+    {
+      "id": "station",
+      "seconds": 4,
+      "beat": "上车",
+      "view": "长江索道的红色车门合上，隔着车窗又看见红衣姑娘。",
+      "sound": "关门、锁扣与启动轮",
+      "cut": "门合上，贴近玻璃上的侧影，转到同一侧肩头。",
+      "cue": "",
+      "events": [
+        {
+          "file": "12-Cabin.wav",
+          "at": 1.01
+        },
+        {
+          "file": "13-Latch.wav",
+          "at": 2.691
+        },
+        {
+          "file": "14-Cable.wav",
+          "at": 2.617
+        },
+        {
+          "file": "15-Roll.wav",
+          "at": 3.0
+        }
+      ]
+    },
+    {
+      "id": "roofs",
+      "seconds": 6.75,
+      "beat": "屋檐下沉",
+      "view": "贴着她的肩膀看出去，楼房依次向左退，最后一面墙外透出江面。",
+      "sound": "索轮转动",
+      "cut": "最近的屋檐退出，江天打开",
+      "cue": "Hold a breath.",
+      "events": []
+    },
+    {
+      "id": "cross",
+      "seconds": 11,
+      "beat": "过江",
+      "view": "镜头让出天空，红色轿厢从房顶后滑出，迎着金色的江面前进。",
+      "sound": "滑轮渐远、船鸣",
+      "cut": "跟随江上船影向下，夕阳的倒影过渡到夜色里的桥灯。",
+      "cue": "One soaring theme for strings and mellow horns.",
+      "events": [
+        {
+          "file": "16-Call.wav",
+          "at": 5.38
+        },
+        {
+          "file": "22-Shore0.wav",
+          "at": 8.71
+        },
+        {
+          "file": "22-Shore1.wav",
+          "at": 8.71
+        }
+      ]
+    },
+    {
+      "id": "lights",
+      "seconds": 7.5,
+      "beat": "亮灯",
+      "view": "跟着倒影抬起视线，洪崖洞檐灯、窗灯和灯笼沿山势亮起。",
+      "sound": "岸边船的马达与水声",
+      "cut": "以游船的位置、大小和方向衔接南滨路的机位。",
+      "cue": "",
+      "events": [
+        {
+          "file": "17-Boat.wav",
+          "at": 1.0
+        },
+        {
+          "file": "18-Wake0.wav",
+          "at": 6.48
+        },
+        {
+          "file": "18-Wake1.wav",
+          "at": 6.48
+        }
+      ]
+    },
+    {
+      "id": "shore",
+      "seconds": 5.75,
+      "beat": "回望",
+      "view": "南滨路，姑娘靠近栏杆，看对岸朝天门方向的楼群和江上的船。",
+      "sound": "脚步收住，远处汽笛回应",
+      "cut": "在同一段镜头里慢慢后退，留出夜空",
+      "cue": "Piano and warm bowed cellos.",
+      "events": [
+        {
+          "file": "19-Return0.wav",
+          "at": 0.46
+        },
+        {
+          "file": "19-Return1.wav",
+          "at": 1.072
+        },
+        {
+          "file": "19-Return2.wav",
+          "at": 1.684
+        },
+        {
+          "file": "19-Return3.wav",
+          "at": 2.296
+        },
+        {
+          "file": "19-Return4.wav",
+          "at": 2.908
+        },
+        {
+          "file": "20-Whistle.wav",
+          "at": 2.69
+        }
+      ]
+    },
+    {
+      "id": "title",
+      "seconds": 7.5,
+      "beat": "听见重庆",
+      "view": "镜头守住江岸，船还在向前，片名从夜色里显现。",
+      "sound": "铃音回到钢琴，水声自然退去",
+      "cut": "最后两秒收光，留出余音",
+      "cue": "Recall the first notes. Final chord, natural decay.",
+      "events": [
+        {
+          "file": "21-BellA.wav",
+          "at": 3.747
+        },
+        {
+          "file": "21-BellD.wav",
+          "at": 4.065
+        }
+      ]
+    }
+  ]
+}

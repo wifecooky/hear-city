@@ -1,11 +1,12 @@
 # 听见一座城 · Hear City
 
-杭州的[一滴水](assets/drop.wav)、千岛湖的浪花、北京的[一声鸽哨](docs/beijing-whistle.wav)、苏州平江河上的一声木橹。每部动画从一种声音出发。这里收录成片、逐帧绘图源码、拟音、配乐提示词和视频号封面。
+杭州的[一滴水](assets/drop.wav)、千岛湖的浪花、北京的[一声鸽哨](docs/beijing-whistle.wav)、苏州平江河上的木橹、重庆二十二层的一声到站铃。每部动画从一种声音出发。这里收录成片、逐帧绘图源码、拟音、配乐提示词和视频号封面。
 
 **制作下一座城市**　[hear-city 使用方法](#hear-city-使用方法)　·　[下载 Skill ZIP](https://github.com/wifecooky/hear-city/releases/download/hear-city-v1.1.0/hear-city-v1.1.0.zip)　·　[查看脚本](skills/hear-city/scripts/)
 
 | 作品 | 时长 | 版本与入口 |
 | --- | --- | --- |
+| [听见重庆 · 过江精修](#听见重庆--过江精修) | 75 秒 | 无旁白 · 48 fps · [前 28 秒](https://github.com/wifecooky/hear-city/releases/download/v1.8.0/chongqing-river-suno-48fps-preview.mp4) · [1080p](https://github.com/wifecooky/hear-city/releases/download/v1.8.0/chongqing-river-suno-48fps-1080p.mp4) · [720p](https://github.com/wifecooky/hear-city/releases/download/v1.8.0/chongqing-river-suno-48fps-720p.mp4) · [源码](src/chongqing/) |
 | [听见苏州 · 行舟入画](#听见苏州--行舟入画) | 66 秒 | 无旁白 · 48 fps · [前 22 秒](https://github.com/wifecooky/hear-city/releases/download/v1.7.0/suzhou-fan-suno-48fps-preview.mp4) · [1080p](https://github.com/wifecooky/hear-city/releases/download/v1.7.0/suzhou-fan-suno-48fps-1080p.mp4) · [720p](https://github.com/wifecooky/hear-city/releases/download/v1.7.0/suzhou-fan-suno-48fps-720p.mp4) · [源码](src/suzhou/) |
 | [听见千岛湖 · 月夜精修](src/lake48/) | 65 秒 | Suno 双配乐 · 48 fps · [A · 1080p](https://github.com/wifecooky/hear-city/releases/download/v1.6.0/qiandao-moonlight-suno-a-48fps-1080p.mp4) · [B · 1080p](https://github.com/wifecooky/hear-city/releases/download/v1.6.0/qiandao-moonlight-suno-b-48fps-1080p.mp4) · [片尾预览与轻量版](#听见千岛湖--月夜精修) |
 | [最忆是杭州](src/silkcut/) | 72 秒 | Suno 双配乐 · 48 fps · [A · 1080p](https://github.com/wifecooky/hear-city/releases/download/v1.5.0/hangzhou-suno-a-48fps-1080p.mp4) · [B · 1080p](https://github.com/wifecooky/hear-city/releases/download/v1.5.0/hangzhou-suno-b-48fps-1080p.mp4) · [轻量版与配乐说明](#最忆是杭州--四季篇) |
@@ -14,7 +15,7 @@
 | 听见千岛湖 | 60 秒 | 清音版 · [1080p](https://github.com/wifecooky/hear-city/releases/download/v1.1.0/qiandao-clear-1080p.mp4) · [720p](https://github.com/wifecooky/hear-city/releases/download/v1.1.0/qiandao-clear-720p.mp4) |
 | [听见杭州](docs/cover.jpg) | 44 秒 | 1080p · [一滴水版](https://github.com/wifecooky/hear-city/releases/download/v1.0.0/hear-hangzhou-water.mp4) · [单人旁白版](https://github.com/wifecooky/hear-city/releases/download/v1.0.0/hear-hangzhou-voice.mp4) |
 
-[视频号封面](#视频号封面)　·　[本地渲染](#本地渲染)　·　[源码导览](#源码导览)　·　[苏州配乐 Prompt](#苏州配乐-prompt)　·　[千岛湖配乐 Prompt](#千岛湖配乐-prompt)　·　[杭州四季分镜与配乐](src/silkcut/README.md)　·　[北京分镜与动作](docs/beijing.md)　·　[千岛湖音效设计](#水滴拟音版的音效设计)　·　[声音设计 Prompt](#声音设计-prompt)
+[视频号封面](#视频号封面)　·　[本地渲染](#本地渲染)　·　[源码导览](#源码导览)　·　[重庆配乐 Prompt](#重庆配乐-prompt)　·　[苏州配乐 Prompt](#苏州配乐-prompt)　·　[千岛湖配乐 Prompt](#千岛湖配乐-prompt)　·　[杭州四季分镜与配乐](src/silkcut/README.md)　·　[北京分镜与动作](docs/beijing.md)　·　[千岛湖音效设计](#水滴拟音版的音效设计)　·　[声音设计 Prompt](#声音设计-prompt)
 
 ## 视频号封面
 
@@ -27,6 +28,37 @@
 | <a name="苏州视频号封面"></a>**[听见苏州](#听见苏州--行舟入画)**<br>行舟入画版<br><br>[封面源码](src/suzhou/cover.py)<br>`make suzhou-cover` | [<img src="docs/suzhou-channels-3x4.jpg" width="216" alt="月亮升上石桥，摇橹船和灯影映在平江河上">](docs/suzhou-channels-3x4.jpg) | [<img src="docs/suzhou-channels-4x3.jpg" width="384" alt="柳枝垂在两岸的民居前，摇橹船从桥下驶出">](docs/suzhou-channels-4x3.jpg) |
 
 按[本地渲染说明](#本地渲染)准备环境后，在仓库根目录运行 `make channels-covers` 即可生成全部六张图，无需正片或配乐。杭州和千岛湖的 JPEG 写入 `outputs/`，苏州的写入 `outputs/听见苏州-行舟入画/`。千岛湖月夜精修版沿用了水下狮城篇的红帆与牌坊构图。
+
+## 听见重庆 · 过江精修
+
+[![《听见重庆》片尾。红衣姑娘站在南滨路，隔江看渝中半岛的灯火。点击进入视频下载页](docs/chongqing.jpg)](https://github.com/wifecooky/hear-city/releases/tag/v1.8.0)
+
+电梯停在二十二层。门外有街，往栏杆下一看，还有一条街。跟着红衣姑娘坐单轨、下梯坎，听九宫格火锅沸腾。傍晚，索道车厢掠过最后一户人家的阳台，整条江铺到眼前。夜里站在南滨路，船笛又把开场的两个音带了回来。
+
+**75 秒 · 48 fps · 3,600 帧 · 无旁白**　[开场到九宫格 · 28 秒](https://github.com/wifecooky/hear-city/releases/download/v1.8.0/chongqing-river-suno-48fps-preview.mp4)　·　[1080p 原片](https://github.com/wifecooky/hear-city/releases/download/v1.8.0/chongqing-river-suno-48fps-1080p.mp4)　·　[720p 全片](https://github.com/wifecooky/hear-city/releases/download/v1.8.0/chongqing-river-suno-48fps-720p.mp4)　·　[SHA-256](https://github.com/wifecooky/hear-city/releases/download/v1.8.0/SHA256SUMS)
+
+| 时间 | 画面与声音 | 生成源码 |
+| --- | --- | --- |
+| 0–16 秒 | 第一秒只听到站铃和电梯门。列车从李子坝站驶出，在第一节车厢里能找到红衣姑娘。 | [山城街景](src/chongqing/streets.py) · [弯梁和列车](src/chongqing/railway.py) |
+| 16–32.5 秒 | 鞋底依次落上石阶。近处灯笼的圆弧接到铜锅边，九格红油各自翻滚。 | [步态与落脚](src/chongqing/traveller.py) · [食材和气泡](src/chongqing/hotpot.py) · [红油流动](src/chongqing/liquid.cpp) |
+| 32.5–54.25 秒 | 热气散开，锅格换成车门。第 43.25 秒切到车外，弦乐跟着江面展开。 | [索道与车窗](src/chongqing/passage.py) · [逐帧渲染](src/chongqing/motion.py) |
+| 54.25–75 秒 | 镜头从水中倒影抬起，洪崖洞逐层亮灯。游船带着视线回到南滨路。 | [两岸灯火](src/chongqing/evening.py) · [江面倒影](src/chongqing/river.cpp) |
+
+[九幅画面](docs/chongqing-scenes.jpg)　·　[源码与制作说明](src/chongqing/)　·　[本地生成](#重庆过江精修版)　·　[51 个拟音事件](src/chongqing/film.json)　·　[11 组动作与转场检查](src/chongqing/tracks.py)
+
+### 重庆配乐 Prompt
+
+**《听见重庆 · 过江》** 由 Suno 生成。成片选用[同次生成的第二首 B](https://suno.com/song/7cadcaca-e898-46c0-95cd-4aadbea6be75)。使用 Advanced、v6-mini，目标时长 75 秒，Lyrics 留空。Weirdness 和 Style Influence 均为 50，Max Mode 与 Personalize 关闭，Variety 选 Normal。
+
+以下是 [Styles 实际提交原文](src/chongqing/suno-styles.txt)，可直接复制。
+
+```text
+Instrumental only. Original 75-second travel film cue, Chongqing at golden hour. Playful vertical city unfolding into a vast river at dusk. Live acoustic orchestra, D major, 112 bpm, clear syncopated 4/4. Intimate dry room, real players, space for location sound. Begin small: two bright struck piano notes A D, a leaping cello pizzicato ostinato, double bass and a few wooden taps catch the rhythm of a passing train. At 14s nimble plucked strings and muted Sichuan percussion chase footsteps down stone steps. At 25s duck into a quiet, mischievous piano figure. At 36s hold a breath. At 40s a cable car clears the roofs: one breathtaking, joyous soaring theme on sweeping violins and rounded French horns. Keep it singing, warm, not bombastic. At 58s let the lights shimmer on piano and gentle bowed cellos. At 67s return to the opening two notes. Clear final cadence by 72s, let the room decay. No voices, choir, humming, flute, synths, pads, pop beats, risers, trailer hits or sound effects.
+```
+
+提示词里预计第 40 秒过江。生成后听到弦乐在原曲约 42.3 秒扬起，于是把约 74.77 秒的原曲整体后移 1 秒，画面在 43.25 秒切到江上。64.44 秒为船笛压低配乐，结尾让电梯铃的两个音轻轻回来。[配乐剪辑](src/chongqing/arrange.py)和[拟音合成](src/chongqing/sound.py)分别保留，方便换曲。
+
+配乐使用 Suno Free，成片供个人非商业欣赏。仓库不分发独立原曲，缺少音乐文件也可生成完整拟音版。参见 [Suno 免费方案说明](https://help.suno.com/en/articles/9601601)。
 
 ## 听见苏州 · 行舟入画
 
@@ -314,9 +346,9 @@ make -j 4 suzhou-review
 
 ## 本地渲染
 
-画面可在本地渲染。正片使用 H.264 视频和 AAC 立体声。《听见苏州》、《听见千岛湖》月夜精修版和《最忆是杭州》为 48 fps，《听见北京》支持 24 和 48 fps，《听见杭州》和千岛湖水下狮城篇为 24 fps。成片保存在 `outputs/`，分镜和中间音轨保存在 `build/`。
+画面可在本地渲染。正片使用 H.264 视频和 AAC 立体声。《听见重庆》《听见苏州》《听见千岛湖》月夜精修版和《最忆是杭州》为 48 fps，《听见北京》支持 24 和 48 fps，《听见杭州》和千岛湖水下狮城篇为 24 fps。成片保存在 `outputs/`，分镜和中间音轨保存在 `build/`。
 
-[苏州行舟入画版](#苏州行舟入画版)　·　[千岛湖月夜精修版](#千岛湖月夜精修版)　·　[最忆是杭州](#最忆是杭州双配乐版)　·　[北京](#北京飞行精修版)　·　[千岛湖水滴拟音版](#千岛湖水滴拟音版)　·　[千岛湖清音版](#千岛湖清音版)　·　[杭州](#杭州精修版)
+[重庆过江精修版](#重庆过江精修版)　·　[苏州行舟入画版](#苏州行舟入画版)　·　[千岛湖月夜精修版](#千岛湖月夜精修版)　·　[最忆是杭州](#最忆是杭州双配乐版)　·　[北京](#北京飞行精修版)　·　[千岛湖水滴拟音版](#千岛湖水滴拟音版)　·　[千岛湖清音版](#千岛湖清音版)　·　[杭州](#杭州精修版)
 
 在 macOS Apple Silicon、Python 3.12、Clang 和 FFmpeg 9.0.2 上验证。需要 C++17 编译器、Make、FFmpeg 和 ffprobe，FFmpeg 需包含 `libx264`、`libx264rgb` 与 AAC 编码器。建议留出至少 4 GB 可用空间。已有源码时，从仓库根目录创建虚拟环境即可。
 
@@ -327,6 +359,16 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
+
+### 重庆过江精修版
+
+```sh
+make chongqing-proof     # 检查 11 组运动轨迹，输出 12 个关键画面
+make -j 4 chongqing      # 逐帧渲染并合成，缺少配乐时输出拟音版
+make chongqing-verify    # 核对帧数、时间戳、声音和动作
+```
+
+成片写入 `outputs/听见重庆-过江精修版/`。如有可使用的 Suno B 原曲，放在 `build/chongqing/Suno-B.m4a`。也可用 `make chongqing CHONGQING_SCORE=/path/to/score.wav` 混入自备的 75 秒配乐。[重庆制作说明](src/chongqing/README.md)列出了分轨、原速与半速审片命令。
 
 ### 苏州行舟入画版
 
@@ -458,6 +500,7 @@ make verify
 | 想调整 | 源码入口 |
 | --- | --- |
 | 新城市的分镜、画面、音轨与交付 | [hear-city 技能说明](skills/hear-city/SKILL.md)、[脚本](skills/hear-city/scripts/) 和 [测试](skills/hear-city/tests/) |
+| 重庆的梯坎、弯梁、索道与两江夜色 | [下阶](src/chongqing/traveller.py) · [列车](src/chongqing/railway.py) · [索道](src/chongqing/passage.py) · [楼灯](src/chongqing/evening.py) · [倒影](src/chongqing/river.cpp) · [混音](src/chongqing/finish.py) |
 | 苏州的船、扇窗、倒影与拟音 | [航线](src/suzhou/course.py) · [扇窗](src/suzhou/aperture.py) · [水面](src/suzhou/canal.cpp) · [拟音](src/suzhou/foley.py) · [配乐剪辑](src/suzhou/arrange.py) |
 | 千岛湖月夜精修版的 12 段画面、白鹭与红帆 | [render.py](src/lake48/render.py) 和 [crossing.py](src/lake48/crossing.py) |
 | 天屿大桥的日落、月升、灯影和游船返航 | [evening.py](src/lake48/evening.py) |
