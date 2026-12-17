@@ -81,7 +81,7 @@ qiandao-cover: $(QDRAW) $(QDIR)/cover.py | outputs
 
 .PHONY: channels-covers
 channels-covers:
-	$(MAKE) silkcut-cover lake48-cover suzhou-cover
+	$(MAKE) silkcut-cover lake48-cover suzhou-cover chongqing-cover
 
 .PHONY: qiandao-foley-sound qiandao-foley qiandao-foley-remux qiandao-foley-verify
 

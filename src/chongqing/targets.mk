@@ -7,7 +7,7 @@ CQDRAW := $(addprefix $(CQ)/,locations.py art.py motion.py scenery.py streets.py
           $(addprefix $(CQTOOLS)/,ink.py render.py story.py media.py) $(wildcard assets/fonts/*.ttf assets/fonts/*.otf)
 CQLIBS := $(CQB)/river.so $(CQB)/liquid.so
 
-.PHONY: chongqing chongqing-check chongqing-proof chongqing-picture chongqing-audio chongqing-foley chongqing-verify chongqing-review
+.PHONY: chongqing chongqing-check chongqing-proof chongqing-cover chongqing-picture chongqing-audio chongqing-foley chongqing-verify chongqing-review
 
 $(CQB): | build
 	mkdir -p $@
@@ -21,6 +21,9 @@ $(CQB)/liquid.so: $(CQ)/liquid.cpp src/noise.h | $(CQB)
 chongqing-check: $(CQLIBS)
 	$(CQPY) $(CQ)/tracks.py
 	$(CQPY) $(CQTOOLS)/continuity.py $(CQ) --tracks $(CQB)/continuity.json --strict
+
+chongqing-cover: $(CQLIBS) | outputs
+	$(CQPY) $(CQ)/cover.py
 
 chongqing-proof: chongqing-check
 	$(CQPY) $(CQ)/motion.py proof proof.jpg 1.28 6.35 9.9 20.7 25.18 28.18 35.13 39.25 45.4 50.3 59.84 70.25

@@ -46,6 +46,30 @@ class ContinuityTest(unittest.TestCase):
         r = assess("contact", [[1, 0, 1, 0], [20, 5, 20, 5], [20, 5, 24, 8]])
         self.assertEqual(r["review"][0]["value"], 5)
 
+    def test_shoe_between_endpoints(self):
+        # Heel and toe both clear the stairs but the sole hits the upper edge.
+        stairs = [(0, 10, 10), (10, 20, 20)]
+        shoe = [(5, 8), (15, 18)]
+        for points in (shoe, shoe[::-1]):
+            self.assertEqual(continuity.tread_clearance(points, stairs), -3)
+        self.assertEqual(
+            continuity.tread_clearance([(6, 9), (7, 10), (8, 8)], stairs), 0
+        )
+        self.assertEqual(continuity.tread_clearance([(3, 6), (3, 9)], stairs), 1)
+
+    def test_clearance_in_flight_and_penetration(self):
+        rows = [[0], [7], [4], [-0.1]]
+        self.assertFalse(assess("clearance", rows, tolerance=0.1)["review"])
+        issue = assess("clearance", rows)["review"][0]
+        self.assertEqual((issue["frame"], issue["value"]), (51, 0.1))
+
+    def test_missing_or_invalid_stair_geometry(self):
+        for stairs in ([], [(1, 3, 5)], [(0, 2, 5), (3, 5, 7)], [(0, 4, float("nan"))]):
+            with self.assertRaises(ValueError):
+                continuity.tread_clearance([(0, 2), (4, 3)], stairs)
+        with self.assertRaises(ValueError):
+            assess("clearance", [[0]] * 3, tolerance=-1)
+
     def test_aligned_match(self):
         rows = [[10 + i, 15, 36 + i, 1 - i / 24, i / 24] for i in range(25)]
         self.assertFalse(assess("match", rows, expand=True)["review"])

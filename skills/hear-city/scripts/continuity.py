@@ -13,7 +13,51 @@ from story import load
 
 # Each row is one frame. The last two columns of a match describe the visible
 # outgoing and incoming subjects, excluding any blank matte or flash.
-WIDTHS = {"travel": 7, "match": 5, "contact": 4}
+WIDTHS = {"travel": 7, "match": 5, "contact": 4, "clearance": 1}
+
+
+def tread_clearance(sole, treads):
+    """Minimum signed gap along a shoe outline. World y grows downwards.
+
+    sole is an ordered polyline of (x, y) points after foot rotation. Treads
+    are contiguous (left, right, top) intervals in increasing x order.
+    """
+    points = np.asarray(sole, dtype=float)
+    steps = np.asarray(treads, dtype=float)
+    if (
+        points.ndim != 2
+        or points.shape[1] != 2
+        or len(points) < 2
+        or steps.ndim != 2
+        or steps.shape[1] != 3
+        or not len(steps)
+        or not np.isfinite(points).all()
+        or not np.isfinite(steps).all()
+    ):
+        raise ValueError("需要鞋底折线和覆盖鞋底的踏面区间")
+    if (
+        (steps[:, 0] >= steps[:, 1]).any()
+        or (steps[1:, 0] != steps[:-1, 1]).any()
+        or points[:, 0].min() < steps[0, 0]
+        or points[:, 0].max() > steps[-1, 1]
+    ):
+        raise ValueError("踏面须沿 x 连续排列并覆盖整条鞋底")
+    gap = float("inf")
+    for (x0, y0), (x1, y1) in zip(points, points[1:]):
+        if x0 > x1:
+            x0, y0, x1, y1 = x1, y1, x0, y0
+        for left, right, top in steps:
+            # Each clipped segment is linear. Checking both ends also catches
+            # a collision at a stair edge between two clear shoe vertices.
+            if x0 == x1:
+                if left <= x0 <= right:
+                    gap = min(gap, top - max(y0, y1))
+                continue
+            a, b = max(x0, left), min(x1, right)
+            if a < b:
+                x = b if y1 > y0 else a
+                gap = min(gap, top - (y0 + (y1 - y0) * ((x - x0) / (x1 - x0))))
+    return float(gap)
 
 
 def _limit(track, key, default):
@@ -33,7 +77,7 @@ def inspect_track(track, fps, frames):
         or not isinstance(kind, str)
         or kind not in WIDTHS
     ):
-        raise ValueError("轨迹需要 name 以及 travel、match 或 contact 类型")
+        raise ValueError("轨迹需要 name 以及 travel、match、contact 或 clearance 类型")
     if type(first) is not int or first < 0:
         raise ValueError(f"{name} 的 first 应为非负整数帧")
     try:
@@ -71,6 +115,9 @@ def inspect_track(track, fps, frames):
     def norm(a):
         return np.linalg.norm(a, axis=1)
 
+    if kind == "clearance":
+        check("穿入深度", np.maximum(0, -samples[:, 0]), _limit(track, "tolerance", 0))
+        return result
     if kind == "contact":
         check(
             "接触点间距",

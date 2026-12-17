@@ -2,7 +2,7 @@
 
 杭州的[一滴水](assets/drop.wav)、千岛湖的浪花、北京的[一声鸽哨](docs/beijing-whistle.wav)、苏州平江河上的木橹、重庆二十二层的一声到站铃。每部动画从一种声音出发。这里收录成片、逐帧绘图源码、拟音、配乐提示词和视频号封面。
 
-**制作下一座城市**　[hear-city 使用方法](#hear-city-使用方法)　·　[下载 Skill ZIP](https://github.com/wifecooky/hear-city/releases/download/hear-city-v1.1.0/hear-city-v1.1.0.zip)　·　[查看脚本](skills/hear-city/scripts/)
+**制作下一座城市**　[hear-city 使用方法](#hear-city-使用方法)　·　[下载 Skill v1.2.0 ZIP](https://github.com/wifecooky/hear-city/releases/download/hear-city-v1.2.0/hear-city-v1.2.0.zip)　·　[查看脚本](skills/hear-city/scripts/)
 
 | 作品 | 时长 | 版本与入口 |
 | --- | --- | --- |
@@ -26,8 +26,9 @@
 | <a name="杭州视频号封面"></a>**[最忆是杭州](#最忆是杭州--四季篇)**<br>雨巷精修版<br><br>[封面源码](src/silkcut/cover.py)<br>`make silkcut-cover` | [<img src="docs/hangzhou-channels-3x4.jpg" width="216" alt="西湖晨光中，雷峰塔与游船上下呼应，近处荷花初绽">](docs/hangzhou-channels-3x4.jpg) | [<img src="docs/hangzhou-channels-4x3.jpg" width="384" alt="柳枝下的西湖，摇橹船从湖心亭与雷峰塔之间划过">](docs/hangzhou-channels-4x3.jpg) |
 | <a name="千岛湖视频号封面"></a>**[听见千岛湖](#听见千岛湖--月夜精修)**<br>月夜精修版<br><br>[封面源码](src/qiandao/cover.py)<br>`make lake48-cover` | [<img src="docs/qiandao-channels-3x4.jpg" width="216" alt="红帆与白鹭掠过水面，湖底露出狮城牌坊">](docs/qiandao-channels-3x4.jpg) | [<img src="docs/qiandao-channels-4x3.jpg" width="384" alt="湖面上是群岛和红帆，水下的鱼群游过石门">](docs/qiandao-channels-4x3.jpg) |
 | <a name="苏州视频号封面"></a>**[听见苏州](#听见苏州--行舟入画)**<br>行舟入画版<br><br>[封面源码](src/suzhou/cover.py)<br>`make suzhou-cover` | [<img src="docs/suzhou-channels-3x4.jpg" width="216" alt="月亮升上石桥，摇橹船和灯影映在平江河上">](docs/suzhou-channels-3x4.jpg) | [<img src="docs/suzhou-channels-4x3.jpg" width="384" alt="柳枝垂在两岸的民居前，摇橹船从桥下驶出">](docs/suzhou-channels-4x3.jpg) |
+| <a name="重庆视频号封面"></a>**[听见重庆](#听见重庆--过江精修)**<br>过江精修版<br><br>[封面源码](src/chongqing/cover.py)<br>`make chongqing-cover` | [<img src="docs/chongqing-channels-3x4.jpg" width="216" alt="红色长江索道车厢悬在江面上方，游船驶过落日的倒影">](docs/chongqing-channels-3x4.jpg) | [<img src="docs/chongqing-channels-4x3.jpg" width="384" alt="夕阳下，红色索道车厢、斜拉桥和两岸楼群在江上展开">](docs/chongqing-channels-4x3.jpg) |
 
-按[本地渲染说明](#本地渲染)准备环境后，在仓库根目录运行 `make channels-covers` 即可生成全部六张图，无需正片或配乐。杭州和千岛湖的 JPEG 写入 `outputs/`，苏州的写入 `outputs/听见苏州-行舟入画/`。千岛湖月夜精修版沿用了水下狮城篇的红帆与牌坊构图。
+按[本地渲染说明](#本地渲染)准备环境后，在仓库根目录运行 `make channels-covers` 即可生成全部八张图，无需正片或配乐。杭州和千岛湖的 JPEG 写入 `outputs/`，苏州和重庆分别写入 `outputs/听见苏州-行舟入画/` 和 `outputs/听见重庆-过江精修版/`。千岛湖月夜精修版沿用了水下狮城篇的红帆与牌坊构图。
 
 ## 听见重庆 · 过江精修
 
@@ -44,7 +45,7 @@
 | 32.5–54.25 秒 | 热气散开，锅格换成车门。第 43.25 秒切到车外，弦乐跟着江面展开。 | [索道与车窗](src/chongqing/passage.py) · [逐帧渲染](src/chongqing/motion.py) |
 | 54.25–75 秒 | 镜头从水中倒影抬起，洪崖洞逐层亮灯。游船带着视线回到南滨路。 | [两岸灯火](src/chongqing/evening.py) · [江面倒影](src/chongqing/river.cpp) |
 
-[九幅画面](docs/chongqing-scenes.jpg)　·　[源码与制作说明](src/chongqing/)　·　[本地生成](#重庆过江精修版)　·　[51 个拟音事件](src/chongqing/film.json)　·　[11 组动作与转场检查](src/chongqing/tracks.py)
+[九幅画面](docs/chongqing-scenes.jpg)　·　[视频号封面](#重庆视频号封面)　·　[源码与制作说明](src/chongqing/)　·　[本地生成](#重庆过江精修版)　·　[51 个拟音事件](src/chongqing/film.json)　·　[11 组动作与转场检查](src/chongqing/tracks.py)
 
 ### 重庆配乐 Prompt
 
@@ -275,11 +276,11 @@ Instrumental only, original 72-second acoustic score for a joyful four-season jo
 
 ## hear-city 使用方法
 
-[hear-city](skills/hear-city/) 把杭州的红伞、北京的鸽哨、千岛湖的月升和苏州的绢扇整理成一套无旁白文旅片制作方法。先选一种当地声音，想清楚游客看完会想去做什么，再安排每一镜的动作、声音和转场。
+[hear-city](skills/hear-city/) 把杭州的红伞、北京的鸽哨、千岛湖的月升、苏州的绢扇和重庆的梯坎整理成一套无旁白文旅片制作方法。先选一种当地声音，想清楚游客看完会想去做什么，再安排每一镜的动作、声音和转场。
 
 ### 在 Codex 中使用
 
-1. 下载 [hear-city v1.1.0 独立安装包](https://github.com/wifecooky/hear-city/releases/download/hear-city-v1.1.0/hear-city-v1.1.0.zip)，解压后把整个 `hear-city` 文件夹放进 `~/.agents/skills/`。已有仓库时也可以直接复制 [skills/hear-city](skills/hear-city/) 目录。
+1. 下载 [hear-city v1.2.0 独立安装包](https://github.com/wifecooky/hear-city/releases/download/hear-city-v1.2.0/hear-city-v1.2.0.zip)（[SHA-256](https://github.com/wifecooky/hear-city/releases/download/hear-city-v1.2.0/SHA256SUMS)），解压后把整个 `hear-city` 文件夹放进 `~/.agents/skills/`。已有仓库时也可以直接复制 [skills/hear-city](skills/hear-city/) 目录。
 2. 确认入口为 `~/.agents/skills/hear-city/SKILL.md`。在 Codex 新会话里输入 `$hear-city`，带上城市、声音和希望先看到的内容。只做故事策划可以直接开始，渲染前按[执行手册](skills/hear-city/references/commands.md#环境与示例)准备依赖。
 
 > 用 $hear-city 做《听见苏州》。清晨有人推开木窗，桥洞里传来第一声桨响。让观众看完想坐一次早船。先给我看开头和结尾怎样呼应，再做有声分镜，先别渲染正片。
@@ -334,7 +335,16 @@ python "$S/render.py" board "$P" --fonts "$PWD/assets/fonts"
 
 ### 检查动作与转场
 
-[hear-city v1.1.0](https://github.com/wifecooky/hear-city/releases/tag/hear-city-v1.1.0) 新增 [continuity.py](skills/hear-city/scripts/continuity.py)。有逐帧轨迹时，检查前进方向、接触点、显隐、转场中心和尺度。只有 MP4 时，校验报告会把轨迹检查标成 `not_sampled`，仍需观看画面确认遮挡与动作。详见[采样格式、命令和阈值](skills/hear-city/references/commands.md#动作与转场检查)。
+[hear-city v1.2.0](https://github.com/wifecooky/hear-city/releases/tag/hear-city-v1.2.0) 增加了鞋底穿阶检查和局部重渲对照。[continuity.py](skills/hear-city/scripts/continuity.py) 使用逐帧轨迹检查行进方向、接触、显隐和转场。以上下台阶为例，`contact` 检查承重脚是否滑动，`clearance` 沿鞋底折线检查脚跟和脚尖之间有没有碰到阶沿。只有 MP4 时，校验报告会把轨迹检查标成 `not_sampled`。详见[采样格式和示例](skills/hear-city/references/commands.md#动作与转场检查)。
+
+**局部重渲后怎样看接缝**　假设只改了重庆篇的 `steps` 镜头，把修改前后的同尺寸、同时间线母片分别保存为 `build/before.mp4` 和 `build/after.mp4`，运行以下命令。
+
+```sh
+python skills/hear-city/scripts/recheck.py src/chongqing build/before.mp4 build/after.mp4 \
+  --shot steps --clips build/steps-cuts --report build/steps-check.json
+```
+
+[recheck.py](skills/hear-city/scripts/recheck.py) 逐帧对比解码画面，标出计划外的变化，也会提示指定修改却没有变化的镜头。打开 `build/steps-cuts/` 下的 `before/` 和 `after/`，静音看单轨接梯坎、灯笼接锅沿。先原速看视线能否接上，再半速查遮挡。重新编码也可能改变像素，遇到差异可[复查编码前的绘图](skills/hear-city/references/commands.md#局部重渲复查)。
 
 以苏州为例，旧版本的船身始终横着，街景退完后园景才出现。[轨迹脚本](src/suzhou/tracks.py)保留了这两组旧参数供回归测试。在仓库根目录运行以下命令，可以对照旧版和新版，再看关键镜头的原速、半速片段。
 
@@ -363,6 +373,7 @@ python -m pip install -r requirements.txt
 ### 重庆过江精修版
 
 ```sh
+make chongqing-cover     # 单独生成视频号主页与分享封面
 make chongqing-proof     # 检查 11 组运动轨迹，输出 12 个关键画面
 make -j 4 chongqing      # 逐帧渲染并合成，缺少配乐时输出拟音版
 make chongqing-verify    # 核对帧数、时间戳、声音和动作
@@ -500,7 +511,7 @@ make verify
 | 想调整 | 源码入口 |
 | --- | --- |
 | 新城市的分镜、画面、音轨与交付 | [hear-city 技能说明](skills/hear-city/SKILL.md)、[脚本](skills/hear-city/scripts/) 和 [测试](skills/hear-city/tests/) |
-| 重庆的梯坎、弯梁、索道与两江夜色 | [下阶](src/chongqing/traveller.py) · [列车](src/chongqing/railway.py) · [索道](src/chongqing/passage.py) · [楼灯](src/chongqing/evening.py) · [倒影](src/chongqing/river.cpp) · [混音](src/chongqing/finish.py) |
+| 重庆的梯坎、弯梁、索道与两江夜色 | [下阶](src/chongqing/traveller.py) · [列车](src/chongqing/railway.py) · [索道](src/chongqing/passage.py) · [楼灯](src/chongqing/evening.py) · [倒影](src/chongqing/river.cpp) · [混音](src/chongqing/finish.py) · [封面](src/chongqing/cover.py) |
 | 苏州的船、扇窗、倒影与拟音 | [航线](src/suzhou/course.py) · [扇窗](src/suzhou/aperture.py) · [水面](src/suzhou/canal.cpp) · [拟音](src/suzhou/foley.py) · [配乐剪辑](src/suzhou/arrange.py) |
 | 千岛湖月夜精修版的 12 段画面、白鹭与红帆 | [render.py](src/lake48/render.py) 和 [crossing.py](src/lake48/crossing.py) |
 | 天屿大桥的日落、月升、灯影和游船返航 | [evening.py](src/lake48/evening.py) |
