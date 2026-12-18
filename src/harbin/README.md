@@ -23,6 +23,13 @@ make harbin
 
 生成结果在 `outputs/harbin/`。1080p 和 720p 均为 72 秒、48 帧/秒，H.264，AAC 48 kHz 双声道。每个视频对应的质检报告在 `build/harbin/`。不同平台和编码器版本可能产生不同字节，发行页校验值用于核对下载文件。
 
+### 视频号封面
+
+安装 Python 依赖后，从仓库根目录运行 `make harbin-cover` 即可生成[两张封面](../../README.md#哈尔滨视频号封面)，无需渲染正片。[封面脚本](cover.py)把[入园时举起红手套的动作](lookout.py)放到片尾的[冰塔与摩天轮](icecity.py)前，两种画幅分别安排人物、烟花和片名的位置。
+
+- [个人主页 · 1080 × 1440](../../docs/harbin-channels-3x4.jpg) 保存在 `outputs/harbin/harbin-channels-3x4.jpg`。
+- [分享卡片 · 1440 × 1080](../../docs/harbin-channels-4x3.jpg) 保存在 `outputs/harbin/harbin-channels-4x3.jpg`。
+
 ### 不带配乐的版本
 
 默认输出 `harbin-ice-effects-1080p48.mp4` 和 `harbin-ice-effects-720p48.mp4`，保留整片画面和独立拟音。拟音沿用混音时的电平，约 −24.75 LUFS，单听时质检报告会提示复听响度。可在 17 秒听掰油炸糕的脆响，20 秒听鸽群起飞，43 秒听第一辆滑板由远及近。

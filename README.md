@@ -6,7 +6,7 @@
 
 | 作品 | 时长 | 版本与入口 |
 | --- | --- | --- |
-| [听见哈尔滨 · 一江冰，一座城](#听见哈尔滨--一江冰一座城) | 72 秒 | 精修完整版 · [1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.11.0/harbin-ice-1080p48.mp4) · [720p48](https://github.com/wifecooky/hear-city/releases/download/v1.11.0/harbin-ice-720p48.mp4) · [源码](src/harbin/) · [配乐](#哈尔滨配乐-prompt) · [拟音](#哈尔滨音效素材来源) |
+| [听见哈尔滨 · 一江冰，一座城](#听见哈尔滨--一江冰一座城) | 72 秒 | 精修完整版 · [1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.11.0/harbin-ice-1080p48.mp4) · [720p48](https://github.com/wifecooky/hear-city/releases/download/v1.11.0/harbin-ice-720p48.mp4) · [封面](#哈尔滨视频号封面) · [源码](src/harbin/) · [配乐](#哈尔滨配乐-prompt) · [拟音](#哈尔滨音效素材来源) |
 | [听见北京 · 等一声鸽哨](#听见北京--等一声鸽哨) | 80 秒 | 拟音精修版 · [18 秒试看](https://github.com/wifecooky/hear-city/releases/download/v1.10.0/beijing-postcard-foley-18s.mp4) · [1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.10.0/beijing-postcard-foley-1080p48.mp4) · [720p24](https://github.com/wifecooky/hear-city/releases/download/v1.10.0/beijing-postcard-foley-720p24.mp4) · [源码](src/beijing/postcard/) |
 | [听见重庆 · 过江竖屏](#听见重庆--过江竖屏) | 75 秒 | 9∶16 · 48 fps · [1080 × 1920](https://github.com/wifecooky/hear-city/releases/download/v1.9.0/chongqing-river-portrait-48fps-1080x1920.mp4) · [720 × 1280](https://github.com/wifecooky/hear-city/releases/download/v1.9.0/chongqing-river-portrait-48fps-720x1280.mp4) · [封面](docs/chongqing-portrait-9x16.jpg) · [源码](src/chongqing/portrait/) |
 | [听见重庆 · 过江精修](#听见重庆--过江精修) | 75 秒 | 无旁白 · 48 fps · [前 28 秒](https://github.com/wifecooky/hear-city/releases/download/v1.8.0/chongqing-river-suno-48fps-preview.mp4) · [1080p](https://github.com/wifecooky/hear-city/releases/download/v1.8.0/chongqing-river-suno-48fps-1080p.mp4) · [720p](https://github.com/wifecooky/hear-city/releases/download/v1.8.0/chongqing-river-suno-48fps-720p.mp4) · [源码](src/chongqing/) |
@@ -28,7 +28,7 @@
 
 **精修完整版 · 72 秒 · 横屏 · 无旁白**　[1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.11.0/harbin-ice-1080p48.mp4) · [720p48](https://github.com/wifecooky/hear-city/releases/download/v1.11.0/harbin-ice-720p48.mp4) · [SHA-256](https://github.com/wifecooky/hear-city/releases/download/v1.11.0/SHA256SUMS) · [发行页 v1.11.0](https://github.com/wifecooky/hear-city/releases/tag/v1.11.0)
 
-[15 镜分镜表](src/harbin/storyboard.md) · [逐帧绘图与混音源码](src/harbin/) · [本地渲染](#哈尔滨精修完整版)
+[15 镜分镜表](src/harbin/storyboard.md) · [视频号封面](#哈尔滨视频号封面) · [逐帧绘图与混音源码](src/harbin/) · [本地渲染](#哈尔滨精修完整版)
 
 ### 哈尔滨配乐 Prompt
 
@@ -175,8 +175,11 @@ Original instrumental score for an animated autumn travel film in Beijing, about
 | <a name="千岛湖视频号封面"></a>**[听见千岛湖](#听见千岛湖--月夜精修)**<br>月夜精修版<br><br>[封面源码](src/qiandao/cover.py)<br>`make lake48-cover` | [<img src="docs/qiandao-channels-3x4.jpg" width="216" alt="红帆与白鹭掠过水面，湖底露出狮城牌坊">](docs/qiandao-channels-3x4.jpg) | [<img src="docs/qiandao-channels-4x3.jpg" width="384" alt="湖面上是群岛和红帆，水下的鱼群游过石门">](docs/qiandao-channels-4x3.jpg) |
 | <a name="苏州视频号封面"></a>**[听见苏州](#听见苏州--行舟入画)**<br>行舟入画版<br><br>[封面源码](src/suzhou/cover.py)<br>`make suzhou-cover` | [<img src="docs/suzhou-channels-3x4.jpg" width="216" alt="月亮升上石桥，摇橹船和灯影映在平江河上">](docs/suzhou-channels-3x4.jpg) | [<img src="docs/suzhou-channels-4x3.jpg" width="384" alt="柳枝垂在两岸的民居前，摇橹船从桥下驶出">](docs/suzhou-channels-4x3.jpg) |
 | <a name="重庆视频号封面"></a>**[听见重庆](#听见重庆--过江精修)**<br>过江精修版<br><br>[封面源码](src/chongqing/cover.py)<br>`make chongqing-cover` | [<img src="docs/chongqing-channels-3x4.jpg" width="216" alt="红色长江索道车厢悬在江面上方，游船驶过落日的倒影">](docs/chongqing-channels-3x4.jpg) | [<img src="docs/chongqing-channels-4x3.jpg" width="384" alt="夕阳下，红色索道车厢、斜拉桥和两岸楼群在江上展开">](docs/chongqing-channels-4x3.jpg) |
+| <a name="哈尔滨视频号封面"></a>**[听见哈尔滨](#听见哈尔滨--一江冰一座城)**<br>精修完整版<br><br>[封面源码](src/harbin/cover.py)<br>`make harbin-cover` | [<img src="docs/harbin-channels-3x4.jpg" width="216" alt="女孩举起红手套，和旅伴一起望向亮灯的冰塔">](docs/harbin-channels-3x4.jpg) | [<img src="docs/harbin-channels-4x3.jpg" width="384" alt="两位旅伴面前，冰塔与雪花摩天轮映在冰面上，烟花在夜空绽放">](docs/harbin-channels-4x3.jpg) |
 
-按[本地渲染说明](#本地渲染)准备环境后，在仓库根目录运行 `make channels-covers` 即可生成全部八张图，无需正片或配乐。杭州和千岛湖的 JPEG 写入 `outputs/`，苏州和重庆分别写入 `outputs/听见苏州-行舟入画/` 和 `outputs/听见重庆-过江精修版/`。千岛湖月夜精修版沿用了水下狮城篇的红帆与牌坊构图。
+按[本地渲染说明](#本地渲染)准备环境后，在仓库根目录运行 `make channels-covers` 即可生成表中全部十张图，无需正片或配乐。单独生成某一组时，运行作品名下的命令即可。
+
+杭州和千岛湖的 JPEG 保存在 `outputs/`，苏州、重庆和哈尔滨分别保存在 `outputs/听见苏州-行舟入画/`、`outputs/听见重庆-过江精修版/` 和 `outputs/harbin/`。千岛湖月夜精修版沿用了水下狮城篇的红帆与牌坊构图。
 
 ## 听见重庆 · 过江精修
 
@@ -624,6 +627,7 @@ python -m pip install -r requirements.txt
 ### 哈尔滨精修完整版
 
 ```sh
+make harbin-cover   # 单独绘制个人主页和分享卡片两张封面
 make harbin-check   # 15 张关键帧和 43 条动作轨迹检查
 make harbin-sound   # 单独生成拟音，有原曲时也生成配乐剪辑和混音
 make harbin         # 逐帧绘制、合成 1080p48 和 720p48、检查成片
@@ -793,7 +797,7 @@ make verify
 | 想调整 | 源码入口 |
 | --- | --- |
 | 新城市的分镜、画面、音轨与交付 | [hear-city 技能说明](skills/hear-city/SKILL.md)、[脚本](skills/hear-city/scripts/) 和 [测试](skills/hear-city/tests/) |
-| 哈尔滨的采冰、鸽群、滑道与冰城夜景 | [采冰](src/harbin/hauling.py) · [鸽群](src/harbin/pigeons.py) · [滑道](src/harbin/ride.py) · [广场机位](src/harbin/framing_park.py) · [烟花](src/harbin/pyro.py) · [轨迹检查](src/harbin/checks.py) |
+| 哈尔滨的采冰、鸽群、滑道与冰城夜景 | [采冰](src/harbin/hauling.py) · [鸽群](src/harbin/pigeons.py) · [滑道](src/harbin/ride.py) · [广场机位](src/harbin/framing_park.py) · [烟花](src/harbin/pyro.py) · [轨迹检查](src/harbin/checks.py) · [封面](src/harbin/cover.py) |
 | 重庆竖屏的跟拍、构图和封面 | [李子坝与梯坎](src/chongqing/portrait/day9.py) · [灯笼与火锅](src/chongqing/portrait/supper.py) · [索道与江岸](src/chongqing/portrait/river9.py) · [逐帧绘制](src/chongqing/portrait/portrait.py) · [封面](src/chongqing/portrait/poster.py) |
 | 重庆的梯坎、弯梁、索道与两江夜色 | [下阶](src/chongqing/traveller.py) · [列车](src/chongqing/railway.py) · [索道](src/chongqing/passage.py) · [楼灯](src/chongqing/evening.py) · [倒影](src/chongqing/river.cpp) · [混音](src/chongqing/finish.py) · [封面](src/chongqing/cover.py) |
 | 苏州的船、扇窗、倒影与拟音 | [航线](src/suzhou/course.py) · [扇窗](src/suzhou/aperture.py) · [水面](src/suzhou/canal.cpp) · [拟音](src/suzhou/foley.py) · [配乐剪辑](src/suzhou/arrange.py) |

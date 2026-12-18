@@ -81,7 +81,7 @@ qiandao-cover: $(QDRAW) $(QDIR)/cover.py | outputs
 
 .PHONY: channels-covers
 channels-covers:
-	$(MAKE) silkcut-cover lake48-cover suzhou-cover chongqing-cover
+	$(MAKE) silkcut-cover lake48-cover suzhou-cover chongqing-cover harbin-cover
 
 .PHONY: qiandao-foley-sound qiandao-foley qiandao-foley-remux qiandao-foley-verify
 
@@ -125,6 +125,9 @@ include src/chongqing/targets.mk
 endif
 
 # Reproduce the released 72-second Harbin edit with the in-tree drawing tools.
-.PHONY: harbin harbin-check harbin-sound harbin-mux
+.PHONY: harbin harbin-check harbin-sound harbin-mux harbin-cover
 harbin harbin-check harbin-sound harbin-mux:
 	PYTHON="$(PYTHON)" sh src/harbin/build.sh $@
+
+harbin-cover:
+	PYTHONPATH=skills/hear-city/scripts $(PYTHON) -B src/harbin/cover.py
