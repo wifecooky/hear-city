@@ -2,7 +2,12 @@
   "city": "景德镇",
   "title": "听见景德镇",
   "motif": "白瓷碗沿的一声轻响",
-  "experience": "跟随一只碗从泥坯到街边早餐，想去亲手拉一回坯，再坐下吃一碗热汤。",
+  "experience": "到景德镇看师傅画青花，去瓷市挑一只中意的碗，再到街边吃一碗热粉。",
+  "story": {
+    "logline": "游客轻叩早餐碗，碗上的燕子带人回到几天前的作坊，原来这只碗是她从瓷市一眼挑中的那一只。",
+    "identity": "制瓷作坊的陶轮、青花燕子、出窑后推车穿巷赶瓷市，把景德镇的手艺和早餐桌连起来。",
+    "payoff": "汤勺碰响画着燕子的碗。开头的一声脆响有了来历，摊上的瓷器也成了手边的日用品。"
+  },
   "duration": 65,
   "fps": 48,
   "music": "Bright, intimate acoustic chamber music in 3/4. Three soft plucked notes answer the ring of porcelain. Human timing, warm piano, light strings, hand drums. Avoid flute solos, synthesizers and trailer hits",
@@ -10,7 +15,9 @@
     {
       "id": "rim",
       "seconds": 4,
-      "view": "晨光照到白瓷，手指将落未落，先听见一声脆响。",
+      "why": "游客手里的汤勺碰响碗沿，把目光引向碗上的青花燕子。",
+      "visit": "在景德镇街边粉店坐下，听一声清脆的瓷响。",
+      "view": "红衣游客用汤勺轻叩碗沿，晨光照到碗上的青花燕子。",
       "sound": "碗沿轻响，留足衰减。",
       "cut": "俯视的碗口化成陶轮。",
       "cue": "Leave the opening beat bare, then three plucked notes",
@@ -34,7 +41,9 @@
     {
       "id": "wheel",
       "seconds": 7,
-      "view": "陶轮转动，一团泥在掌心慢慢立起来。",
+      "why": "想知道这只碗从哪来，沿着圆圆的碗口回到几天前的作坊。",
+      "visit": "在制瓷作坊看师傅把一团泥拉成碗。",
+      "view": "几天前的作坊里，陶轮转动，一团泥在掌心慢慢立起来。",
       "sound": "轮轴、指腹带水，音量随距离变。",
       "cut": "手掌上移，视线跟着碗口。",
       "cue": "Cello pizzicato moves in circles",
@@ -72,6 +81,8 @@
     {
       "id": "shape",
       "seconds": 7,
+      "why": "手掌把泥团托起，靠近些才能看清碗壁怎么薄下来。",
+      "visit": "",
       "view": "两手一内一外，碗壁渐薄，碗口打开。",
       "sound": "轮速慢下来，刮过一道湿泥。",
       "cut": "沿碗沿方向接画笔。",
@@ -110,7 +121,9 @@
     {
       "id": "brush",
       "seconds": 7,
-      "view": "笔尖停顿，落下一道弧形青花。",
+      "why": "碗已经成形，开头认得出的燕子还没出现。",
+      "visit": "看画瓷师傅怎样用青花画出一只燕子。",
+      "view": "青头巾师傅落笔，碗壁上画出一只青花燕子。",
       "sound": "轻碰笔洗，留出落笔的安静。",
       "cut": "笔触收尖，窑火沿弧线亮起。",
       "cue": "Thin to one piano line for the brush",
@@ -134,6 +147,8 @@
     {
       "id": "kiln",
       "seconds": 8,
+      "why": "笔下的纹样要经窑火烧成，才会变成餐桌上的瓷。",
+      "visit": "",
       "view": "镜头退到窑门前。天光换成火光。",
       "sound": "火星随气流升起，切走后声尾延续。",
       "cut": "窑门拱顶与街巷出口形状相接。",
@@ -172,7 +187,9 @@
     {
       "id": "lane",
       "seconds": 8,
-      "view": "出窑的瓷器穿过小巷，远处的摊位热闹起来。",
+      "why": "瓷器出窑，跟着运瓷车看看这批碗要送到哪里。",
+      "visit": "",
+      "view": "出窑的瓷器随木车穿过小巷，远处摊位热闹起来。",
       "sound": "脚步先入，搁下木箱。",
       "cut": "近处的木箱掠过，露出街市。",
       "cue": "Reprise with playful hand percussion",
@@ -224,9 +241,11 @@
     {
       "id": "market",
       "seconds": 8,
-      "view": "从摊前一只碗拉开，满街瓷器在日光里闪亮。",
+      "why": "车到了瓷市，游客从许多碗中认出燕子，伸手接过它。",
+      "visit": "在瓷市挑一只自己喜欢的青花碗。",
+      "view": "游客伸手接过燕子碗，身后是摆满瓷器的摊位。",
       "sound": "数点瓷响由近及远。",
-      "cut": "人群里认出那道青花，靠近它。",
+      "cut": "镜头靠近刚接到手的燕子碗，顺着碗口接回早餐桌。",
       "cue": "A single sweeping string crest, generous and joyful",
       "events": [
         {
@@ -290,7 +309,9 @@
     {
       "id": "breakfast",
       "seconds": 8,
-      "view": "热汤落进白瓷碗，坐到街边，视线贴近桌面。",
+      "why": "接到手的那只碗装进热汤，回到开场的粉店。",
+      "visit": "趁热吃一碗街边的汤粉。",
+      "view": "回到清晨，热汤落进燕子碗，热气从桌上升起来。",
       "sound": "汤勺碰碗，呼应开头。",
       "cut": "热气飘过，给片名留出位置。",
       "cue": "Strip back to the opening notes behind the spoon",
@@ -328,7 +349,9 @@
     {
       "id": "return",
       "seconds": 8,
-      "view": "碗留在桌上。热气仍在动，片名停留，日光渐隐。",
+      "why": "瓷响过后，视线从碗上的燕子移到屋檐下，让人回味这趟旅程。",
+      "visit": "",
+      "view": "燕子碗留在桌上，两只燕子飞过屋檐，片名出现。",
       "sound": "最后一音落定，余响自然散去。",
       "cut": "题字读完再淡出。",
       "cue": "Resolve over four seconds, let the last chord ring",

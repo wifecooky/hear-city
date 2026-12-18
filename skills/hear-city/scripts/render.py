@@ -13,6 +13,7 @@ import skia as sk
 
 import ink
 import review
+import travel
 from framing import PORTRAIT, add_aspect, layout, size
 from ink import rect, text, line, oval, move
 from story import load
@@ -89,6 +90,8 @@ def render(args):
     if args.mode in ("style", "master"):
         review.require(plan, out)
     full_preview = args.mode == "animatic" and args.shot is None
+    if full_preview:
+        travel.audit(plan, rows, out)
     if full_preview and args.audio is None:
         args.audio = next(
             (

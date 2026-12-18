@@ -8,17 +8,18 @@ import re
 import shutil
 
 from framing import LANDSCAPE, add_aspect, layout, size
+import travel
 
 # Replace the beats, not just the place names. The example is opt-in.
 BEATS = [
-    ("起声", 4),
-    ("看见城市", 6),
-    ("跟上一个人", 7),
-    ("走近细节", 6),
-    ("发现", 8),
-    ("换一个高度", 7),
-    ("全片高潮", 10),
-    ("回到开头", 9),
+    ("哪一声让人停下", 4),
+    ("谁想去哪里", 6),
+    ("什么引他出发", 7),
+    ("走进当地人的日常", 6),
+    ("意外发现", 8),
+    ("做出选择", 7),
+    ("亲自体验", 10),
+    ("愿望有了回应", 9),
     ("落款与余韵", 8),
 ]
 
@@ -44,6 +45,7 @@ def start(folder, city, title=None, motif="", example=False, aspect=LANDSCAPE):
             "title": title or f"听见{city}",
             "motif": motif,
             "experience": "",
+            "story": {"logline": "", "identity": "", "payoff": ""},
             "duration": 65,
             "fps": 48,
             "music": "",
@@ -52,6 +54,8 @@ def start(folder, city, title=None, motif="", example=False, aspect=LANDSCAPE):
                     "id": f"s{i:02}",
                     "beat": beat,
                     "seconds": duration,
+                    "why": "",
+                    "visit": "",
                     "view": "",
                     "cut": "",
                     "sound": "",
@@ -67,6 +71,7 @@ def start(folder, city, title=None, motif="", example=False, aspect=LANDSCAPE):
     )
     (folder / "sources" / "记录.md").write_text(
         "# 制作记录\n\n## 取材\n\n地理、历史、四季与路线的核实来源\n\n"
+        "## 文旅自审记录\n\n看完本画幅的分镜，在这里记下版本、秒数、没看懂的原因和改法。\n\n"
         "## 音乐\n\n记录每条实际输入的 Prompt、生成工具、模型、参数、曲目来源、日期、用途和使用授权。"
         "标出原长与成片的差别、剪点和尾奏处理。\n\n## 定稿\n\n记录母片、音效、版本、校验值及选版理由。\n",
         encoding="utf8",
@@ -154,6 +159,7 @@ def styles(plan, rows):
 def compile_plan(folder, aspect=None):
     p, rows = load(folder)
     p, b = layout(folder, p, aspect)
+    travel.audit(p, rows, b)
     fps = p["fps"]
     aspect = p["aspect"]
     w, h = size(aspect, 1080)
@@ -164,6 +170,15 @@ def compile_plan(folder, aspect=None):
         "",
         f"以「{p['motif']}」贯穿全片。{aspect}，{w} × {h}，{p['duration']} 秒，{fps} fps，共 {rows[-1]['end']} 帧。",
         "",
+    ]
+    if not travel.legacy(p):
+        lines += [
+            p["story"]["logline"],
+            "",
+            "[旅行体验、逐镜动机与六项自审](文旅自审.md)",
+            "",
+        ]
+    lines += [
         "| 秒 | 帧区间（不含末帧） | 镜头 | 画面 | 声音 | 接续 |",
         "|---|---|---|---|---|---|",
     ]
@@ -203,7 +218,8 @@ def compile_plan(folder, aspect=None):
         f"配乐草案 {len(draft)} 字符" if draft else "未填写 music，不生成配乐草案。",
     )
     print(
-        "新片或重剪先用 render.py animatic 交付全片有声彩色动态分镜。用户确认故事、镜头和动作后再精渲。"
+        "先按文旅自审表复核六个问题。故事成立后，用 render.py animatic 交付全片有声彩色动态分镜。"
+        "用户确认故事、镜头和动作后再精渲。"
     )
     if (rows[-1]["end"] - rows[-1]["first"]) / fps < 4:
         print("审片提醒：末镜不足 4 秒，复核落款阅读时间及尾奏。")

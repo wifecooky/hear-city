@@ -13,9 +13,13 @@ import numpy as np
 from framing import add_aspect, layout, size
 from media import FF, guard, pcm, picture
 from story import load
+import travel
 
 CHECKS = ("story", "shots", "motion")
-WAIT = "请把这版有声彩色动态分镜交给用户，等用户确认故事、镜头和动作后再精渲。"
+WAIT = (
+    "先对照文旅自审表看片，复核故事和旅行体验。"
+    "请把这版有声彩色动态分镜交给用户，等用户确认故事、镜头和动作后再精渲。"
+)
 
 
 def visual_hash(plan):
@@ -117,6 +121,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
     for name, help_text in [
+        ("audit", "生成本画幅六项文旅自审表，不更改分镜确认状态"),
         ("status", "查看当前画幅的分镜版本和状态"),
         ("submit", "登记外部工具生成的整片 build/animatic.mp4，重置确认"),
         ("revise", "按反馈修改前撤销本版确认，保留视频"),
@@ -131,9 +136,13 @@ def main():
             for check in CHECKS:
                 cmd.add_argument("--" + check, action="store_true", required=True)
     args = parser.parse_args()
-    plan, _ = load(args.folder)
+    plan, rows = load(args.folder)
     plan, out = layout(args.folder, plan, args.aspect)
     path = out / "animatic.mp4"
+    if args.action in ("audit", "submit"):
+        travel.audit(plan, rows, out)
+        if args.action == "audit":
+            return
     if args.action == "submit":
         return submit(plan, out, path)
     if args.action == "revise":

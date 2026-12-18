@@ -118,6 +118,29 @@ class Review(unittest.TestCase):
         self.assertIn("待确认", self.cli("submit"))
         self.cli("require", error="待确认")
 
+    def test_audit_preserves_approval_and_story_changes_need_review(self):
+        version = self.preview()
+        record = self.b / "review.json"
+        pending = record.read_bytes()
+        self.cli("audit")
+        self.assertEqual(record.read_bytes(), pending)
+        self.cli("require", error="待确认")
+        accept_fixture(self.p)
+        confirmed = record.read_bytes()
+        self.cli("audit")
+        self.assertEqual(record.read_bytes(), confirmed)
+        self.assertIn(version, self.cli("require"))
+        for obj, key in [
+            (self.plan["story"], "logline"),
+            (self.plan["shots"][0], "why"),
+            (self.plan["shots"][0], "visit"),
+        ]:
+            old = obj[key]
+            obj[key] = "另一段旅程"
+            self.save()
+            self.cli("require", error="已变化")
+            obj[key] = old
+
     def test_audio_color_and_motion(self):
         self.cli("animatic", "--art", self.art, error="需要声音")
         silent = self.p / "silent.wav"
