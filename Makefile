@@ -123,3 +123,8 @@ endif
 ifneq ($(filter chongqing% build/chongqing/%,$(MAKECMDGOALS)),)
 include src/chongqing/targets.mk
 endif
+
+# Reproduce the released 72-second Harbin edit with the in-tree drawing tools.
+.PHONY: harbin harbin-check harbin-sound harbin-mux
+harbin harbin-check harbin-sound harbin-mux:
+	PYTHON="$(PYTHON)" sh src/harbin/build.sh $@

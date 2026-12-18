@@ -1,11 +1,12 @@
 # 听见一座城 · Hear City
 
-杭州的[一滴水](assets/drop.wav)、千岛湖的浪花、北京的[一声鸽哨](docs/beijing-whistle.wav)、苏州平江河上的木橹、重庆二十二层的一声到站铃。每部动画从一种声音出发。这里收录成片、逐帧绘图源码、拟音、配乐提示词和视频号封面。
+杭州的[一滴水](assets/drop.wav)、千岛湖的浪花、北京的[一声鸽哨](docs/beijing-whistle.wav)、苏州平江河上的木橹、重庆二十二层的一声到站铃、哈尔滨松花江上的两声凿冰。每部动画从一种声音出发。这里收录成片、逐帧绘图源码、拟音、配乐提示词和视频号封面。
 
 **制作下一座城市**　[hear-city v2.1 使用方法](#hear-city-使用方法)　·　[成都与苏州动作验证](#成都与苏州动作验证)　·　[手机竖屏](#制作手机竖屏版)　·　[下载 Skill v2.1.0](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.1.0/hear-city-v2.1.0.zip)　·　[全部脚本](skills/hear-city/scripts/)
 
 | 作品 | 时长 | 版本与入口 |
 | --- | --- | --- |
+| [听见哈尔滨 · 一江冰，一座城](#听见哈尔滨--一江冰一座城) | 72 秒 | 精修完整版 · [1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.11.0/harbin-ice-1080p48.mp4) · [720p48](https://github.com/wifecooky/hear-city/releases/download/v1.11.0/harbin-ice-720p48.mp4) · [源码](src/harbin/) · [配乐](#哈尔滨配乐-prompt) · [拟音](#哈尔滨音效素材来源) |
 | [听见北京 · 等一声鸽哨](#听见北京--等一声鸽哨) | 80 秒 | 拟音精修版 · [18 秒试看](https://github.com/wifecooky/hear-city/releases/download/v1.10.0/beijing-postcard-foley-18s.mp4) · [1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.10.0/beijing-postcard-foley-1080p48.mp4) · [720p24](https://github.com/wifecooky/hear-city/releases/download/v1.10.0/beijing-postcard-foley-720p24.mp4) · [源码](src/beijing/postcard/) |
 | [听见重庆 · 过江竖屏](#听见重庆--过江竖屏) | 75 秒 | 9∶16 · 48 fps · [1080 × 1920](https://github.com/wifecooky/hear-city/releases/download/v1.9.0/chongqing-river-portrait-48fps-1080x1920.mp4) · [720 × 1280](https://github.com/wifecooky/hear-city/releases/download/v1.9.0/chongqing-river-portrait-48fps-720x1280.mp4) · [封面](docs/chongqing-portrait-9x16.jpg) · [源码](src/chongqing/portrait/) |
 | [听见重庆 · 过江精修](#听见重庆--过江精修) | 75 秒 | 无旁白 · 48 fps · [前 28 秒](https://github.com/wifecooky/hear-city/releases/download/v1.8.0/chongqing-river-suno-48fps-preview.mp4) · [1080p](https://github.com/wifecooky/hear-city/releases/download/v1.8.0/chongqing-river-suno-48fps-1080p.mp4) · [720p](https://github.com/wifecooky/hear-city/releases/download/v1.8.0/chongqing-river-suno-48fps-720p.mp4) · [源码](src/chongqing/) |
@@ -18,6 +19,80 @@
 | [听见杭州](docs/cover.jpg) | 44 秒 | 1080p · [一滴水版](https://github.com/wifecooky/hear-city/releases/download/v1.0.0/hear-hangzhou-water.mp4) · [单人旁白版](https://github.com/wifecooky/hear-city/releases/download/v1.0.0/hear-hangzhou-voice.mp4) |
 
 [北京配乐 Prompt](#北京配乐-prompt)　·　[北京音效素材来源](#北京音效素材来源)　·　[视频号封面](#视频号封面)　·　[本地渲染](#本地渲染)　·　[源码导览](#源码导览)　·　[重庆配乐 Prompt](#重庆配乐-prompt)　·　[苏州配乐 Prompt](#苏州配乐-prompt)　·　[千岛湖配乐 Prompt](#千岛湖配乐-prompt)　·　[杭州四季分镜与配乐](src/silkcut/README.md)　·　[北京飞行版分镜与动作](docs/beijing.md)　·　[千岛湖音效设计](#水滴拟音版的音效设计)　·　[声音设计 Prompt](#声音设计-prompt)
+
+## 听见哈尔滨 · 一江冰，一座城
+
+[![冰塔、雪花摩天轮和烟花映在冰面上，片名《听见哈尔滨》](docs/harbin-ice.jpg)](https://github.com/wifecooky/hear-city/releases/tag/v1.11.0)
+
+“冰雪大世界，亮灯见！”松花江上，刚出水的头冰系上了红花。镜头一退，原来是旅伴手里的一张明信片。两个人赶红专街早市，掰开一块冒着热气的油炸糕，跟着鸽群逛到中央大街。傍晚坐索道过江，进园又看见那朵红花。这回，远处滑板擦过冰面的声音把他们引上了冰滑梯。
+
+**精修完整版 · 72 秒 · 横屏 · 无旁白**　[1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.11.0/harbin-ice-1080p48.mp4) · [720p48](https://github.com/wifecooky/hear-city/releases/download/v1.11.0/harbin-ice-720p48.mp4) · [SHA-256](https://github.com/wifecooky/hear-city/releases/download/v1.11.0/SHA256SUMS) · [发行页 v1.11.0](https://github.com/wifecooky/hear-city/releases/tag/v1.11.0)
+
+[15 镜分镜表](src/harbin/storyboard.md) · [逐帧绘图与混音源码](src/harbin/) · [本地渲染](#哈尔滨精修完整版)
+
+### 哈尔滨配乐 Prompt
+
+发行版使用 Suno [《听见成都 · 留个座》A](https://suno.com/song/1f58c82f-5484-4053-b443-6f2cd0c3d068)，为哈尔滨重新剪成四段。开头先听两声凿冰。入园时弦乐让出一小段空白，滑板声从左边传来，红手套顺着声音指向滑道。[分段剪辑与音量曲线](src/harbin/score.py) · [混音](src/harbin/sound.py)
+
+| 片中时间 | 原曲入点 | 画面 |
+| --- | --- | --- |
+| 1.82–31.54 秒 | 0 秒 | 头冰出水、早市、白鸽与阳台琴手 |
+| 30.87–43.97 秒 | 54.52 秒 | 冰棍轻碰，索道越过松花江 |
+| 45.05–67.51 秒 | 100.51 秒 | 远望滑道、出发、滑进冰城夜景 |
+| 66.38–72.00 秒 | 162.81 秒 | 烟花、片名和弦乐尾音 |
+
+原曲的 Suno 设置为 Advanced、v6-mini，Lyrics 留空，Max Mode 关闭，Weirdness 和 Style Influence 均为 50，Variety 为 Normal。提示词里的 66 秒是原先的创作目标，实际生成的曲子更长。另为哈尔滨写了一版冬日圆舞曲提示词，生成的[试听 A](https://suno.com/song/331a058e-84aa-4a18-a26e-cf2d74f40dd8) 和[试听 B](https://suno.com/song/aff3849b-e451-4382-81ad-384b1940cf78) 均未用于本次发行。
+
+<details>
+<summary>成片配乐 · 成都 A 的 Styles 原文</summary>
+
+[查看提示词文件](src/harbin/sources/Chengdu-A-Styles.txt)
+
+```text
+Original 66-second instrumental travel film miniature, summer in a Chengdu lakeside teahouse. Warm F major, lilting 4/4 at 96 BPM. A curious upward two-note question on bright yangqin, a beat of air, answered by round, woody zhongruan plucks. 0-14s sparse and smiling. 14-29s playful offbeat pizzicato cello, nylon guitar and upright bass in a relaxed acoustic swing, lots of room between attacks. 29-39s a sudden hush then luminous legato chamber strings open out over the lake. 39-49s a brief Sichuan opera flourish, crisp syncopated woodblocks, agile plucked strings, one exhilarating stop. 49-59s return to a small intimate ensemble with the two notes traded between players. 59-66s warm resolved major-sixth chord rings out into stillness. Live players, natural dynamics, airy, inviting, sly delight. No voices, humming, spoken words, flute, synth pads, electronic drums, sound effects or field recordings.
+```
+
+</details>
+
+<details>
+<summary>哈尔滨冬日圆舞曲 · 试听 A、B 的 Styles 原文</summary>
+
+[查看提示词文件](src/harbin/sources/Harbin-Styles.txt)
+
+```text
+Original 72-second instrumental for a Harbin winter travel film, buoyant acoustic waltz in D major, 120 bpm in 3/4, 48 bars. Warm human timing, real concert hall, close acoustic details and an expansive, joyful orchestral payoff. Begin sparsely, an open beat for ice cutting, low cello and two dry pizzicato accents. At 0:06 a sparkling three-note glockenspiel call over felt piano. Nimble pizzicato strings bounce through a breakfast market. At 0:21 a street violin takes up the tune, playful and lyrical. At 0:33 soaring bowed strings and harp lift us over a broad, frozen river at sunset. Hush at 0:43. Bring back the three glockenspiel notes at 0:45 as the lights come on. A rush down an ice slide at 0:51 with lively spiccato and rolling strings. At 1:00 a luminous panorama, full melody in warm strings. Land on a generous final chord at 1:09 and let it bloom away for three seconds. No vocals, narration, choir, synths, drum kit, flute, melancholy or sound effects.
+```
+
+</details>
+
+成片配乐由 Suno 免费方案生成，供个人非商业欣赏。仓库未附独立原曲。参见 [Suno 免费方案说明](https://help.suno.com/en/articles/9601601)。
+
+### 哈尔滨音效素材来源
+
+下列 18 份录音来自 Freesound，原始页面均标注 [CC0](https://creativecommons.org/publicdomain/zero/1.0/)。这些录音经过剪辑、变速、滤波和声像处理，用于动画拟音。早市、索道和冰雪大世界的环境声均由素材组合而成，未在哈尔滨现场采录。
+
+[逐条来源与文件校验值](src/harbin/sources/foley.json) · [拟音代码](src/harbin/foley.py) · [哈尔滨录音目录](assets/harbin/field/) · [与北京篇共享的录音](assets/beijing/field/)
+
+| 声音 | 录音作者与原始页面 | 片中处理 |
+| --- | --- | --- |
+| 凿冰 | ecfike · [Ice Hit 1.wav](https://freesound.org/people/ecfike/sounds/177222/) | 两次冰镩落点。另截短促的起音，配给两根冰棍轻碰 |
+| 冰裂 | wwstudioswastaken · [ice_cracking_01.flac](https://freesound.org/people/wwstudioswastaken/sounds/624163/) | 叠在凿击下方。加快一段细裂声，配给油炸糕的酥壳 |
+| 破冰 | DogOmlet · [Icy Water - Cracking and Break through](https://freesound.org/people/DogOmlet/sounds/209818/) | 放慢冰面破开的水声，接到江上采冰 |
+| 近处水花 | morganveilleux · [water splash- small](https://freesound.org/people/morganveilleux/sounds/390005/) | 贴近头冰下沿，接出水动作 |
+| 水花尾声 | vero.marengere · [Water Splash in Lake 05.wav](https://freesound.org/people/vero.marengere/sounds/524524/) | 降低速度和亮度，留在右侧 |
+| 木滑道、冰滑梯 | ilmari_freesound · [2024-01-01-plastic-toy-sled-pulled-002](https://freesound.org/people/ilmari_freesound/sounds/718116/) | 分段剪出采冰拖动、三辆滑板经过及第一视角的持续摩擦声 |
+| 红绸与明信片 | pierreluclandry · [Turning a page in a book](https://freesound.org/people/pierreluclandry/sounds/840192/) | 用翻页声表现轻薄材料的摩擦 |
+| 市集与游客 | rasfrecci_w_donna · [huinan_market_street.wav](https://freesound.org/people/rasfrecci_w_donna/sounds/347020/) | 不同片段分别铺在采冰人群、早点摊、老街和入园处 |
+| 油锅底声 | Kinoton · [Frying Fat](https://freesound.org/people/Kinoton/sounds/351277/) | 从明信片放下前开始，渐渐靠近摊位 |
+| 油锅近声 | colorsCrimsonTears · [Frying](https://freesound.org/people/colorsCrimsonTears/sounds/547519/) | 加一层较短的炸响，接掰糕动作 |
+| 雪地脚步 | SoundsLikeYukon · [Two people walking on snow](https://freesound.org/people/SoundsLikeYukon/sounds/721936/) | 按两位旅人的落脚帧分别触发。另取短音补充掰糕与碰冰棍的触感 |
+| 鸽群起飞 | 5ro4 · [pigeons flying wings noise.wav](https://freesound.org/people/5ro4/sounds/701283/) | 20.07 秒和 20.94 秒分两次起，声像由左向右 |
+| 近处拍翅 | _stubb · [Wing Flap 2.wav](https://freesound.org/people/_stubb/sounds/389633/) | 补四次振翅，另取较轻的气流声配合滑道灯柱掠过 |
+| 索道滚轮 | 5ro4 · [cage with wheels rolling.wav](https://freesound.org/people/5ro4/sounds/701274/) | 压低推车声的高频，铺在轿厢下方 |
+| 索道机械声 | yottasounds · [rolling cart 002.wav](https://freesound.org/people/yottasounds/sounds/232136/) | 另一组车轮录音放慢后接入，补充低频滚动 |
+| 冰上刮擦 | Rehanjo · [Skates on Ice.wav](https://freesound.org/people/Rehanjo/sounds/593623/) | 在滑板经过近处时叠入短促的冰刀声 |
+| 滑行减速 | Magdaadga · [Sliding on a frozen asphalt road.wav](https://freesound.org/people/Magdaadga/sounds/420392/) | 用冰面摩擦的尾音接广场全景 |
+| 烟花 | loganzsound · [fireworks](https://freesound.org/people/loganzsound/sounds/774236/) | 根据四次绽放的位置分配左右声道，延后主响并补远处回声 |
 
 ## 听见北京 · 等一声鸽哨
 
@@ -532,9 +607,9 @@ make -j 4 suzhou-review
 
 ## 本地渲染
 
-画面可在本地渲染。正片使用 H.264 视频和 AAC 立体声。《听见重庆》《听见苏州》《听见千岛湖》月夜精修版和《最忆是杭州》为 48 fps，《听见北京》支持 24 和 48 fps，《听见杭州》和千岛湖水下狮城篇为 24 fps。成片保存在 `outputs/`，分镜和中间音轨保存在 `build/`。
+画面可在本地渲染。正片使用 H.264 视频和 AAC 立体声。《听见哈尔滨》《听见重庆》《听见苏州》《听见千岛湖》月夜精修版和《最忆是杭州》为 48 fps，《听见北京》支持 24 和 48 fps，《听见杭州》和千岛湖水下狮城篇为 24 fps。成片保存在 `outputs/`，分镜和中间音轨保存在 `build/`。
 
-[北京拟音精修版](#北京拟音精修版)　·　[重庆过江竖屏版](#重庆过江竖屏版)　·　[重庆过江精修版](#重庆过江精修版)　·　[苏州行舟入画版](#苏州行舟入画版)　·　[千岛湖月夜精修版](#千岛湖月夜精修版)　·　[最忆是杭州](#最忆是杭州双配乐版)　·　[北京](#北京飞行精修版)　·　[千岛湖水滴拟音版](#千岛湖水滴拟音版)　·　[千岛湖清音版](#千岛湖清音版)　·　[杭州](#杭州精修版)
+[哈尔滨精修完整版](#哈尔滨精修完整版)　·　[北京拟音精修版](#北京拟音精修版)　·　[重庆过江竖屏版](#重庆过江竖屏版)　·　[重庆过江精修版](#重庆过江精修版)　·　[苏州行舟入画版](#苏州行舟入画版)　·　[千岛湖月夜精修版](#千岛湖月夜精修版)　·　[最忆是杭州](#最忆是杭州双配乐版)　·　[北京](#北京飞行精修版)　·　[千岛湖水滴拟音版](#千岛湖水滴拟音版)　·　[千岛湖清音版](#千岛湖清音版)　·　[杭州](#杭州精修版)
 
 在 macOS Apple Silicon、Python 3.12、Clang 和 FFmpeg 9.0.2 上验证。需要 C++17 编译器、Make、FFmpeg 和 ffprobe，FFmpeg 需包含 `libx264`、`libx264rgb` 与 AAC 编码器。建议留出至少 4 GB 可用空间。已有源码时，从仓库根目录创建虚拟环境即可。
 
@@ -545,6 +620,16 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
+
+### 哈尔滨精修完整版
+
+```sh
+make harbin-check   # 15 张关键帧和 43 条动作轨迹检查
+make harbin-sound   # 单独生成拟音，有原曲时也生成配乐剪辑和混音
+make harbin         # 逐帧绘制、合成 1080p48 和 720p48、检查成片
+```
+
+视频保存在 `outputs/harbin/`。默认可离线生成完整拟音版。有权使用成都 A 原曲时，将其放在 `build/harbin/Chengdu-A.m4a`。已有母片可用 `make harbin-mux` 重新混音并导出两档成片。详见[哈尔滨制作说明](src/harbin/)。
 
 ### 北京拟音精修版
 
@@ -703,11 +788,12 @@ make verify
 
 ## 源码导览
 
-[北京拟音精修版](src/beijing/postcard/)　·　[苏州行舟入画版](src/suzhou/)　·　[千岛湖月夜精修版](src/lake48/)　·　[杭州四季篇](src/silkcut/)　·　[水声精修版](src/afterrain/)　·　[听见杭州与共享绘图代码](src/)　·　[千岛湖水下狮城篇](src/qiandao/)　·　[北京](src/beijing/)　·　[验证脚本](tests/)
+[哈尔滨精修完整版](src/harbin/)　·　[北京拟音精修版](src/beijing/postcard/)　·　[苏州行舟入画版](src/suzhou/)　·　[千岛湖月夜精修版](src/lake48/)　·　[杭州四季篇](src/silkcut/)　·　[水声精修版](src/afterrain/)　·　[听见杭州与共享绘图代码](src/)　·　[千岛湖水下狮城篇](src/qiandao/)　·　[北京](src/beijing/)　·　[验证脚本](tests/)
 
 | 想调整 | 源码入口 |
 | --- | --- |
 | 新城市的分镜、画面、音轨与交付 | [hear-city 技能说明](skills/hear-city/SKILL.md)、[脚本](skills/hear-city/scripts/) 和 [测试](skills/hear-city/tests/) |
+| 哈尔滨的采冰、鸽群、滑道与冰城夜景 | [采冰](src/harbin/hauling.py) · [鸽群](src/harbin/pigeons.py) · [滑道](src/harbin/ride.py) · [广场机位](src/harbin/framing_park.py) · [烟花](src/harbin/pyro.py) · [轨迹检查](src/harbin/checks.py) |
 | 重庆竖屏的跟拍、构图和封面 | [李子坝与梯坎](src/chongqing/portrait/day9.py) · [灯笼与火锅](src/chongqing/portrait/supper.py) · [索道与江岸](src/chongqing/portrait/river9.py) · [逐帧绘制](src/chongqing/portrait/portrait.py) · [封面](src/chongqing/portrait/poster.py) |
 | 重庆的梯坎、弯梁、索道与两江夜色 | [下阶](src/chongqing/traveller.py) · [列车](src/chongqing/railway.py) · [索道](src/chongqing/passage.py) · [楼灯](src/chongqing/evening.py) · [倒影](src/chongqing/river.cpp) · [混音](src/chongqing/finish.py) · [封面](src/chongqing/cover.py) |
 | 苏州的船、扇窗、倒影与拟音 | [航线](src/suzhou/course.py) · [扇窗](src/suzhou/aperture.py) · [水面](src/suzhou/canal.cpp) · [拟音](src/suzhou/foley.py) · [配乐剪辑](src/suzhou/arrange.py) |
