@@ -137,6 +137,7 @@ class FilmTest(unittest.TestCase):
 
             plan = sample()
             plan.update(shots=plan["shots"][:1], duration=4)
+            plan["visitor"]["highlight"] = "rim"
             plan["shots"][0]["events"] = [dict(file="porcelain.wav", at=0.3, db=-13)]
             (folder / "film.json").write_text(json.dumps(plan))
             art = folder / "porcelain.py"

@@ -105,15 +105,97 @@ class Travel(unittest.TestCase):
 
     def test_legacy_keeps_timeline_and_source(self):
         self.plan.pop("story")
+        self.plan.pop("visitor")
         for row in self.plan["shots"]:
             del row["why"], row["visit"]
+            row.pop("themes", None)
+            row.pop("stop", None)
         self.save()
         before = self.f.read_bytes()
-        self.cli("story.py", "plan")
-        self.cli("review.py", "audit")
+        for command, mode in (
+            ("story.py", "plan"),
+            ("review.py", "audit"),
+            ("review.py", "submit"),
+            ("render.py", "animatic"),
+        ):
+            self.cli(command, mode, error="story、why 和 visit")
+        self.assertFalse((self.b / "review.json").exists())
+        self.cli("story.py", "plan", "--legacy")
+        self.cli("review.py", "audit", "--legacy")
         self.assertEqual(before, self.f.read_bytes())
         timeline = json.loads((self.b / "timeline.json").read_text())
         self.assertNotIn("story", timeline)
         self.assertEqual(timeline["shots"][-1]["end"], 3120)
         self.assertIn(self.plan["shots"][3]["view"], self.sheet.read_text())
         self.assertFalse((self.b / "review.json").exists())
+
+    def test_pitch_before_timing_or_art(self):
+        self.plan.pop("shots")
+        self.plan.pop("duration")
+        self.save()
+        self.cli("story.py", "pitch", "--portrait")
+        pitch = (self.b / "9x16/游客视角.md").read_text()
+        self.assertIn(self.plan["visitor"]["reason"], pitch)
+        self.assertIn(self.plan["visitor"]["first_time"], pitch)
+        self.plan["visitor"]["first_time"] = "待填"
+        self.save()
+        self.cli("story.py", "pitch", error="visitor.first_time")
+        self.assertFalse(list(self.b.rglob("review.json")))
+
+    def test_legacy_flag_cannot_skip_new_fields(self):
+        self.plan.pop("story")
+        for row in self.plan["shots"]:
+            del row["why"], row["visit"]
+        self.save()
+        self.cli("story.py", "plan", "--legacy", error="去掉 --legacy")
+        self.cli("review.py", "submit", "--legacy", error="去掉 --legacy")
+
+    def test_replaying_v220_still_requires_the_original_story(self):
+        self.plan.pop("visitor")
+        for row in self.plan["shots"]:
+            row.pop("themes", None)
+            row.pop("stop", None)
+        self.save()
+        self.cli("story.py", "plan", error="visitor.reason")
+        self.cli("story.py", "plan", "--legacy")
+        self.plan["shots"][0].pop("why")
+        self.save()
+        self.cli("story.py", "plan", "--legacy", error="rim 缺少 why")
+
+    def test_brief_highlight_warns_without_blocking(self):
+        self.plan["visitor"]["highlight"] = "rim"
+        for duration, warn in ((1.98, True), (2, False)):
+            with self.subTest(duration=duration):
+                self.plan["shots"][0]["seconds"] = duration
+                self.plan["shots"][-1]["seconds"] = 12 - duration
+                self.save()
+                output = self.cli("story.py", "plan")
+                self.assertEqual("短于两秒" in output, warn)
+                self.assertTrue((self.b / "timeline.json").is_file())
+
+    def test_route_and_highlight(self):
+        self.save()
+        self.cli("story.py", "plan")
+        sheet = self.sheet.read_text()
+        self.assertIn("41–49 秒 · market", sheet)
+        self.assertIn(self.plan["shots"][1]["stop"]["jump"], sheet)
+        self.assertIn("市井生活", sheet)
+        self.assertIn("未选自然风光", sheet)
+        self.plan["visitor"]["highlight"] = "unknown"
+        stop = self.plan["shots"][1]["stop"]
+        stop.update({"from": "错误起点", "season": "秋", "via": "", "jump": ""})
+        self.save()
+        self.cli("review.py", "audit", error="visitor.highlight")
+        for message in ("stop.from", "stop.via", "stop.jump"):
+            self.assertIn(message, self.sheet.read_text())
+
+    def test_backwards_clock_and_selective_coverage(self):
+        for r in self.plan["shots"]:
+            r.pop("themes", None)
+        self.assertTrue(any("themes" in msg for msg in travel.issues(self.plan)))
+        self.plan["shots"][0]["themes"] = ["市井生活"]
+        self.assertFalse(travel.issues(self.plan))
+        self.plan["shots"][5]["stop"]["jump"] = ""
+        self.assertTrue(any("stop.jump" in msg for msg in travel.issues(self.plan)))
+        self.plan["shots"][5]["stop"]["jump"] = "转到另一天早上"
+        self.assertFalse(travel.issues(self.plan))

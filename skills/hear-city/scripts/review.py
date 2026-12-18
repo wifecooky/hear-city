@@ -73,7 +73,8 @@ def save(out, record):
     tmp.replace(out / "review.json")
 
 
-def submit(plan, out, video):
+def submit(plan, out, video, *, compat=False):
+    travel.require_complete(travel.issues(plan, compat))
     validate(plan, video)
     record = dict(
         version=secrets.token_hex(6),
@@ -131,6 +132,8 @@ def main():
         cmd = actions.add_parser(name, help=help_text)
         cmd.add_argument("folder", type=Path)
         add_aspect(cmd)
+        if name in ("audit", "submit"):
+            travel.add_legacy(cmd)
         if name == "approve":
             cmd.add_argument("--version", required=True)
             for check in CHECKS:
@@ -140,11 +143,11 @@ def main():
     plan, out = layout(args.folder, plan, args.aspect)
     path = out / "animatic.mp4"
     if args.action in ("audit", "submit"):
-        travel.audit(plan, rows, out)
+        travel.audit(plan, rows, out, compat=args.legacy)
         if args.action == "audit":
             return
     if args.action == "submit":
-        return submit(plan, out, path)
+        return submit(plan, out, path, compat=args.legacy)
     if args.action == "revise":
         (out / "review.json").unlink(missing_ok=True)
         print("已撤销本版记录。请按反馈修改并重新生成全片分镜。")

@@ -45,6 +45,7 @@ def start(folder, city, title=None, motif="", example=False, aspect=LANDSCAPE):
             "title": title or f"听见{city}",
             "motif": motif,
             "experience": "",
+            "visitor": {"reason": "", "first_time": "", "highlight": ""},
             "story": {"logline": "", "identity": "", "payoff": ""},
             "duration": 65,
             "fps": 48,
@@ -56,6 +57,7 @@ def start(folder, city, title=None, motif="", example=False, aspect=LANDSCAPE):
                     "seconds": duration,
                     "why": "",
                     "visit": "",
+                    "themes": [],
                     "view": "",
                     "cut": "",
                     "sound": "",
@@ -65,12 +67,14 @@ def start(folder, city, title=None, motif="", example=False, aspect=LANDSCAPE):
                 for i, (beat, duration) in enumerate(BEATS, 1)
             ],
         }
+        draft["shots"][0]["stop"] = {"place": "", "time": "", "season": ""}
     draft["aspect"] = aspect
     (folder / "film.json").write_text(
         json.dumps(draft, indent=2, ensure_ascii=False) + "\n", encoding="utf8"
     )
     (folder / "sources" / "记录.md").write_text(
-        "# 制作记录\n\n## 取材\n\n地理、历史、四季与路线的核实来源\n\n"
+        "# 制作记录\n\n## 取材\n\n逐站核实位置、交通起终点、时间、季节和游客参与条件。"
+        "记录来源、核实日期和片中省略的路程，标明仍待核实的信息。\n\n"
         "## 文旅自审记录\n\n看完本画幅的分镜，在这里记下版本、秒数、没看懂的原因和改法。\n\n"
         "## 音乐\n\n记录每条实际输入的 Prompt、生成工具、模型、参数、曲目来源、日期、用途和使用授权。"
         "标出原长与成片的差别、剪点和尾奏处理。\n\n## 定稿\n\n记录母片、音效、版本、校验值及选版理由。\n",
@@ -156,10 +160,10 @@ def styles(plan, rows):
     )
 
 
-def compile_plan(folder, aspect=None):
+def compile_plan(folder, aspect=None, *, compat=False):
     p, rows = load(folder)
     p, b = layout(folder, p, aspect)
-    travel.audit(p, rows, b)
+    travel.audit(p, rows, b, compat=compat)
     fps = p["fps"]
     aspect = p["aspect"]
     w, h = size(aspect, 1080)
@@ -236,14 +240,22 @@ def main():
     new.add_argument("--title")
     new.add_argument("--motif", default="")
     add_aspect(new, LANDSCAPE)
+    pitch = actions.add_parser("pitch", help="先回答游客的四个问题，镜头与时长可以后填")
+    pitch.add_argument("folder", type=Path)
+    add_aspect(pitch)
     plan = actions.add_parser("plan")
     plan.add_argument("folder", type=Path)
     add_aspect(plan)
+    travel.add_legacy(plan)
     a = parser.parse_args()
     if a.action == "init":
         start(a.folder, a.city, a.title, a.motif, a.example, a.aspect)
+    elif a.action == "pitch":
+        draft = json.loads((a.folder / "film.json").read_text(encoding="utf8"))
+        require(draft, ["city"], "选题")
+        travel.pitch(*layout(a.folder, draft, a.aspect))
     else:
-        compile_plan(a.folder, a.aspect)
+        compile_plan(a.folder, a.aspect, compat=a.legacy)
 
 
 if __name__ == "__main__":

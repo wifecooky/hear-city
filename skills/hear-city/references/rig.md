@@ -11,7 +11,7 @@ D="$K/examples/gestures"
 P="$PWD/两城动作试片"
 mkdir -p "$P"
 cp "$D/film.json" "$P/film.json"
-python3 "$S/story.py" plan "$P"
+python3 "$S/story.py" plan "$P" --legacy
 PYTHONPATH="$S" python3 -B "$D/audit.py" --report "$P/build/check.json"
 python3 "$S/render.py" whitebox "$P" --art "$D/study.py" --cache "$P/cache"
 python3 "$S/render.py" rig "$P" --art "$D/study.py"

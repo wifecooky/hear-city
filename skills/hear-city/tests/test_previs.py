@@ -85,6 +85,7 @@ class Previs(unittest.TestCase):
         self.assertFalse((self.b / "9x16/review.json").exists())
         self.render(
             "animatic",
+            "--legacy",
             "--cache",
             self.cache,
             "--audio",

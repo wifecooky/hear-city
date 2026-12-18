@@ -1,0 +1,261 @@
+{
+  "city": "哈尔滨",
+  "title": "听见哈尔滨",
+  "aspect": "16:9",
+  "motif": "先听松花江上冰镩凿出的两声脆响，再听园内滑板由远及近地擦过冰面。",
+  "experience": "在冰雪大世界坐上滑板，亲自滑进灯火里。在第 52.5 秒，镜头从看别人滑换成从自己鞋尖上方看出去。",
+  "visitor": {
+    "reason": "想看从松花江采上来的冰怎样变成能走进去的城，再亲自从亮灯的冰塔下滑一趟。",
+    "first_time": "明信片上的红花把采冰和入园连起来。两位旅伴一抬头、一指，原本没滑过冰梯的人也能看懂他们想试试。",
+    "highlight": "slide"
+  },
+  "fps": 48,
+  "duration": 72,
+  "music": "Sparkling acoustic winter waltz, 3/4, 120 bpm. A river ice-harvest rhythm becomes a street violin waltz then opens into a soaring panoramic joyride. Upright piano, solo violin, chamber strings, harp, glockenspiel, soft low drum, natural dynamics. No synth, flute or choir.",
+  "shots": [
+    {
+      "id": "cut",
+      "seconds": 1.75,
+      "beat": "第一声",
+      "view": "冰镩落下，冰面裂出一线蓝光，碎冰飞过镜头。",
+      "sound": "两下清脆的凿冰声。",
+      "cut": "最后一下拉开到松花江。",
+      "cue": "Cold open, two beats of near silence. Low strings take up a rowing pulse.",
+      "why": "两声脆响，冰面突然裂开。谁在凿冰？",
+      "visit": "",
+      "stop": {
+        "place": "松花江采冰现场",
+        "season": "冬",
+        "time": "清晨"
+      }
+    },
+    {
+      "id": "river",
+      "seconds": 4.25,
+      "beat": "头冰出水",
+      "view": "松花江采冰节，冰排沿着木滑道出水，采冰人向后拉绳。",
+      "sound": "水声、木头和绳索。",
+      "cut": "冰边的阳光接到系好红花的头冰上。",
+      "cue": "",
+      "why": "循着裂缝看采冰人合力拉绳，才看清这块冰有多大。",
+      "visit": "看松花江上合力起冰的场面。",
+      "themes": [
+        "自然风光",
+        "人文历史"
+      ]
+    },
+    {
+      "id": "flower",
+      "seconds": 3,
+      "beat": "系鸿运",
+      "view": "迎冰台上，红绸在透明冰块上飘动。画面开始缩小。",
+      "sound": "一声钟琴，绸缎轻响。",
+      "cut": "同一幅景物退成游客手里的明信片。",
+      "cue": "A little three-note bell phrase, then buoyant pizzicato.",
+      "why": "第一块冰为什么值得人们这样迎接？拉近看他们给它系上的红花。",
+      "visit": ""
+    },
+    {
+      "id": "postcard",
+      "seconds": 4.5,
+      "beat": "冰雪大世界见",
+      "view": "红手套举着头冰明信片，约在亮灯时去看。放下时看见红专街的早点摊。",
+      "sound": "翻动卡片，先听见油锅。",
+      "cut": "手套退出画面，蒸汽升起。",
+      "cue": "",
+      "why": "画面缩回明信片，红手套拿起它，两位旅伴有了今晚要赴的约。",
+      "visit": "",
+      "stop": {
+        "from": "松花江采冰现场",
+        "place": "红专街早市",
+        "season": "冬",
+        "time": "清晨",
+        "via": "采冰画面缩回明信片，旅伴一直在早市。",
+        "jump": "从明信片里的采冰节回到旅伴出游当天。"
+      }
+    },
+    {
+      "id": "market",
+      "seconds": 3,
+      "beat": "赶早市",
+      "view": "两位旅伴从红专街早市走过，镜头移向热腾腾的摊位。",
+      "sound": "摊位人声与踩雪。",
+      "cut": "循香看向掌心。",
+      "cue": "",
+      "why": "离约好的亮灯还有大半天。油锅声先把人引向身旁的摊位。",
+      "visit": "在红专街早市找一口热乎的早餐。",
+      "themes": [
+        "市井生活"
+      ]
+    },
+    {
+      "id": "bite",
+      "seconds": 3,
+      "beat": "趁热掰开",
+      "view": "金黄的油炸糕从中间掰开，露出豆沙，白汽往上冒。",
+      "sound": "酥壳轻裂。",
+      "cut": "白汽散开，白鸽扑翼。",
+      "cue": "",
+      "why": "刚出锅，趁热掰开才能看见里面的豆沙和白汽。",
+      "visit": "掰开一块金黄的油炸糕。",
+      "themes": [
+        "特色美食"
+      ]
+    },
+    {
+      "id": "square",
+      "seconds": 6,
+      "beat": "雪落索菲亚",
+      "view": "固定机位看索菲亚广场。旅人走过教堂和积雪的台阶，几只白鸽先后拍翅，飞向晴空。",
+      "sound": "鸽翅声和远钟。",
+      "cut": "小提琴声提前进入。",
+      "cue": "Introduce a solo violin at street level, friends playing a warm dance.",
+      "why": "吃过早饭，两人又上路。由手中热气转到开阔的雪地，目光追着飞起的鸽子上移。",
+      "visit": "在索菲亚广场看白鸽从教堂前飞起。",
+      "themes": [
+        "人文历史"
+      ],
+      "stop": {
+        "from": "红专街早市",
+        "place": "索菲亚广场",
+        "season": "冬",
+        "time": "上午",
+        "via": "吃完早餐出发，省略途中路程。"
+      }
+    },
+    {
+      "id": "music",
+      "seconds": 4.5,
+      "beat": "循声逛老街",
+      "view": "沿中央大街的老建筑向右跟拍。抬眼看阳台上的琴手，再看见马迭尔。",
+      "sound": "弓弦带出三拍，雪地脚步。",
+      "cut": "举起冰棍。",
+      "cue": "",
+      "why": "先听到琴声，沿街走近才发现琴手在阳台上。",
+      "visit": "沿中央大街逛老建筑，驻足听一段街头演奏。",
+      "themes": [
+        "人文历史",
+        "市井生活"
+      ],
+      "stop": {
+        "from": "索菲亚广场",
+        "place": "中央大街",
+        "season": "冬",
+        "time": "下午",
+        "via": "脚步和小提琴声连接街景，略去途中时间。"
+      }
+    },
+    {
+      "id": "milk",
+      "seconds": 3,
+      "beat": "冰棍碰杯",
+      "view": "下雪天，马迭尔冰棍碰一下。",
+      "sound": "两根冰棍碰在强拍上。",
+      "cut": "离开老街，下一程过江。",
+      "cue": "",
+      "why": "经过马迭尔，两人一人一根冰棍，抬手碰杯。早晨还在趁热吃，现在却在雪里吃冰。",
+      "visit": "和旅伴在雪地里碰一碰马迭尔冰棍。",
+      "themes": [
+        "特色美食"
+      ]
+    },
+    {
+      "id": "cross",
+      "seconds": 7.5,
+      "beat": "从江上过",
+      "view": "松花江索道轿厢掠过，镜头拉开，看见冰封的江面、桥与余晖。索道通往太阳岛。",
+      "sound": "滚轮经过支架，弦乐拉长。",
+      "cut": "天色入夜，省略下索道到园区的一段路。",
+      "cue": "Rise over the frozen river on held cello and violin, then leave air.",
+      "why": "夕阳落下，是时候向江对岸出发了。隔着车窗，重新看见早晨采冰的松花江。",
+      "visit": "乘索道往太阳岛方向过江，看夕阳照在冰面上。",
+      "themes": [
+        "自然风光",
+        "参与体验"
+      ],
+      "stop": {
+        "from": "中央大街",
+        "place": "太阳岛方向的松花江索道",
+        "season": "冬",
+        "time": "傍晚",
+        "via": "省略到站和候车过程，从江南往太阳岛方向过江。"
+      }
+    },
+    {
+      "id": "gate",
+      "seconds": 3,
+      "beat": "冰城初亮",
+      "view": "走进冰雪大世界，头冰系着熟悉的红花，留在入口全景的右下方。旅伴相视，循声抬头。",
+      "sound": "脚步声渐弱，远处滑冰声先传来。",
+      "cut": "循视线越过两人的肩膀，看见冰滑梯。",
+      "cue": "",
+      "why": "暮色转成夜色，省去离开索道后的一段路。旅伴在园门口认出了那朵红花。",
+      "visit": "",
+      "stop": {
+        "from": "太阳岛方向的松花江索道",
+        "place": "哈尔滨冰雪大世界",
+        "season": "冬",
+        "time": "夜晚",
+        "via": "索道到太阳岛后另行前往园区。以天色交代省略的路程。"
+      }
+    },
+    {
+      "id": "look",
+      "seconds": 6,
+      "beat": "想滑一次",
+      "view": "透过两位旅人的肩膀，看滑板从发光的高坡滑下。红手套指向滑道，灯光照亮冰塔和沿途雪花。",
+      "sound": "由远及近的滑行声，从左向右掠过，弦乐重入。",
+      "cut": "远景跟着滑板向右，切到红衣旅人也坐上滑板，向右出发。",
+      "cue": "A breath, then a lively acoustic pickup as the ice slide lights chase the sleds.",
+      "why": "约定已兑现，忽然传来的滑板声让两人同时转头。有人正从高处滑下来。",
+      "visit": ""
+    },
+    {
+      "id": "launch",
+      "seconds": 3,
+      "beat": "出发",
+      "view": "红衣游客坐在滑板上沿冰滑梯滑下，身体随坡度后仰。",
+      "sound": "滑板蹭过冰面。",
+      "cut": "切到游客亲眼看到的滑道。",
+      "cue": "",
+      "why": "红手套刚刚指向滑道，下一刻主人已经坐上了滑板。",
+      "visit": "在冰雪大世界试一次冰滑梯。",
+      "themes": [
+        "参与体验"
+      ]
+    },
+    {
+      "id": "slide",
+      "seconds": 7.5,
+      "beat": "滑进一城灯火",
+      "view": "第一人称沿冰道滑下，灯柱从身侧退开，冰塔迎面而来。",
+      "sound": "滑行由近至远，乐队舒展。",
+      "cut": "速度放慢，视线离开滑道，抬向夜景。",
+      "cue": "A joyous flight with the full acoustic ensemble, fast inner string motion.",
+      "why": "把视角交给滑板上的游客，脚尖伸进画面，灯光从身旁掠过。",
+      "visit": "从自己的视角看冰塔扑面而来。",
+      "themes": [
+        "参与体验"
+      ]
+    },
+    {
+      "id": "sky",
+      "seconds": 12,
+      "beat": "一江冰，一座城",
+      "view": "冰滑梯的视线抬向冰塔。镜头从同一片冰建拉开，依次看见步道、冰雕和雪花摩天轮。第一朵烟花绽开，片名出现。",
+      "sound": "烟花与长弦，最后一小节留尾音。",
+      "cut": "片名停留，渐暗。",
+      "cue": "Soar above the towers. Resolve at 69s; the room rings out to 72s.",
+      "why": "速度慢下来，抬头才看见刚才穿过的地方有多大。",
+      "visit": "停下来看冰塔、雪花摩天轮和烟花。",
+      "themes": [
+        "市井生活"
+      ]
+    }
+  ],
+  "story": {
+    "logline": "两位旅伴相约亮灯时去看明信片上的头冰，到了冰雪大世界，却被滑板声吸引，自己也想滑一趟。",
+    "identity": "松花江上采的头冰系着红花，雪地里两根马迭尔冰棍轻碰，入夜后江冰又成了能从中滑过的冰城。",
+    "payoff": "入园时在远景认出明信片上的红花，约定已经实现。滑完抬头，从江上取出的一块冰在眼前铺开成一座城。"
+  }
+}

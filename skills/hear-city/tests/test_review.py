@@ -31,6 +31,7 @@ class Review(unittest.TestCase):
         self.art.write_text(ART)
         self.plan = json.loads((ROOT / "examples/film.json").read_text())
         self.plan.update(duration=0.5, shots=[dict(self.plan["shots"][0], seconds=0.5)])
+        self.plan["visitor"]["highlight"] = "rim"
         self.save()
 
     def save(self):

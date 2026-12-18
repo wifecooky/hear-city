@@ -4,7 +4,7 @@
 
 两位旅伴从明信片上认出松花江的头冰。晚上，他们在冰雪大世界门口看见那朵红花，又听见远处滑板蹭过冰面。镜头越过他们的肩膀，跟着红手套指向亮起来的滑道。
 
-[15 镜文旅自审表](../../docs/hear-city-2.2/harbin/文旅自审.md)把旅伴的选择、当地体验和转场按秒排在一起。想试着改一镜，可以用[独立的策划文件](../../docs/hear-city-2.2/harbin/film.json)按[示例步骤](../../README.md#用哈尔滨篇练习文旅自审)重新生成表格。正片仍使用本目录的 [film.json](film.json)。
+[游客视角选题](../../skills/hear-city/examples/harbin/游客视角.md)写出这趟旅行值得专程来的理由。[15 镜文旅自审表](../../skills/hear-city/examples/harbin/文旅自审.md)把旅伴的选择、当地体验和转场按秒排在一起。想试着改一镜，可以用[独立的策划文件](../../skills/hear-city/examples/harbin/film.json)按[示例步骤](../../README.md#用哈尔滨篇练习文旅自审)重新生成表格。正片仍使用本目录的 [film.json](film.json)。
 
 ## 本地复现
 

@@ -2,7 +2,7 @@
 
 杭州的[一滴水](assets/drop.wav)、千岛湖的浪花、北京的[一声鸽哨](docs/beijing-whistle.wav)、苏州平江河上的木橹、重庆二十二层的一声到站铃、哈尔滨松花江上的两声凿冰。每部动画从一种声音出发。这里收录成片、逐帧绘图源码、拟音、配乐提示词和视频号封面。
 
-**制作下一座城市**　[下载 Skill v2.2.0](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.2.0/hear-city-v2.2.0.zip)　·　[使用方法](#hear-city-使用方法)　·　[哈尔滨文旅自审](#用哈尔滨篇练习文旅自审)　·　[成都与苏州动作验证](#成都与苏州动作验证)　·　[手机竖屏](#制作手机竖屏版)　·　[全部脚本](skills/hear-city/scripts/)
+**制作下一座城市**　[下载 Skill v2.2.1](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.2.1/hear-city-v2.2.1.zip)　·　[使用方法](#hear-city-使用方法)　·　[哈尔滨文旅自审](#用哈尔滨篇练习文旅自审)　·　[成都与苏州动作验证](#成都与苏州动作验证)　·　[手机竖屏](#制作手机竖屏版)　·　[全部脚本](skills/hear-city/scripts/)
 
 | 作品 | 时长 | 版本与入口 |
 | --- | --- | --- |
@@ -28,7 +28,7 @@
 
 **精修完整版 · 72 秒 · 横屏 · 无旁白**　[1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.11.0/harbin-ice-1080p48.mp4) · [720p48](https://github.com/wifecooky/hear-city/releases/download/v1.11.0/harbin-ice-720p48.mp4) · [SHA-256](https://github.com/wifecooky/hear-city/releases/download/v1.11.0/SHA256SUMS) · [发行页 v1.11.0](https://github.com/wifecooky/hear-city/releases/tag/v1.11.0)
 
-[15 镜分镜表](src/harbin/storyboard.md) · [文旅自审示例](docs/hear-city-2.2/harbin/文旅自审.md) · [视频号封面](#哈尔滨视频号封面) · [逐帧绘图与混音源码](src/harbin/) · [本地渲染](#哈尔滨精修完整版)
+[15 镜分镜表](src/harbin/storyboard.md) · [游客视角选题](skills/hear-city/examples/harbin/游客视角.md) · [文旅自审示例](skills/hear-city/examples/harbin/文旅自审.md) · [视频号封面](#哈尔滨视频号封面) · [逐帧绘图与混音源码](src/harbin/) · [本地渲染](#哈尔滨精修完整版)
 
 ### 哈尔滨配乐 Prompt
 
@@ -427,18 +427,26 @@ Instrumental only, original 72-second acoustic score for a joyful four-season jo
 
 ## hear-city 使用方法
 
-[hear-city v2.2.0](https://github.com/wifecooky/hear-city/releases/tag/hear-city-v2.2.0) 用一段旅行故事拍城市文旅宣传片。先想清楚观众会被哪一幕打动，想亲自去哪里做什么，再用一种当地声音引着人物出发。
+[hear-city v2.2.1](https://github.com/wifecooky/hear-city/releases/tag/hear-city-v2.2.1) 用一段旅行故事拍城市文旅宣传片。排镜头前，先从[游客视角](skills/hear-city/examples/harbin/游客视角.md)选题。什么值得专程来？什么只有这里能体验？哪一幕让人动心？初次来的人能看懂吗？再用一种当地声音引着人物出发。
 
-策划时和送看前，创作者按[六个问题](skills/hear-city/references/directing.md#六项文旅自审)检查故事性、城市辨识度、文旅价值、连贯性、吸引力和可理解性。[哈尔滨篇的 15 镜自审表](docs/hear-city-2.2/harbin/文旅自审.md)把每个问题落到具体的镜头和秒数。
+| 制作阶段 | 新版怎么用 | 以《听见哈尔滨》为例 |
+| --- | --- | --- |
+| 选题 | [`story.py pitch`](skills/hear-city/references/commands.md#游客视角选题) 先生成 `游客视角.md`，镜头和时长可以后填 | 从江上采冰到走进冰城，观众会想亲自试什么？ |
+| 编排 | `story.py plan` 生成分镜、时间线和 `文旅自审.md`，标出旅行体验、路线和最想亲历的一幕 | 用天色变化交代下索道后另行前往园区的路程 |
+| 复看 | [`review.py audit`](skills/hear-city/references/commands.md#文旅自审) 单独刷新自审表，保留看片确认状态 | 连看红手套指向滑道、坐上滑板和第 52.5 秒转入第一人称 |
+
+策划时和送看前，创作者按[六个问题](skills/hear-city/references/directing.md#六项文旅自审)检查故事性、城市辨识度、文旅价值、连贯性、吸引力和可理解性。[哈尔滨篇的 15 镜自审表](skills/hear-city/examples/harbin/文旅自审.md)把每个问题落到具体的镜头和秒数。
 
 **先看整片有声彩色动态分镜，确认故事、镜头和动作后再精渲。** 新片、重制和换画幅都默认这样做。即使开头就要求 1080p、48 帧完整版，助手也会先交分镜，等你看片。
 
 ### 在 Codex 中使用
 
-1. 下载 [hear-city-v2.2.0.zip](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.2.0/hear-city-v2.2.0.zip)（[SHA-256 校验表](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.2.0/SHA256SUMS)），把解压出的 `hear-city` 文件夹放进 `~/.agents/skills/`。已有仓库也可复制整个 [skills/hear-city](skills/hear-city/) 目录。
+1. 下载 [hear-city-v2.2.1.zip](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.2.1/hear-city-v2.2.1.zip)（[SHA-256 校验表](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.2.1/SHA256SUMS)），解压后将 `hear-city` 文件夹放入 `~/.agents/skills/`。也可直接复制仓库的 [skills/hear-city](skills/hear-city/) 目录。两种方式都包含脚本、哈尔滨策划文件和两份示例。
 2. 确认入口是 `~/.agents/skills/hear-city/SKILL.md`，按[执行手册](skills/hear-city/references/commands.md#环境与示例)准备 Python 3.12、FFmpeg、ffprobe 和绘图依赖。在新会话中调用 `$hear-city`。默认横屏，手机竖屏加 `--portrait`。
 
-> 用 $hear-city --portrait 做《听见成都》。跟着拿糖画鸟的小姑娘循声找黄鹂，让我看完也想去成都的茶馆坐一下午。先做旅行故事和有声彩色动态分镜。无旁白，配乐用 Suno，成片 1080p、48 帧。
+可以直接把这段话发给 Codex。选题四问和文旅自审由助手完成。
+
+> 用 $hear-city --portrait 做《听见成都》。跟着拿糖画鸟的小姑娘循声找黄鹂，让我看完也想去成都的茶馆坐一下午。先从游客视角选题，核对行程，再给我看全片有声彩色动态分镜，标出最让人想去的那几秒。无旁白，配乐用 Suno，成片 1080p、48 帧。
 
 第一轮就能看到全片的彩色场景、人物动作和转场，听到临时拟音。助手会附上分镜版本号和关键时间点。48 帧项目通常先用短边 720 像素、24 帧预演。白模和时间卡用于内部检查。
 
@@ -454,11 +462,11 @@ Instrumental only, original 72-second acoustic score for a joyful four-season jo
 
 > 用 $hear-city 把苏州的握扇动作换成成都茶馆的青绿绣袖。先看手腕特写、原速和半速，核对换向时扇柄有没有滑动。
 
-[用脚本确认分镜](#用脚本确认分镜) · [查看技能说明](skills/hear-city/SKILL.md) · [脚本目录](skills/hear-city/scripts/)
+[用脚本确认分镜](#用脚本确认分镜) · [查看技能说明](skills/hear-city/SKILL.md) · [脚本目录](skills/hear-city/scripts/) · [离线打包和校验](skills/hear-city/references/release.md)
 
 ### 用哈尔滨篇练习文旅自审
 
-**[在线读自审表](docs/hear-city-2.2/harbin/文旅自审.md) · [查看策划输入](docs/hear-city-2.2/harbin/film.json) · [下载独立示例](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.2.0/harbin-audit.zip) · [对照成片](#听见哈尔滨--一江冰一座城)**
+**[选题四问](skills/hear-city/examples/harbin/游客视角.md) · [在线读自审表](skills/hear-city/examples/harbin/文旅自审.md) · [查看策划输入](skills/hear-city/examples/harbin/film.json) · [对照成片](#听见哈尔滨--一江冰一座城)**
 
 两位旅伴在园门口认出了明信片上的红花，约定已经兑现。为什么还要去滑冰梯？对照 40.5 到 60 秒的四个镜头，看一个声音如何把「来看看」变成「我也想试试」。
 
@@ -469,19 +477,23 @@ Instrumental only, original 72-second acoustic score for a joyful four-season jo
 | 49.5–52.5 秒 | 红衣旅人坐上滑板，顺坡滑下。 | 前一镜的选择怎样变成行动？ |
 | 52.5–60 秒 | 视角落到游客的鞋尖上方，灯柱从两边掠过。 | 哪一秒让观众感觉自己也在冰道上？ |
 
-示例保留原片 72 秒、15 镜的时序，另加每镜动机和 10 处旅行体验。**只复现自审表时，使用 Python 3.12 标准库即可**，无需下载成片、安装绘图依赖或登录 Suno。在仓库根目录运行以下命令。
+示例保留原片 72 秒、15 镜的时序，另加每镜动机和 10 处旅行体验。**复现两份表只需要 Python 3.12 标准库**，无需下载成片、安装绘图依赖或登录 Suno。下面的命令从仓库根目录运行。如果使用解压的安装包，在解压目录把第一行换成 `K="$PWD/hear-city"`。
 
 ```sh
-S="$PWD/skills/hear-city/scripts"
-D="$PWD/docs/hear-city-2.2/harbin"
-mkdir -p outputs
-P="$(mktemp -d "$PWD/outputs/harbin-audit.XXXXXX")"
+K="$PWD/skills/hear-city"
+S="$K/scripts"
+D="$K/examples/harbin"
+P="$(mktemp -d)"
 cp "$D/film.json" "$P/film.json"
+python3.12 "$S/story.py" pitch "$P"
 python3.12 "$S/story.py" plan "$P"
+cmp "$P/build/游客视角.md" "$D/游客视角.md"
 cmp "$P/build/文旅自审.md" "$D/文旅自审.md"
 ```
 
-打开终端打印的 `文旅自审.md` 路径。最后一行没有输出表示生成结果与示例一致。使用两个独立压缩包时，将 `S` 指向解压后的 `hear-city/scripts`，将 `D` 指向 `harbin-audit`，从 `mkdir` 那行继续。
+打开终端打印的 `游客视角.md` 和 `文旅自审.md`。两次 `cmp` 都无输出表示与示例一致。留意过江和入园之间怎样交代路程，以及第 52.5 秒的第一人称滑行留出了多少时间。
+
+旧版资料保留在 [v2.2.0 发行页](https://github.com/wifecooky/hear-city/releases/tag/hear-city-v2.2.0)，可下载[旧版 Skill](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.2.0/hear-city-v2.2.0.zip)、[旧版示例](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.2.0/harbin-audit.zip)与[当时的校验表](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.2.0/SHA256SUMS)。用新版脚本复现旧版示例时，将旧版 `film.json` 复制到新工作目录 `$P`，再运行 `python3.12 "$S/story.py" plan "$P" --legacy`。
 
 **试着改一镜。** 在工作副本 `$P/film.json` 里清空 `look` 的 `why`，再运行 `plan`，脚本会指出缺少动机的镜头。补回旅伴听到滑板声后抬头的原因，再对照上一镜的剪法。只写出了镜头怎样切，观众仍可能看不懂为何去下一站。
 
@@ -516,7 +528,7 @@ D="$PWD/skills/hear-city/examples/gestures"
 P="$PWD/outputs/两城动作试片"
 mkdir -p "$P"
 cp "$D/film.json" "$P/film.json"
-python "$S/story.py" plan "$P"
+python "$S/story.py" plan "$P" --legacy
 PYTHONPATH="$S" python -B "$D/audit.py" --report "$P/build/check.json"
 python "$S/render.py" rig "$P" --art "$D/study.py" --fonts "$PWD/assets/fonts"
 ```
@@ -551,14 +563,22 @@ P="$PWD/outputs/听见苏州"
 python "$S/story.py" init "$P" --city "苏州" --motif "桥洞里传来的第一声桨响"
 ```
 
-参照[景德镇示例](skills/hear-city/examples/film.json)或[哈尔滨示例](docs/hear-city-2.2/harbin/film.json)填写 `$P/film.json`。九镜模板可以按故事增删，镜头总时长须与片长一致。完整字段见[策划模板](skills/hear-city/references/commands.md#新城市)。
+参照[景德镇示例](skills/hear-city/examples/film.json)或[哈尔滨示例](skills/hear-city/examples/harbin/film.json)填写 `$P/film.json`。先填 `visitor.reason`、`story.identity`、`experience` 和 `visitor.first_time`，回答[游客视角四问](skills/hear-city/references/commands.md#游客视角选题)。
+
+```sh
+python "$S/story.py" pitch "$P"
+```
+
+读 `build/游客视角.md`，想好哪一幕会让游客动心，再填镜头。九镜模板可以按故事增删，镜头总时长须与片长一致。完整字段见[策划模板](skills/hear-city/references/commands.md#新城市)。
 
 | 写在哪里 | 写什么 |
 | --- | --- |
 | `experience`、`motif` | 观众想去哪里、做什么，哪一种当地声音贯穿旅程 |
 | `story.logline`、`story.identity`、`story.payoff` | 一句话讲清出发、选择与结果，指出能认出这座城的细节，以及结尾怎样回应开头 |
 | 每镜的 `why`、`view`、`sound`、`cut` | 为什么看这一镜，能看到和听到什么，怎样接到下一镜 |
-| 重点镜头的 `visit` | 游客可以在哪里体验什么。至少写一处，过渡镜可留空 |
+| `visitor.highlight`、重点镜头的 `visit` | 用镜头 ID 指向最想亲历的一幕。在该镜写明游客能去哪儿做什么。短于两秒时会提醒原速复看 |
+| 代表镜头的 `themes` | 在自然风光、人文历史、特色美食、市井生活、参与体验中选取与剧情相关的类别，至少选一类 |
+| 首镜和地点、时段、季节变化时的 `stop` | 填 `place`、`season`、`time`，换站用 `from` 和 `via` 交代上一站及途中路程。时段回退或换季时用 `jump` 解释变化 |
 
 ```sh
 python "$S/story.py" plan "$P"
@@ -567,7 +587,7 @@ python "$S/render.py" board "$P" --fonts "$PWD/assets/fonts"
 
 先对照 `build/文旅自审.md` 看动机、当地体验和首尾是否成立。装好[脚本依赖](skills/hear-city/references/commands.md#环境与示例)后，单独运行 `python "$S/review.py" audit "$P"` 可刷新[自审表](skills/hear-city/references/commands.md#文旅自审)，不会改变确认状态。追加竖屏画幅时加 `--portrait`。
 
-[自审脚本](skills/hear-city/scripts/travel.py)会指出新模板缺失的故事要点、逐镜动机或游客体验，遇到重复动机则提示复看。是否想去、是否看得懂，仍由创作者看片判断。旧项目若没有 `story`、`why` 和 `visit`，可直接沿用原流程。自审表会重新生成，看片笔记写在 `sources/记录.md`。
+[自审脚本](skills/hear-city/scripts/travel.py)会指出新模板缺失的故事要点、逐镜动机或游客体验，遇到重复动机则提示复看。是否想去、是否看得懂，仍由创作者看片判断。新片与重制默认检查，复现旧版原项目时显式使用 [`--legacy`](skills/hear-city/references/commands.md#复现旧工程)。脚本只核对已填的行程，实际线路与开放条件须另查地图和运营资料。自审表会重新生成，看片笔记写在 `sources/记录.md`。
 
 时间卡只用来排时长。参考[彩色分镜绘图](skills/hear-city/examples/porcelain_story.py)，在项目的 `art.py` 中实现 `draw_animatic`。将临时音轨放入 `build/guide.wav`，也可按镜头填写 `events`，用 `python "$S/cues.py" "$P"` 生成 `build/effects.wav`。显式传入 `--audio` 时优先使用指定音轨。
 
@@ -593,7 +613,7 @@ python "$S/review.py" approve "$P" --version "$SEEN_VERSION" --story --shots --m
 
 ### 制作手机竖屏版
 
-v2.2 沿用 `--portrait` 和 `--aspect 9:16`。新项目可为彩色分镜单独实现 `draw_animatic_portrait`。下方命令用原有景德镇几何示例演示双画幅和封面。
+v2.2.1 沿用 `--portrait` 和 `--aspect 9:16`。新项目可为彩色分镜单独实现 `draw_animatic_portrait`。下方命令用原有景德镇几何示例演示双画幅和封面。
 
 > 用 $hear-city --portrait 做《听见重庆》。从二十二层电梯门打开开始，跟着红衣姑娘坐索道过江。无旁白，先做 9:16 有声动态分镜。
 

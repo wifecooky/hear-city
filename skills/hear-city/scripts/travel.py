@@ -1,14 +1,7 @@
 """Turn travel plans into shot-specific questions. Never record viewer approval."""
 
-import re
-
-
-def filled(value):
-    if not isinstance(value, str):
-        return False
-    # Only catch unambiguous placeholders. Narrative quality needs a viewer.
-    value = re.sub(r"[\W_]+", "", value).casefold()
-    return value not in {"", "todo", "tbd", "待填", "待定", "待补", "待补充", "待填写"}
+import visitor
+from visitor import cell, filled
 
 
 def legacy(plan):
@@ -17,9 +10,24 @@ def legacy(plan):
     )
 
 
-def issues(plan):
+def add_legacy(parser):
+    parser.add_argument(
+        "--legacy",
+        action="store_true",
+        help="仅复现 v2.2.0 或更早的原项目，不能用于新片和重制",
+    )
+
+
+def story_issues(plan, compat):
+    if compat and (
+        "visitor" in plan
+        or any("stop" in row or "themes" in row for row in plan["shots"])
+    ):
+        return ["当前项目已有新版游客或行程字段，请去掉 --legacy 并完成自审。"]
     if legacy(plan):
-        return []
+        if compat:
+            return []
+        return ["新片和重制须填写 story、why 和 visit。只有复现旧项目才用 --legacy。"]
     story = plan.get("story")
     if not isinstance(story, dict):
         return ["请填写 story 对象中的 logline、identity 和 payoff。"]
@@ -74,15 +82,37 @@ def reminders(rows):
             yield f"{pair} 的动机重复。核对人物在这两镜间有什么新发现。"
 
 
-def cell(text):
-    if not isinstance(text, str):
-        return "—"
-    return " ".join(text.split()).replace("|", r"\|") or "—"
+def issues(plan, compat=False):
+    problems = story_issues(plan, compat)
+    if not compat:
+        problems += visitor.inspect(plan, plan["shots"])[0]
+    return problems
 
 
-def audit(plan, rows, out):
+def require_complete(problems):
+    if problems:
+        raise ValueError("请先补齐旅行故事。\n" + "\n".join(problems))
+
+
+def pitch(plan, out):
+    """An early decision before timing shots or creating any artwork."""
+    path = out / "游客视角.md"
+    lines = [f"# {plan['city']} · 选题草案", "", *visitor.pitch_lines(plan)]
+    path.write_text("\n".join(lines), encoding="utf8")
+    print(f"游客视角 · {path.resolve()}")
+    require_complete(
+        [
+            f"{name}　{question}"
+            for question, name, answer in visitor.questions(plan)
+            if not filled(answer)
+            or (name == "story.identity" and answer.strip() == plan["city"].strip())
+        ]
+    )
+
+
+def audit(plan, rows, out, *, compat=False):
     """Write a generated worksheet beside this aspect's timeline, also on errors."""
-    problems = issues(plan)
+    problems = story_issues(plan, compat)
     notes = list(reminders(rows))
     story = plan.get("story")
     if not isinstance(story, dict):
@@ -107,8 +137,17 @@ def audit(plan, rows, out):
         "发现观众难以理解的地方，记下秒数和要补的动作，先改故事再送看。此表不记录用户确认。",
         "",
     ]
-    if legacy(plan):
+    if compat and legacy(plan):
         lines += ["旧项目沿用原字段。请结合下方画面和剪点逐项复核，原稿保持不变。", ""]
+    if not compat:
+        errors, reminders_for_trip, visits_by_theme, stops, highlight = visitor.inspect(
+            plan, rows
+        )
+        problems += errors
+        notes += reminders_for_trip
+        lines += visitor.worksheet(plan, visits_by_theme, stops, highlight, stamp)
+    elif not problems:
+        print("复现旧项目，保留原有字段和时间线。")
     if problems or notes:
         lines += ["## 先看这些地方", ""]
         lines += [f"- **待补**　{x}" for x in problems]
@@ -160,5 +199,4 @@ def audit(plan, rows, out):
     print(f"文旅自审 · {path.resolve()}")
     for note in notes:
         print(f"复看　{note}")
-    if problems:
-        raise ValueError("请先补齐旅行故事。\n" + "\n".join(problems))
+    require_complete(problems)

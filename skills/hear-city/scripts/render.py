@@ -91,7 +91,7 @@ def render(args):
         review.require(plan, out)
     full_preview = args.mode == "animatic" and args.shot is None
     if full_preview:
-        travel.audit(plan, rows, out)
+        travel.audit(plan, rows, out, compat=args.legacy)
     if full_preview and args.audio is None:
         args.audio = next(
             (
@@ -317,7 +317,7 @@ def render(args):
         if enc.returncode:
             raise ValueError(f"FFmpeg 编码失败 {enc.returncode}")
         if full_preview:
-            review.submit(plan, out, tmp)
+            review.submit(plan, out, tmp, compat=args.legacy)
             return
         tmp.replace(dst)
     finally:
@@ -344,6 +344,7 @@ if __name__ == "__main__":
     )
     parser.add_argument("--cache", type=Path, help="分层缓存目录，需实现 draw_layers")
     add_aspect(parser)
+    travel.add_legacy(parser)
     try:
         render(parser.parse_args())
     except (ValueError, OSError, sp.CalledProcessError) as e:

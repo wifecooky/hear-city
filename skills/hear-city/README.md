@@ -1,12 +1,12 @@
-# 听见一座城 · hear-city v2.2.0
+# 听见一座城 · hear-city v2.2.1
 
 让观众跟着人物去旅行，看完能说出最想去哪儿、体验什么。适用于「听见一座城」系列的无旁白文旅宣传片。
 
-**v2.2 先讲清这趟旅行**
+**v2.2.1 先找值得专程来的理由**
 
-用一句话说清人物为何出发、途中怎么选择、最后有何收获。参考[哈尔滨篇](references/directing.md#哈尔滨篇)，从明信片上的约定讲到亲自滑进冰城灯火。每座城都要找到自己的出发理由。
+用 [`story.py pitch`](references/commands.md#游客视角选题) 写清这座城为什么值得去，哪一幕让初次来访的人动心。看哈尔滨篇的[游客视角](examples/harbin/游客视角.md)和[15 镜文旅自审表](examples/harbin/文旅自审.md)。从明信片上的约定到第 52.5 秒滑进灯火，远处的滑板声改变了两位旅伴的计划。
 
-[新城市模板](references/commands.md#新城市)把每镜的动机、剪法和游客体验分开记录。`story.py plan` 会生成带时间点的 `文旅自审.md`，也可用 [`review.py audit`](references/commands.md#文旅自审) 单独复查。创作者按[六个问题](references/directing.md#六项文旅自审)审故事和分镜，判断看完是否想去、能否看懂。已有项目可以沿用原字段。
+[新城市模板](references/commands.md#新城市)把每镜的动机、剪法和游客体验分开记录。`story.py plan` 生成的 `文旅自审.md` 会列出体验类别、行程和最让人动心的一幕。用 [`review.py audit`](references/commands.md#文旅自审) 单独复查，按[六个问题](references/directing.md#六项文旅自审)看片。新片和重制默认检查，复现原有项目可用 [`--legacy`](references/commands.md#复现旧工程)。
 
 **先看片，确认后精渲**
 
@@ -39,6 +39,8 @@
 **文件入口**
 
 - [技能说明](SKILL.md)与[导演笔记](references/directing.md)
+- [哈尔滨策划输入](examples/harbin/film.json)与[复现命令](references/commands.md#哈尔滨自审示例)
+- [离线打包、安装版比对与发布后校验](references/release.md)
 - [安装依赖、跑示例和使用脚本](references/commands.md)
 - [动作与转场检查](references/commands.md#动作与转场检查)逐帧核对朝向、接触、鞋底穿阶和匹配转场。
 - [局部重渲复查](references/commands.md#局部重渲复查)找出计划外的画面变化，导出接缝前后的新旧原速与半速片段。

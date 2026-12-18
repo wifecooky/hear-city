@@ -80,6 +80,7 @@ class PortraitTest(unittest.TestCase):
         plan, _ = story.load(p)
         self.assertEqual(plan["aspect"], "9:16")
         plan.update(shots=plan["shots"][:2], duration=2)
+        plan["visitor"]["highlight"] = "rim"
         for row in plan["shots"]:
             row.update(
                 seconds=1,

@@ -1,4 +1,4 @@
 interface:
   display_name: "听见一座城"
-  short_description: "用一趟让人想出发的旅行讲城市故事，先看有声彩色分镜，确认后再精渲"
+  short_description: "先从游客视角选题，核对旅行故事和路线，再看有声彩色分镜，确认后精渲"
   default_prompt: "用 $hear-city 做一部无旁白文旅宣传片，跟着人物体验这座城最吸引人的地方。先给我看整片有声彩色动态分镜，等我确认故事、镜头和动作后再精渲。"
