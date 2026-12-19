@@ -1,6 +1,6 @@
 # 听见南京 · 一城入书
 
-[燕子归书完整版](https://github.com/wifecooky/hear-city/releases/tag/v1.12.0) · [17 镜分镜表](storyboard.md) · [游客视角](游客视角.md) · [文旅自审](文旅自审.md) · [Suno 原始提示词](sources/Suno-Styles.txt) · [录音清单](sources/foley.json)
+[燕子归书完整版](https://github.com/wifecooky/hear-city/releases/tag/v1.12.0) · [视频号封面](#视频号封面) · [17 镜分镜表](storyboard.md) · [游客视角](游客视角.md) · [文旅自审](文旅自审.md) · [Suno 原始提示词](sources/Suno-Styles.txt) · [录音清单](sources/foley.json)
 
 《乌衣巷》里的“燕”字飞出了书页，女孩循着它，从渡轮走到秦淮河畔的剪纸摊。她剪下三刀，把路上的江桥、梧桐和塔带回书里。画面将不同地点和行程时间压缩到 76 秒，深秋的墨燕来自诗句。
 
@@ -25,6 +25,17 @@ make nanjing
 - **直接运行**会生成 `nanjing-swallow-effects-1080p48.mp4` 和 `nanjing-swallow-effects-720p48.mp4`，含完整拟音，无旁白。
 - **复现发行版混音**需要自行提供有权使用的 [《听见南京 · 一城入书》A](https://suno.com/song/b1103316-3e97-4fdb-b4c5-dd3e7469faa7) 原曲，约 194.68 秒的双声道 M4A。将文件放在 `build/nanjing/Nanjing-A.m4a` 后运行 `make nanjing`，已有母片则运行 `make nanjing-mux`。文件名前缀改为 `nanjing-swallow`。原曲不随仓库分发，使用同一提示词重新生成的音乐会有不同的乐句与节奏。
 - **检查输出**可在 `outputs/nanjing/` 中运行 `shasum -a 256 -c nanjing-swallow-SHA256SUMS`。独立拟音版对应 `nanjing-swallow-effects-SHA256SUMS`。逐帧时间戳、音轨及动作检查结果保存在 `build/nanjing/*-verify.json`。不同平台的字体栅格化和编码器可能生成不同的文件校验值。
+
+## 视频号封面
+
+在仓库根目录运行 `make nanjing-cover`，即可单独绘制[两张封面](../../README.md#南京视频号封面)。命令会自动编译[秦淮河倒影模块](qinhuai.cpp)，无需正片或配乐。两张 JPEG 写入 `outputs/nanjing/`。
+
+| 用途 | 尺寸 | 输出文件 |
+| --- | --- | --- |
+| [个人主页](../../docs/nanjing-channels-3x4.jpg) | 1080 × 1440，3∶4 | `nanjing-channels-3x4.jpg` |
+| [分享卡片](../../docs/nanjing-channels-4x3.jpg) | 1440 × 1080，4∶3 | `nanjing-channels-4x3.jpg` |
+
+[封面脚本](cover.py) 沿用片尾的“听见南京”题字和“金陵”印章。主页版把[红燕剪纸](paper.py)夹进摊开的[《乌衣巷》诗页](read.py)，画面上方的[燕子](swift.py)正掠过圆月。分享版将题字移到左侧，展开[双龙大照壁](gilding.py)和[画舫的倒影](river.py)。两张图都在各自的画幅上独立绘制。
 
 ## 镜头和表演
 

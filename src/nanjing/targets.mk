@@ -22,3 +22,7 @@ nanjing: nanjing-picture nanjing-sound
 
 nanjing-mux: nanjing-check nanjing-sound
 	$(NJPY) $(NJ)/finish.py
+
+.PHONY: nanjing-cover
+nanjing-cover: $(NJB)/qinhuai.so
+	$(NJPY) $(NJ)/cover.py
