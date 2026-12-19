@@ -9,7 +9,7 @@
 | [听见成都 · 黄鹂相寻](#听见成都--黄鹂相寻) | 84 秒 | 手部精修版 · 竖屏 · [1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.13.0/chengdu-orioles-1080p48.mp4) · [720p48](https://github.com/wifecooky/hear-city/releases/download/v1.13.0/chengdu-orioles-720p48.mp4) · [封面](#成都视频号封面) · [源码](src/chengdu/) · [配乐](#成都配乐-prompt) · [拟音](#成都音效素材来源) |
 | [听见南京 · 一城入书](#听见南京--一城入书) | 76 秒 | 燕子归书完整版 · [1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.12.0/nanjing-swallow-1080p48.mp4) · [源码](src/nanjing/) · [配乐](#南京配乐-prompt) · [拟音](#南京音效素材来源) |
 | [听见哈尔滨 · 一江冰，一座城](#听见哈尔滨--一江冰一座城) | 72 秒 | 精修完整版 · [1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.11.0/harbin-ice-1080p48.mp4) · [720p48](https://github.com/wifecooky/hear-city/releases/download/v1.11.0/harbin-ice-720p48.mp4) · [封面](#哈尔滨视频号封面) · [源码](src/harbin/) · [配乐](#哈尔滨配乐-prompt) · [拟音](#哈尔滨音效素材来源) |
-| [听见北京 · 等一声鸽哨](#听见北京--等一声鸽哨) | 80 秒 | 拟音精修版 · [18 秒试看](https://github.com/wifecooky/hear-city/releases/download/v1.10.0/beijing-postcard-foley-18s.mp4) · [1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.10.0/beijing-postcard-foley-1080p48.mp4) · [720p24](https://github.com/wifecooky/hear-city/releases/download/v1.10.0/beijing-postcard-foley-720p24.mp4) · [源码](src/beijing/postcard/) |
+| [听见北京 · 等一声鸽哨](#听见北京--等一声鸽哨) | 80 秒 | 拟音精修版 · [18 秒试看](https://github.com/wifecooky/hear-city/releases/download/v1.10.0/beijing-postcard-foley-18s.mp4) · [1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.10.0/beijing-postcard-foley-1080p48.mp4) · [720p24](https://github.com/wifecooky/hear-city/releases/download/v1.10.0/beijing-postcard-foley-720p24.mp4) · [封面](#北京视频号封面) · [源码](src/beijing/postcard/) |
 | [听见重庆 · 过江竖屏](#听见重庆--过江竖屏) | 75 秒 | 9∶16 · 48 fps · [1080 × 1920](https://github.com/wifecooky/hear-city/releases/download/v1.9.0/chongqing-river-portrait-48fps-1080x1920.mp4) · [720 × 1280](https://github.com/wifecooky/hear-city/releases/download/v1.9.0/chongqing-river-portrait-48fps-720x1280.mp4) · [封面](docs/chongqing-portrait-9x16.jpg) · [源码](src/chongqing/portrait/) |
 | [听见重庆 · 过江精修](#听见重庆--过江精修) | 75 秒 | 无旁白 · 48 fps · [前 28 秒](https://github.com/wifecooky/hear-city/releases/download/v1.8.0/chongqing-river-suno-48fps-preview.mp4) · [1080p](https://github.com/wifecooky/hear-city/releases/download/v1.8.0/chongqing-river-suno-48fps-1080p.mp4) · [720p](https://github.com/wifecooky/hear-city/releases/download/v1.8.0/chongqing-river-suno-48fps-720p.mp4) · [源码](src/chongqing/) |
 | [听见苏州 · 行舟入画](#听见苏州--行舟入画) | 66 秒 | 无旁白 · 48 fps · [前 22 秒](https://github.com/wifecooky/hear-city/releases/download/v1.7.0/suzhou-fan-suno-48fps-preview.mp4) · [1080p](https://github.com/wifecooky/hear-city/releases/download/v1.7.0/suzhou-fan-suno-48fps-1080p.mp4) · [720p](https://github.com/wifecooky/hear-city/releases/download/v1.7.0/suzhou-fan-suno-48fps-720p.mp4) · [源码](src/suzhou/) |
@@ -206,7 +206,7 @@ Original 72-second instrumental for a Harbin winter travel film, buoyant acousti
 
 **拟音精修版 · 80 秒 · 无旁白**　[18 秒试看](https://github.com/wifecooky/hear-city/releases/download/v1.10.0/beijing-postcard-foley-18s.mp4) · [1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.10.0/beijing-postcard-foley-1080p48.mp4) · [720p24](https://github.com/wifecooky/hear-city/releases/download/v1.10.0/beijing-postcard-foley-720p24.mp4) · [单听拟音，带画面](https://github.com/wifecooky/hear-city/releases/download/v1.10.0/beijing-postcard-effects-only-720p24.mp4) · [校验值](https://github.com/wifecooky/hear-city/releases/download/v1.10.0/SHA256SUMS)
 
-18 秒试看保留了铛铛车、第一次抢镜和鸽子落栏后的第二声快门。完整版共 16 个镜头，1080p 版为 48 fps，720p 轻量版为 24 fps。[分镜和生成源码](src/beijing/postcard/) · [本地渲染](#北京拟音精修版) · [发行页 v1.10.0](https://github.com/wifecooky/hear-city/releases/tag/v1.10.0) · [另看 60 秒飞行精修版](#听见北京--一声鸽哨)
+18 秒试看保留了铛铛车、第一次抢镜和鸽子落栏后的第二声快门。完整版共 16 个镜头，1080p 版为 48 fps，720p 轻量版为 24 fps。[视频号封面](#北京视频号封面) · [分镜和生成源码](src/beijing/postcard/) · [本地渲染](#北京拟音精修版) · [发行页 v1.10.0](https://github.com/wifecooky/hear-city/releases/tag/v1.10.0) · [另看 60 秒飞行精修版](#听见北京--一声鸽哨)
 
 ### 北京配乐 Prompt
 
@@ -280,11 +280,12 @@ Original instrumental score for an animated autumn travel film in Beijing, about
 | <a name="苏州视频号封面"></a>**[听见苏州](#听见苏州--行舟入画)**<br>行舟入画版<br><br>[封面源码](src/suzhou/cover.py)<br>`make suzhou-cover` | [<img src="docs/suzhou-channels-3x4.jpg" width="216" alt="月亮升上石桥，摇橹船和灯影映在平江河上">](docs/suzhou-channels-3x4.jpg) | [<img src="docs/suzhou-channels-4x3.jpg" width="384" alt="柳枝垂在两岸的民居前，摇橹船从桥下驶出">](docs/suzhou-channels-4x3.jpg) |
 | <a name="重庆视频号封面"></a>**[听见重庆](#听见重庆--过江精修)**<br>过江精修版<br><br>[封面源码](src/chongqing/cover.py)<br>`make chongqing-cover` | [<img src="docs/chongqing-channels-3x4.jpg" width="216" alt="红色长江索道车厢悬在江面上方，游船驶过落日的倒影">](docs/chongqing-channels-3x4.jpg) | [<img src="docs/chongqing-channels-4x3.jpg" width="384" alt="夕阳下，红色索道车厢、斜拉桥和两岸楼群在江上展开">](docs/chongqing-channels-4x3.jpg) |
 | <a name="成都视频号封面"></a>**[听见成都](#听见成都--黄鹂相寻)**<br>黄鹂相寻手部精修版<br><br>[封面源码](src/chengdu/cover.py)<br>`make chengdu-cover` | [<img src="docs/chengdu-channels-3x4.jpg" width="216" alt="月下的安顺廊桥映在锦江上，画舫驶过，两只黄鹂在柳枝上相对而立">](docs/chengdu-channels-3x4.jpg) | [<img src="docs/chengdu-channels-4x3.jpg" width="384" alt="姑娘举起一只糖画鸟，面前的两只黄鹂在灯火映照的安顺廊桥前重逢">](docs/chengdu-channels-4x3.jpg) |
+| <a name="北京视频号封面"></a>**[听见北京](#听见北京--等一声鸽哨)**<br>拟音精修版<br><br>[封面源码](src/beijing/postcard/cover.py)<br>`make beijing-postcard-cover` | [<img src="docs/beijing-channels-3x4.jpg" width="216" alt="从景山向南望，故宫金色屋脊沿中轴线铺开，一只带鸽哨的鸽子停在木栏上">](docs/beijing-channels-3x4.jpg) | [<img src="docs/beijing-channels-4x3.jpg" width="384" alt="远山和故宫映在金色天光里，右侧的鸽子收起双翅，尾羽上挂着金色鸽哨">](docs/beijing-channels-4x3.jpg) |
 | <a name="哈尔滨视频号封面"></a>**[听见哈尔滨](#听见哈尔滨--一江冰一座城)**<br>精修完整版<br><br>[封面源码](src/harbin/cover.py)<br>`make harbin-cover` | [<img src="docs/harbin-channels-3x4.jpg" width="216" alt="女孩举起红手套，和旅伴一起望向亮灯的冰塔">](docs/harbin-channels-3x4.jpg) | [<img src="docs/harbin-channels-4x3.jpg" width="384" alt="两位旅伴面前，冰塔与雪花摩天轮映在冰面上，烟花在夜空绽放">](docs/harbin-channels-4x3.jpg) |
 
-按[本地渲染说明](#本地渲染)准备环境后，在仓库根目录运行 `make channels-covers` 即可生成表中全部十二张图，无需正片或配乐。单独生成某一组时，运行作品名下的命令即可。
+按[本地渲染说明](#本地渲染)准备环境后，在仓库根目录运行 `make channels-covers` 即可生成表中全部十四张图，无需正片或配乐。单独生成某一组时，运行作品名下的命令即可。
 
-杭州和千岛湖的 JPEG 保存在 `outputs/`，苏州、重庆、成都和哈尔滨分别保存在 `outputs/听见苏州-行舟入画/`、`outputs/听见重庆-过江精修版/`、`outputs/chengdu/` 和 `outputs/harbin/`。千岛湖月夜精修版沿用了水下狮城篇的红帆与牌坊构图。
+杭州和千岛湖的 JPEG 保存在 `outputs/`，苏州、重庆、成都、北京和哈尔滨分别保存在 `outputs/听见苏州-行舟入画/`、`outputs/听见重庆-过江精修版/`、`outputs/chengdu/`、`outputs/beijing-postcard/` 和 `outputs/harbin/`。千岛湖月夜精修版沿用了水下狮城篇的红帆与牌坊构图。
 
 ## 听见重庆 · 过江精修
 
@@ -828,7 +829,8 @@ make harbin         # 逐帧绘制、合成 1080p48 和 720p48、检查成片
 ### 北京拟音精修版
 
 ```sh
-make beijing-postcard-check    # 18 条接触轨迹、两张检查图和封面
+make beijing-postcard-cover    # 视频号主页和分享封面
+make beijing-postcard-check    # 18 条接触轨迹、两张检查图和横屏剧照
 make beijing-postcard-sound    # 生成拟音和混音，无需渲染画面
 make beijing-postcard          # 生成两档完整影片、18 秒试看和独立拟音视频
 ```

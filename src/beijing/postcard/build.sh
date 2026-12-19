@@ -20,16 +20,21 @@ for module in __init__ architecture arrival art bike evening foley imperial morn
     cp "src/beijing/$module.py" "$run/beijing/"
 done
 cp "$src"/timeline.py "$run/beijing/"
-for tool in continuity framing media story verify; do
-    cp "skills/hear-city/scripts/$tool.py" "$run/tools/"
-done
 cp assets/fonts/* "$run/assets/fonts/"
-cp assets/suzhou/water.wav "$run/audio/"
-cp assets/beijing/field/*.mp3 "$run/audio/field/"
 case "$(uname)" in Darwin) flag=-dynamiclib;; *) flag=-shared;; esac
 "${CXX:-c++}" -std=c++17 -O3 -ffast-math -fPIC -DPRINT_GRAIN_GAIN=.69f "$flag" src/fx.cpp -o "$run/fx.so"
+if [ "$mode" = beijing-postcard-cover ]; then
+    cd "$run"
+    exec "$py" cover.py "$out"
+fi
+
+for tool in continuity framing media story travel visitor verify; do
+    cp "skills/hear-city/scripts/$tool.py" "$run/tools/"
+done
+cp assets/suzhou/water.wav "$run/audio/"
+cp assets/beijing/field/*.mp3 "$run/audio/field/"
 cd "$run"
-"$py" tools/story.py plan .
+"$py" tools/story.py plan . --legacy
 "$py" check.py
 if [ "$mode" = beijing-postcard-check ]; then
     "$py" smoke.py

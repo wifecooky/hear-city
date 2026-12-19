@@ -2,7 +2,7 @@
 
 [![景山向南望，鸽子停在故宫全景右侧](../../../docs/beijing-postcard.jpg)](https://github.com/wifecooky/hear-city/releases/tag/v1.10.0)
 
-[下载拟音精修版](https://github.com/wifecooky/hear-city/releases/tag/v1.10.0) · [分镜表](storyboard.md) · [配乐 Prompt](../../../README.md#北京配乐-prompt) · [音效素材来源](../../../README.md#北京音效素材来源)
+[下载拟音精修版](https://github.com/wifecooky/hear-city/releases/tag/v1.10.0) · [视频号封面](#视频号封面) · [分镜表](storyboard.md) · [配乐 Prompt](../../../README.md#北京配乐-prompt) · [音效素材来源](../../../README.md#北京音效素材来源)
 
 第一张照片，鸽子挡住了太和殿。第二张，旅人特意等它落进取景框。两张相纸直接取自第 21 秒和第 70 秒的动画场景。全片 80 秒，16 个镜头，横屏，无旁白。
 
@@ -44,6 +44,17 @@ make beijing-postcard
 | 几何检查、样帧、并行渲染、短片 | [check.py](check.py) · [smoke.py](smoke.py) · [movie.py](movie.py) · [spots.sh](spots.sh) |
 
 [构建脚本](build.sh)从旧北京篇复用建筑、行人、鸽子和拟音工具，从 [hear-city](../../../skills/hear-city/scripts/) 复用分镜编译与验片脚本。80 秒版使用独立的工作目录和时间线。原有的[60 秒飞行精修版](../../../docs/beijing.md)仍由 `make beijing` 生成。
+
+## 视频号封面
+
+从仓库根目录运行 `make beijing-postcard-cover`，即可单独生成[两张视频号封面](../../../README.md#北京视频号封面)。输出目录为 `outputs/beijing-postcard/`，无需下载正片或准备配乐。
+
+| 用途 | 尺寸 | 输出文件 |
+| --- | --- | --- |
+| [个人主页](../../../docs/beijing-channels-3x4.jpg) | 1080 × 1440，3∶4 | `beijing-channels-3x4.jpg` |
+| [分享卡片](../../../docs/beijing-channels-4x3.jpg) | 1440 × 1080，4∶3 | `beijing-channels-4x3.jpg` |
+
+[封面脚本](cover.py) 复用[故宫全景](../imperial.py)和[鸽子落栏动作](../arrival.py)，按两种画幅分别安排远山、宫殿、栏杆和题字。主页封面沿中轴线展开屋脊，分享卡片把鸽子放大到右侧。两张图都用固定机位，保留尾羽上的金色鸽哨。
 
 ## 画面取材
 

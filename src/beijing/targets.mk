@@ -61,6 +61,7 @@ beijing-docs: beijing-preview beijing-sound
 	    -vf 'scale=512:288:flags=lanczos,tile=3x2' -frames:v 1 -q:v 2 -update 1 docs/beijing-scenes.jpg
 
 # The 80-second postcard uses an isolated edit and leaves the 60-second film intact.
-.PHONY: beijing-postcard beijing-postcard-check beijing-postcard-sound beijing-postcard-mux
-beijing-postcard beijing-postcard-check beijing-postcard-sound beijing-postcard-mux:
+POSTCARD_TARGETS := beijing-postcard beijing-postcard-check beijing-postcard-sound beijing-postcard-mux beijing-postcard-cover
+.PHONY: $(POSTCARD_TARGETS)
+$(POSTCARD_TARGETS):
 	PYTHON="$(PYTHON)" CXX="$(CXX)" sh src/beijing/postcard/build.sh $@
