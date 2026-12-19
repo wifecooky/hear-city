@@ -131,3 +131,6 @@ harbin harbin-check harbin-sound harbin-mux:
 
 harbin-cover:
 	PYTHONPATH=skills/hear-city/scripts $(PYTHON) -B src/harbin/cover.py
+
+# The released Nanjing edit uses the same shot clock for pictures and foley.
+include src/nanjing/targets.mk

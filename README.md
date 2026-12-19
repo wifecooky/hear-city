@@ -1,11 +1,12 @@
 # 听见一座城 · Hear City
 
-杭州的[一滴水](assets/drop.wav)、千岛湖的浪花、北京的[一声鸽哨](docs/beijing-whistle.wav)、苏州平江河上的木橹、重庆二十二层的一声到站铃、哈尔滨松花江上的两声凿冰。每部动画从一种声音出发。这里收录成片、逐帧绘图源码、拟音、配乐提示词和视频号封面。
+杭州的[一滴水](assets/drop.wav)、千岛湖的浪花、北京的[一声鸽哨](docs/beijing-whistle.wav)、苏州平江河上的木橹、重庆二十二层的一声到站铃、哈尔滨松花江上的两声凿冰、南京渡轮上的一声汽笛。每部动画从一种声音出发。这里收录成片、逐帧绘图源码、拟音、配乐提示词和视频号封面。
 
 **制作下一座城市**　[下载 Skill v2.2.1](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.2.1/hear-city-v2.2.1.zip)　·　[使用方法](#hear-city-使用方法)　·　[哈尔滨文旅自审](#用哈尔滨篇练习文旅自审)　·　[成都与苏州动作验证](#成都与苏州动作验证)　·　[手机竖屏](#制作手机竖屏版)　·　[全部脚本](skills/hear-city/scripts/)
 
 | 作品 | 时长 | 版本与入口 |
 | --- | --- | --- |
+| [听见南京 · 一城入书](#听见南京--一城入书) | 76 秒 | 燕子归书完整版 · [1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.12.0/nanjing-swallow-1080p48.mp4) · [源码](src/nanjing/) · [配乐](#南京配乐-prompt) · [拟音](#南京音效素材来源) |
 | [听见哈尔滨 · 一江冰，一座城](#听见哈尔滨--一江冰一座城) | 72 秒 | 精修完整版 · [1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.11.0/harbin-ice-1080p48.mp4) · [720p48](https://github.com/wifecooky/hear-city/releases/download/v1.11.0/harbin-ice-720p48.mp4) · [封面](#哈尔滨视频号封面) · [源码](src/harbin/) · [配乐](#哈尔滨配乐-prompt) · [拟音](#哈尔滨音效素材来源) |
 | [听见北京 · 等一声鸽哨](#听见北京--等一声鸽哨) | 80 秒 | 拟音精修版 · [18 秒试看](https://github.com/wifecooky/hear-city/releases/download/v1.10.0/beijing-postcard-foley-18s.mp4) · [1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.10.0/beijing-postcard-foley-1080p48.mp4) · [720p24](https://github.com/wifecooky/hear-city/releases/download/v1.10.0/beijing-postcard-foley-720p24.mp4) · [源码](src/beijing/postcard/) |
 | [听见重庆 · 过江竖屏](#听见重庆--过江竖屏) | 75 秒 | 9∶16 · 48 fps · [1080 × 1920](https://github.com/wifecooky/hear-city/releases/download/v1.9.0/chongqing-river-portrait-48fps-1080x1920.mp4) · [720 × 1280](https://github.com/wifecooky/hear-city/releases/download/v1.9.0/chongqing-river-portrait-48fps-720x1280.mp4) · [封面](docs/chongqing-portrait-9x16.jpg) · [源码](src/chongqing/portrait/) |
@@ -18,7 +19,57 @@
 | 听见千岛湖 | 60 秒 | 清音版 · [1080p](https://github.com/wifecooky/hear-city/releases/download/v1.1.0/qiandao-clear-1080p.mp4) · [720p](https://github.com/wifecooky/hear-city/releases/download/v1.1.0/qiandao-clear-720p.mp4) |
 | [听见杭州](docs/cover.jpg) | 44 秒 | 1080p · [一滴水版](https://github.com/wifecooky/hear-city/releases/download/v1.0.0/hear-hangzhou-water.mp4) · [单人旁白版](https://github.com/wifecooky/hear-city/releases/download/v1.0.0/hear-hangzhou-voice.mp4) |
 
-[北京配乐 Prompt](#北京配乐-prompt)　·　[北京音效素材来源](#北京音效素材来源)　·　[视频号封面](#视频号封面)　·　[本地渲染](#本地渲染)　·　[源码导览](#源码导览)　·　[重庆配乐 Prompt](#重庆配乐-prompt)　·　[苏州配乐 Prompt](#苏州配乐-prompt)　·　[千岛湖配乐 Prompt](#千岛湖配乐-prompt)　·　[杭州四季分镜与配乐](src/silkcut/README.md)　·　[北京飞行版分镜与动作](docs/beijing.md)　·　[千岛湖音效设计](#水滴拟音版的音效设计)　·　[声音设计 Prompt](#声音设计-prompt)
+[南京配乐 Prompt](#南京配乐-prompt)　·　[南京音效素材来源](#南京音效素材来源)　·　[北京配乐 Prompt](#北京配乐-prompt)　·　[北京音效素材来源](#北京音效素材来源)　·　[视频号封面](#视频号封面)　·　[本地渲染](#本地渲染)　·　[源码导览](#源码导览)　·　[重庆配乐 Prompt](#重庆配乐-prompt)　·　[苏州配乐 Prompt](#苏州配乐-prompt)　·　[千岛湖配乐 Prompt](#千岛湖配乐-prompt)　·　[杭州四季分镜与配乐](src/silkcut/README.md)　·　[北京飞行版分镜与动作](docs/beijing.md)　·　[千岛湖音效设计](#水滴拟音版的音效设计)　·　[声音设计 Prompt](#声音设计-prompt)
+
+## 听见南京 · 一城入书
+
+[![月下的秦淮河上，一艘画舫驶过双龙大照壁，岸边灯影映在水里](docs/nanjing-swallow.jpg)](https://github.com/wifecooky/hear-city/releases/tag/v1.12.0)
+
+**燕子归书完整版 · 76 秒 · 1920 × 1080 · 48 帧/秒 · 无旁白**　[下载 MP4](https://github.com/wifecooky/hear-city/releases/download/v1.12.0/nanjing-swallow-1080p48.mp4) · [发行页 v1.12.0](https://github.com/wifecooky/hear-city/releases/tag/v1.12.0) · [SHA-256](https://github.com/wifecooky/hear-city/releases/download/v1.12.0/SHA256SUMS)
+
+渡轮一声汽笛，女孩翻开的《乌衣巷》里少了一个“燕”字。她从中山码头追着燕影上岸，在钟山的梧桐树下踩过落叶，又登上明城墙，把眼前的桥和塔画进书里。到秦淮河边，她接过一把剪刀，发现这一趟南京，刚好能剪进一枚书签。
+
+留意 **60.38、61.39、62.37 秒**的三声合剪。红纸展开，左页留住一座城。右页的燕子收翅落墨，“旧时王谢堂前燕”终于齐了，下一行才浮出“飞入寻常百姓家”。
+
+[17 镜分镜表](src/nanjing/storyboard.md) · [游客视角](src/nanjing/游客视角.md) · [文旅自审](src/nanjing/文旅自审.md) · [绘图与混音源码](src/nanjing/) · [本地渲染](#南京燕子归书完整版)
+
+### 南京配乐 Prompt
+
+南京篇使用 Suno 专门生成的 [《听见南京 · 一城入书》A](https://suno.com/song/b1103316-3e97-4fdb-b4c5-dd3e7469faa7)。使用 Advanced 模式、v6-mini，Lyrics 留空。下面是生成时实际填写的 [Styles 原文](src/nanjing/sources/Suno-Styles.txt)。
+
+~~~text
+Instrumental only. Original 76-second through-composed orchestral miniature for Nanjing, an autumn travel film. Bright G major, flowing 6/8, dotted quarter 78, a dancing Jiangnan silk-string ensemble with a rich acoustic string orchestra. A four-note rising pipa figure, G A D B, like a swallow taking flight from an open book. Sparse at first over resonant cello, into a nimble pizzicato walking rhythm. At 16s sun bursts through golden plane trees in a soaring legato violin melody. Broaden over rolling yangqin and bowed bass for the city wall and lake. Around 40s a hush, then a graceful guzheng and viola dialogue across the Qinhuai River at dusk. At 56s leave space between three clipped plucks for cutting red paper. At 63s the opening figure returns triumphantly in full strings, warm resolved cadence around 72s and natural concert hall decay. Joy, wonder, real musicians. No vocals, speech, choir, flutes, synth, drums, sound effects or trailer hits.
+~~~
+
+原曲约 194.68 秒。按实际乐句选取四段，时间以秒计，交叠处包含淡入淡出。[配乐剪辑源码](src/nanjing/score.py) · [混音源码](src/nanjing/sound.py)
+
+| 原曲选段（约） | 片中起点 | 画面和声音 |
+| --- | --- | --- |
+| 0.00–19.88 | 1.60 | 先听汽笛和江水，再让拨弦跟着燕子飞出书页。 |
+| 39.18–60.89 | 18.15 | 弦乐穿过梧桐树冠，延续到台城翻书。 |
+| 148.80–167.76 | 38.53 | 38.53–39.86 秒两段弦乐交接。新乐句降半音，陪女孩过文德桥、入乌衣巷。 |
+| 180.36–194.67 | 62.57 | 第三剪后恢复原速原调，红纸展开。片名出现，弦乐渐弱，留下船尾水声。 |
+
+成片供个人非商业欣赏。独立 Suno 原曲未随仓库分发，缺少原曲也能离线生成全片画面与拟音。
+
+### 南京音效素材来源
+
+全片共 141 处拟音和环境声。以下 8 份 Freesound 录音经过选段、变速、滤波和声像处理，配合动画使用，均非南京现场采录。[文件来源与 SHA-256](src/nanjing/sources/foley.json) · [逐声编排](src/nanjing/foley.py)
+
+| 画面与用途 | 原始录音 | 作者 | 授权 |
+| --- | --- | --- | --- |
+| 片头轮渡的汽笛 | [ferryhorn.WAV](https://freesound.org/people/EricBuechel/sounds/682496/) | EricBuechel | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| 长江、玄武湖和秦淮河的水面与船尾波 | [Gentle small waves lapping on shore.wav](https://freesound.org/people/Alex_hears_things/sounds/352356/) | Alex_hears_things | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| 燕子第一次离开书页时的短鸣 | [Swallows.mp3](https://freesound.org/people/JazzyBay/sounds/435054/) | JazzyBay | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| 出书、过桥、入巷，以及归书时的两次振翅 | [Wing Flap 2.wav](https://freesound.org/people/_stubb/sounds/389633/) | _stubb | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| 翻书、展开剪纸和纸屑落下 | [Turning a page in a book](https://freesound.org/people/pierreluclandry/sounds/840192/) | pierreluclandry | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| 码头、街巷与夜市的人声底色 | [huinan_market_street.wav](https://freesound.org/people/rasfrecci_w_donna/sounds/347020/) | rasfrecci_w_donna | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| 梧桐叶、石象路脚步与收步 | [Footsteps on crunchy leaves.wav](https://freesound.org/people/Alex_hears_things/sounds/636833/) | Alex_hears_things | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| 远处剪刀和持剪近景的三次合刃 | [scissors_cut_4.wav](https://freesound.org/people/StarTowerStudio/sounds/426823/) | StarTowerStudio | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
+
+片头的 [ferryhorn.WAV](https://freesound.org/people/EricBuechel/sounds/682496/) 由 EricBuechel 录制，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。节选原声 14.17–17.85 秒，以 1.005 倍速播放，加入 115–2290 Hz 带通滤波、淡入淡出和声像移动。视频的 comment 字段也保留了署名与来源。
+
+另有 18 个[程序合成音效](src/nanjing/synth.py)。车轮、车辆、列车、脚步、瓷碗与船行声来自重庆篇的合成程序，落墨声沿用苏州篇的笔刷和木质轻击。燕啼只在出书时响一次。归书时，两下振翅从左向右掠过，约 68.19 秒的落墨声对准“燕”字。
 
 ## 听见哈尔滨 · 一江冰，一座城
 
@@ -688,6 +739,16 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
+### 南京燕子归书完整版
+
+~~~sh
+make nanjing-check    # 17 张样帧、28 条动作轨迹、翼尖和文字遮挡检查
+make nanjing-sound    # 单独生成拟音，提供本地原曲时也生成配乐和混音
+make nanjing          # 检查、渲染、合成并验证 1080p48 和 720p48
+~~~
+
+无需联网即可生成拟音版。已有可使用的《一城入书》A 版原曲时，将它放在 `build/nanjing/Nanjing-A.m4a`。已有静音母片可用 `make nanjing-mux` 重新合成。成片写入 `outputs/nanjing/`。详见[南京篇制作说明](src/nanjing/)。
+
 ### 哈尔滨精修完整版
 
 ```sh
@@ -856,11 +917,12 @@ make verify
 
 ## 源码导览
 
-[哈尔滨精修完整版](src/harbin/)　·　[北京拟音精修版](src/beijing/postcard/)　·　[苏州行舟入画版](src/suzhou/)　·　[千岛湖月夜精修版](src/lake48/)　·　[杭州四季篇](src/silkcut/)　·　[水声精修版](src/afterrain/)　·　[听见杭州与共享绘图代码](src/)　·　[千岛湖水下狮城篇](src/qiandao/)　·　[北京](src/beijing/)　·　[验证脚本](tests/)
+[南京燕子归书完整版](src/nanjing/)　·　[哈尔滨精修完整版](src/harbin/)　·　[北京拟音精修版](src/beijing/postcard/)　·　[苏州行舟入画版](src/suzhou/)　·　[千岛湖月夜精修版](src/lake48/)　·　[杭州四季篇](src/silkcut/)　·　[水声精修版](src/afterrain/)　·　[听见杭州与共享绘图代码](src/)　·　[千岛湖水下狮城篇](src/qiandao/)　·　[北京](src/beijing/)　·　[验证脚本](tests/)
 
 | 想调整 | 源码入口 |
 | --- | --- |
 | 新城市的分镜、画面、音轨与交付 | [hear-city 技能说明](skills/hear-city/SKILL.md)、[脚本](skills/hear-city/scripts/) 和 [测试](skills/hear-city/tests/) |
+| 南京的持剪、归燕与秦淮倒影 | [手指与剪刀](src/nanjing/shears.py) · [燕子飞行](src/nanjing/swift.py) · [归书落墨](src/nanjing/homeflight.py) · [秦淮河](src/nanjing/qinhuai.cpp) · [动作检查](src/nanjing/motion.py) |
 | 哈尔滨的采冰、鸽群、滑道与冰城夜景 | [采冰](src/harbin/hauling.py) · [鸽群](src/harbin/pigeons.py) · [滑道](src/harbin/ride.py) · [广场机位](src/harbin/framing_park.py) · [烟花](src/harbin/pyro.py) · [轨迹检查](src/harbin/checks.py) · [封面](src/harbin/cover.py) |
 | 重庆竖屏的跟拍、构图和封面 | [李子坝与梯坎](src/chongqing/portrait/day9.py) · [灯笼与火锅](src/chongqing/portrait/supper.py) · [索道与江岸](src/chongqing/portrait/river9.py) · [逐帧绘制](src/chongqing/portrait/portrait.py) · [封面](src/chongqing/portrait/poster.py) |
 | 重庆的梯坎、弯梁、索道与两江夜色 | [下阶](src/chongqing/traveller.py) · [列车](src/chongqing/railway.py) · [索道](src/chongqing/passage.py) · [楼灯](src/chongqing/evening.py) · [倒影](src/chongqing/river.cpp) · [混音](src/chongqing/finish.py) · [封面](src/chongqing/cover.py) |

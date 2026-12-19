@@ -1,0 +1,82 @@
+{
+  "682496": {
+    "title": "Freesound - ferryhorn.WAV by EricBuechel",
+    "source": "https://freesound.org/people/EricBuechel/sounds/682496/",
+    "media": "https://cdn.freesound.org/previews/682/682496_14801954-hq.mp3",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "file": "assets/nanjing/field/682496.mp3",
+    "sha256": "d213e8663892a045b0cf54f60c2f5c3a1fb07fe290314b0fd12c95629f28b514",
+    "usage": "片头轮渡的汽笛",
+    "edits": "截取 14.17 至 17.85 秒，1.005 倍速，115–2290 Hz 带通，淡入淡出和左右声像移动，混入片头。"
+  },
+  "352356": {
+    "title": "Freesound - Gentle small waves lapping on shore.wav by Alex_hears_things",
+    "source": "https://freesound.org/people/Alex_hears_things/sounds/352356/",
+    "media": "https://cdn.freesound.org/previews/352/352356_2309965-hq.mp3",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "file": "assets/nanjing/field/352356.mp3",
+    "sha256": "768a4f8b84223ee73fb9435e19e48ee6653413b836393327136b9334258ed006",
+    "usage": "长江、玄武湖和秦淮河的水面与船尾波",
+    "edits": "选段、变速、带通滤波、淡入淡出、声像与混音"
+  },
+  "435054": {
+    "title": "Freesound - Swallows.mp3 by JazzyBay",
+    "source": "https://freesound.org/people/JazzyBay/sounds/435054/",
+    "media": "https://cdn.freesound.org/previews/435/435054_6625411-hq.mp3",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "file": "assets/nanjing/field/435054.mp3",
+    "sha256": "3941616eb5f292c38d3b5d01c6c792cf02fbecdc889803fe3d3bb2d037c6beb1",
+    "usage": "燕子第一次离开书页时的短鸣",
+    "edits": "选段、变速、带通滤波、淡入淡出、声像与混音"
+  },
+  "389633": {
+    "title": "Freesound - Wing Flap 2.wav by _stubb",
+    "source": "https://freesound.org/people/_stubb/sounds/389633/",
+    "media": "https://cdn.freesound.org/previews/389/389633_6068748-hq.mp3",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "file": "assets/beijing/field/389633.mp3",
+    "sha256": "bbd6ea224effe8c81020cac4da768e296cd8ee4fec69401b48ba237628d98daf",
+    "usage": "出书、过桥、入巷，以及归书时的两次振翅",
+    "edits": "选段、变速、带通滤波、淡入淡出、声像与混音"
+  },
+  "840192": {
+    "title": "Freesound - Turning a page in a book by pierreluclandry",
+    "source": "https://freesound.org/people/pierreluclandry/sounds/840192/",
+    "media": "https://cdn.freesound.org/previews/840/840192_14540612-hq.mp3",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "file": "assets/beijing/field/840192.mp3",
+    "sha256": "a63ccc0591dc799d428148c83c4602d61be2675a8c5400ca0f1f40daec03ee9b",
+    "usage": "翻书、展开剪纸和纸屑落下",
+    "edits": "选段、变速、带通滤波、淡入淡出、声像与混音"
+  },
+  "347020": {
+    "title": "Freesound - huinan_market_street.wav by rasfrecci_w_donna",
+    "source": "https://freesound.org/people/rasfrecci_w_donna/sounds/347020/",
+    "media": "https://cdn.freesound.org/previews/347/347020_6280432-hq.mp3",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "file": "assets/harbin/field/347020.mp3",
+    "sha256": "ae1c87dcec168dc556f6854a23f08e674b5245de5cc3de382d3afaf996faf038",
+    "usage": "码头、街巷与夜市的人声底色",
+    "edits": "选段、变速、带通滤波、淡入淡出、声像与混音"
+  },
+  "636833": {
+    "title": "Freesound - Footsteps on crunchy leaves.wav by Alex_hears_things",
+    "source": "https://freesound.org/people/Alex_hears_things/sounds/636833/",
+    "media": "https://cdn.freesound.org/previews/636/636833_2309965-hq.mp3",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "file": "assets/nanjing/field/636833.mp3",
+    "sha256": "696d0f61048eb9d351c56d173439d58ab63ee48bf94143381cedfe77aba3647c",
+    "usage": "梧桐叶、石象路脚步与收步",
+    "edits": "选段、变速、带通滤波、淡入淡出、声像与混音"
+  },
+  "426823": {
+    "title": "Freesound - scissors_cut_4.wav by StarTowerStudio",
+    "source": "https://freesound.org/people/StarTowerStudio/sounds/426823/",
+    "media": "https://cdn.freesound.org/previews/426/426823_8533382-hq.mp3",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "file": "assets/nanjing/field/426823.mp3",
+    "sha256": "c40fcc981ad9fad2d23635ff0869231c96633a917b2c4a67309051a5098bef5e",
+    "usage": "远处剪刀和持剪近景的三次合刃",
+    "edits": "选段、变速、带通滤波、淡入淡出、声像与混音"
+  }
+}
