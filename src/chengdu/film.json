@@ -1,0 +1,1116 @@
+{
+  "city": "成都",
+  "title": "听见成都",
+  "motif": "两声短鸣，换来一声长答。开场两只黄鹂隔枝相对，结尾在锦江边又唱起同一段。",
+  "experience": "一只黄鹂飞走了。另一只一路追过成都，在街头认错了一只糖画鸟。茶社散戏，窗外熟悉的声音把它引到锦江边。",
+  "duration": 84,
+  "fps": 48,
+  "music": "Suno A 原声重新剪辑，黄鹂对唱、竹声与锣鼓独立拟音。",
+  "shots": [
+    {
+      "id": "poem",
+      "seconds": 6,
+      "beat": "杜甫草堂",
+      "view": "两只黄鹂相向停在同一根柳枝上。它们一唱一和，右边那只小跳转身，朝右上方飞走。",
+      "sound": "左鸟两声短鸣，右鸟一声长答。唱完两轮，柳枝弹起，拍翼声向右远去。",
+      "cut": "留在枝头的黄鹂抬头，目光追着同伴。",
+      "cue": "",
+      "events": [
+        {
+          "file": "ask.wav",
+          "at": 0.37,
+          "db": -15,
+          "pan": -0.32,
+          "speed": 1
+        },
+        {
+          "file": "answer.wav",
+          "at": 1.39,
+          "db": -15,
+          "pan": 0.31,
+          "speed": 1
+        },
+        {
+          "file": "leaves.wav",
+          "at": 4.18,
+          "db": -21,
+          "pan": -0.21,
+          "speed": 1.21
+        },
+        {
+          "file": "ask.wav",
+          "at": 2.41,
+          "db": -16,
+          "pan": -0.31,
+          "speed": 1.026
+        },
+        {
+          "file": "answer.wav",
+          "at": 3.41,
+          "db": -15,
+          "pan": 0.34,
+          "speed": 0.988
+        },
+        {
+          "file": "wood.wav",
+          "at": 4.59,
+          "db": -26,
+          "pan": 0.31,
+          "speed": 2.17
+        },
+        {
+          "file": "wood.wav",
+          "at": 5.101,
+          "db": -23,
+          "pan": 0.35,
+          "speed": 1.83
+        },
+        {
+          "file": "wing0.wav",
+          "at": 5.165,
+          "db": -18,
+          "pan": 0.32,
+          "speed": 1.07
+        },
+        {
+          "file": "wing1.wav",
+          "at": 5.479,
+          "db": -21,
+          "pan": 0.51,
+          "speed": 1.012
+        },
+        {
+          "file": "wing2.wav",
+          "at": 5.79,
+          "db": -26,
+          "pan": 0.7,
+          "speed": 1.16
+        }
+      ]
+    },
+    {
+      "id": "wind",
+      "seconds": 4,
+      "beat": "失伴",
+      "view": "留下的黄鹂跳向空位，先低头再抬眼。题字「同伴飞去哪儿了？」",
+      "sound": "同样的两声短鸣，留出原来同伴回答的时间。",
+      "cut": "黄鹂向右上方追去。下一镜从雪山下的画面左侧飞入。",
+      "cue": "",
+      "events": [
+        {
+          "file": "ask.wav",
+          "at": 0.91,
+          "db": -16,
+          "pan": -0.09,
+          "speed": 0.984
+        },
+        {
+          "file": "wing0.wav",
+          "at": 0.129,
+          "db": -21,
+          "pan": -0.17,
+          "speed": 0.97
+        },
+        {
+          "file": "wood.wav",
+          "at": 0.57,
+          "db": -21,
+          "pan": -0.06,
+          "speed": 1.74
+        },
+        {
+          "file": "wood.wav",
+          "at": 2.92,
+          "db": -24,
+          "pan": -0.09,
+          "speed": 1.54
+        },
+        {
+          "file": "wing0.wav",
+          "at": 2.985,
+          "db": -17,
+          "pan": -0.08,
+          "speed": 0.978
+        },
+        {
+          "file": "wing1.wav",
+          "at": 3.266,
+          "db": -18,
+          "pan": 0.15,
+          "speed": 1.086
+        },
+        {
+          "file": "wing2.wav",
+          "at": 3.559,
+          "db": -21,
+          "pan": 0.33,
+          "speed": 1.13
+        },
+        {
+          "file": "wing1.wav",
+          "at": 3.845,
+          "db": -24,
+          "pan": 0.51,
+          "speed": 1.06
+        }
+      ]
+    },
+    {
+      "id": "ridge",
+      "seconds": 6,
+      "beat": "雪山下的成都",
+      "view": "黄鹂在高楼间追上一行白鹭。云开，雪峰露出来。",
+      "sound": "拍翅渐远，弦乐打开。",
+      "cut": "追着竹林深处的动静俯冲。",
+      "cue": "",
+      "events": [
+        {
+          "file": "leaves.wav",
+          "at": 5.57,
+          "db": -19,
+          "pan": 0.12,
+          "speed": 0.86
+        },
+        {
+          "file": "flap.wav",
+          "at": 1.72,
+          "db": -20,
+          "pan": -0.3,
+          "speed": 1.33
+        },
+        {
+          "file": "flap.wav",
+          "at": 4.39,
+          "db": -20,
+          "pan": 0.52,
+          "speed": 1.2
+        }
+      ]
+    },
+    {
+      "id": "grove",
+      "seconds": 7,
+      "beat": "成都大熊猫繁育研究基地",
+      "view": "竹影分开，熊猫一掌握着短竹段，另一掌把长竹送到嘴边。",
+      "sound": "竹竿折响，露出咀嚼声。",
+      "cut": "咬竹的节奏接上巷子里的脚步。",
+      "cue": "",
+      "events": [
+        {
+          "file": "ask.wav",
+          "at": 1.04,
+          "db": -18,
+          "pan": -0.48,
+          "speed": 1.02
+        },
+        {
+          "file": "leaves.wav",
+          "at": 0.64,
+          "db": -20,
+          "pan": -0.39,
+          "speed": 1.39
+        },
+        {
+          "file": "leaves.wav",
+          "at": 1.16,
+          "db": -15,
+          "pan": 0.35,
+          "speed": 1.22
+        },
+        {
+          "file": "leaves.wav",
+          "at": 6.38,
+          "db": -23,
+          "pan": -0.46,
+          "speed": 1.46
+        },
+        {
+          "file": "crunch.wav",
+          "at": 2.83,
+          "db": -7,
+          "pan": -0.08,
+          "speed": 1.17
+        },
+        {
+          "file": "crunch.wav",
+          "at": 3.38,
+          "db": -10,
+          "pan": -0.034,
+          "speed": 0.9532222325312285
+        },
+        {
+          "file": "crunch.wav",
+          "at": 4.14,
+          "db": -7,
+          "pan": 0.011999999999999997,
+          "speed": 0.855743053286617
+        },
+        {
+          "file": "crunch.wav",
+          "at": 5.17,
+          "db": -10,
+          "pan": 0.05800000000000001,
+          "speed": 1.126166213458343
+        },
+        {
+          "file": "crunch.wav",
+          "at": 5.72,
+          "db": -7,
+          "pan": 0.104,
+          "speed": 1.074824313824327
+        },
+        {
+          "file": "crunch.wav",
+          "at": 6.48,
+          "db": -10,
+          "pan": 0.14999999999999997,
+          "speed": 0.8326559706230129
+        },
+        {
+          "file": "wood.wav",
+          "at": 2.83,
+          "db": -10,
+          "pan": 0.13,
+          "speed": 2.13
+        },
+        {
+          "file": "wood.wav",
+          "at": 4.18,
+          "db": -13,
+          "pan": 0.08,
+          "speed": 1.86
+        }
+      ]
+    },
+    {
+      "id": "lane",
+      "seconds": 5,
+      "beat": "宽窄巷子",
+      "view": "金翅掠过青瓦。执扇姑娘沿着灯影向前走。",
+      "sound": "石板脚步和路边摊的勺响。",
+      "cut": "镜头落到摊主手里的铜勺。",
+      "cue": "",
+      "events": [
+        {
+          "file": "flap.wav",
+          "at": 1.21,
+          "db": -22,
+          "pan": -0.31,
+          "speed": 1.38
+        },
+        {
+          "file": "step.wav",
+          "at": 0.7331,
+          "db": -13,
+          "pan": -0.24300000000000002,
+          "speed": 1.1099999999999999
+        },
+        {
+          "file": "step.wav",
+          "at": 1.485,
+          "db": -11,
+          "pan": -0.15600000000000003,
+          "speed": 1.19
+        },
+        {
+          "file": "step.wav",
+          "at": 2.2368,
+          "db": -13,
+          "pan": -0.069,
+          "speed": 1.1099999999999999
+        },
+        {
+          "file": "step.wav",
+          "at": 2.9887,
+          "db": -11,
+          "pan": 0.01799999999999996,
+          "speed": 1.19
+        },
+        {
+          "file": "step.wav",
+          "at": 3.7406,
+          "db": -13,
+          "pan": 0.10499999999999993,
+          "speed": 1.1099999999999999
+        },
+        {
+          "file": "step.wav",
+          "at": 4.4925,
+          "db": -11,
+          "pan": 0.192,
+          "speed": 1.19
+        },
+        {
+          "file": "tap.wav",
+          "at": 3.6,
+          "db": -16,
+          "pan": 0.35,
+          "speed": 0.74
+        },
+        {
+          "file": "china.wav",
+          "at": 4.85,
+          "db": -16,
+          "pan": 0.22,
+          "speed": 0.73
+        }
+      ]
+    },
+    {
+      "id": "sugar",
+      "seconds": 4,
+      "beat": "成都糖画",
+      "view": "铜勺滴下糖浆，在石板上勾出一只鸟。",
+      "sound": "糖丝细响，刮片轻轻一铲。",
+      "cut": "糖鸟立起，恰好迎上真鸟。",
+      "cue": "",
+      "events": [
+        {
+          "file": "lastdrop.wav",
+          "at": 0.71,
+          "db": -19,
+          "pan": 0.05,
+          "speed": 0.84
+        },
+        {
+          "file": "silk.wav",
+          "at": 3.54,
+          "db": -12,
+          "pan": 0.21,
+          "speed": 1.67
+        },
+        {
+          "file": "wood.wav",
+          "at": 3.77,
+          "db": -11,
+          "pan": 0.1,
+          "speed": 2.1
+        }
+      ]
+    },
+    {
+      "id": "mistake",
+      "seconds": 5,
+      "beat": "没等到的回声",
+      "view": "姑娘用拇指和食指轻捏竹签，中指靠住签子。举到眼前时，指尖微微收紧。黄鹂朝糖画叫了两声，歪头看它。题字「是你吗？」",
+      "sound": "两短声后，静等一下。",
+      "cut": "一缕甜香换一勺红油。",
+      "cue": "",
+      "events": [
+        {
+          "file": "ask.wav",
+          "at": 1.56,
+          "db": -14,
+          "pan": 0.41,
+          "speed": 0.978
+        },
+        {
+          "file": "silk.wav",
+          "at": 0.47,
+          "db": -19,
+          "pan": -0.3,
+          "speed": 1.38
+        },
+        {
+          "file": "tap.wav",
+          "at": 4.54,
+          "db": -11,
+          "pan": 0.34,
+          "speed": 0.91
+        }
+      ]
+    },
+    {
+      "id": "supper",
+      "seconds": 5,
+      "beat": "钟水饺",
+      "view": "红油落进白瓷碗，芝麻、葱花趁热撒开。",
+      "sound": "瓷碗响，油声短收。",
+      "cut": "搁碗声引出公园的盖碗茶。",
+      "cue": "",
+      "events": [
+        {
+          "file": "wood.wav",
+          "at": 0.43,
+          "db": -13,
+          "pan": -0.16,
+          "speed": 1.45
+        },
+        {
+          "file": "water.wav",
+          "at": 0.68,
+          "db": -14,
+          "pan": -0.09,
+          "speed": 1.87
+        },
+        {
+          "file": "hot.wav",
+          "at": 1.14,
+          "db": -15,
+          "pan": 0.12,
+          "speed": 0.87
+        },
+        {
+          "file": "china.wav",
+          "at": 4.49,
+          "db": -13,
+          "pan": 0.21,
+          "speed": 1.02
+        }
+      ]
+    },
+    {
+      "id": "garden",
+      "seconds": 4,
+      "beat": "人民公园",
+      "view": "竹椅临水，红灯照着鹤鸣茶社。黄鹂落到廊下。",
+      "sound": "扇声、划水声，远处又有鸟鸣。",
+      "cut": "姑娘在茶桌边抬起眼睛。",
+      "cue": "",
+      "events": [
+        {
+          "file": "ask.wav",
+          "at": 2.33,
+          "db": -16,
+          "pan": 0.31,
+          "speed": 1.057
+        },
+        {
+          "file": "flap.wav",
+          "at": 1.48,
+          "db": -18,
+          "pan": 0.1,
+          "speed": 0.96
+        },
+        {
+          "file": "oar.wav",
+          "at": 0.29,
+          "db": -15,
+          "pan": -0.31,
+          "speed": 0.85
+        },
+        {
+          "file": "wood.wav",
+          "at": 2.2,
+          "db": -16,
+          "pan": 0.31,
+          "speed": 1.42
+        },
+        {
+          "file": "tap.wav",
+          "at": 3.5,
+          "db": -16,
+          "pan": 0.18,
+          "speed": 1.1
+        },
+        {
+          "file": "china.wav",
+          "at": 1.19,
+          "db": -23,
+          "pan": -0.36,
+          "speed": 0.83
+        },
+        {
+          "file": "flap.wav",
+          "at": 2.42,
+          "db": -27,
+          "pan": 0.36,
+          "speed": 1.56
+        }
+      ]
+    },
+    {
+      "id": "tea",
+      "seconds": 5,
+      "beat": "鹤鸣茶社",
+      "view": "茶桌上还插着白天买的糖画。锣鼓催开场，姑娘慢慢停扇。",
+      "sound": "茶盖轻响，鼓点渐近。",
+      "cut": "顺着姑娘的视线，看向灯下的戏台。",
+      "cue": "",
+      "events": [
+        {
+          "file": "silk.wav",
+          "at": 0.48,
+          "db": -18,
+          "pan": 0.27,
+          "speed": 1.12
+        },
+        {
+          "file": "china.wav",
+          "at": 1.39,
+          "db": -12,
+          "pan": 0.21,
+          "speed": 0.95
+        },
+        {
+          "file": "silk.wav",
+          "at": 2.3,
+          "db": -16,
+          "pan": 0.19,
+          "speed": 0.87
+        },
+        {
+          "file": "drum.wav",
+          "at": 4.0182,
+          "db": -12,
+          "pan": -0.19,
+          "speed": 0.95
+        },
+        {
+          "file": "drum.wav",
+          "at": 4.4836,
+          "db": -10,
+          "pan": -0.19,
+          "speed": 0.91
+        },
+        {
+          "file": "drum.wav",
+          "at": 4.7745,
+          "db": -11,
+          "pan": -0.19,
+          "speed": 1.2
+        },
+        {
+          "file": "ban.wav",
+          "at": 4.3164,
+          "db": -9,
+          "pan": 0.31,
+          "speed": 1.2
+        },
+        {
+          "file": "silk.wav",
+          "at": 3.81,
+          "db": -23,
+          "pan": 0.25,
+          "speed": 0.89
+        }
+      ]
+    },
+    {
+      "id": "theatre",
+      "seconds": 4,
+      "beat": "川剧",
+      "view": "头冠先转，躯干跟上。两臂依次抬起，云肩随之轻提，袖底的衣褶稍后才落下。",
+      "sound": "板鼓进场，水袖带风。",
+      "cut": "锣鼓加密，披风向镜头掠来。",
+      "cue": "",
+      "events": [
+        {
+          "file": "drum.wav",
+          "at": 0.0873,
+          "db": -6,
+          "pan": -0.19,
+          "speed": 0.94
+        },
+        {
+          "file": "drum.wav",
+          "at": 1.04,
+          "db": -7,
+          "pan": -0.19,
+          "speed": 1
+        },
+        {
+          "file": "drum.wav",
+          "at": 1.5782,
+          "db": -8,
+          "pan": -0.19,
+          "speed": 1.15
+        },
+        {
+          "file": "drum.wav",
+          "at": 1.7455,
+          "db": -10,
+          "pan": -0.19,
+          "speed": 1.08
+        },
+        {
+          "file": "drum.wav",
+          "at": 2.3782,
+          "db": -5,
+          "pan": -0.19,
+          "speed": 0.93
+        },
+        {
+          "file": "drum.wav",
+          "at": 3.4473,
+          "db": -9,
+          "pan": -0.19,
+          "speed": 1.1
+        },
+        {
+          "file": "drum.wav",
+          "at": 3.6364,
+          "db": -8,
+          "pan": -0.19,
+          "speed": 1.2
+        },
+        {
+          "file": "drum.wav",
+          "at": 3.8327,
+          "db": -6,
+          "pan": -0.19,
+          "speed": 1.235
+        },
+        {
+          "file": "ban.wav",
+          "at": 0.4727,
+          "db": -9,
+          "pan": 0.31,
+          "speed": 1.2
+        },
+        {
+          "file": "ban.wav",
+          "at": 0.64,
+          "db": -9,
+          "pan": 0.31,
+          "speed": 1.2
+        },
+        {
+          "file": "ban.wav",
+          "at": 0.9164,
+          "db": -9,
+          "pan": 0.31,
+          "speed": 1.2
+        },
+        {
+          "file": "ban.wav",
+          "at": 2.7273,
+          "db": -9,
+          "pan": 0.31,
+          "speed": 1.2
+        },
+        {
+          "file": "ban.wav",
+          "at": 2.9964,
+          "db": -9,
+          "pan": 0.31,
+          "speed": 1.2
+        },
+        {
+          "file": "gong.wav",
+          "at": 0.0727,
+          "db": -9,
+          "pan": 0.07,
+          "speed": 0.93
+        },
+        {
+          "file": "gong.wav",
+          "at": 2.3855,
+          "db": -11,
+          "pan": 0.07,
+          "speed": 1.3
+        },
+        {
+          "file": "silk.wav",
+          "at": 0.0727,
+          "db": -9,
+          "pan": 0.2,
+          "speed": 1.08
+        },
+        {
+          "file": "silk.wav",
+          "at": 2.08,
+          "db": -9,
+          "pan": 0.2,
+          "speed": 1.08
+        },
+        {
+          "file": "silk.wav",
+          "at": 3.4545,
+          "db": -9,
+          "pan": 0.2,
+          "speed": 1.08
+        }
+      ]
+    },
+    {
+      "id": "cape",
+      "seconds": 4,
+      "beat": "变脸",
+      "view": "红、青、金三次亮相。演员收势，反打回看戏的姑娘。",
+      "sound": "最后一锣拖出短短的回声，团扇轻响。",
+      "cut": "回到相同机位。姑娘垂下团扇，露出站在窗边的黄鹂。",
+      "cue": "",
+      "events": [
+        {
+          "file": "drum.wav",
+          "at": 0.4655,
+          "db": -8,
+          "pan": -0.19,
+          "speed": 1.14
+        },
+        {
+          "file": "drum.wav",
+          "at": 0.7491,
+          "db": -8,
+          "pan": -0.19,
+          "speed": 1.3
+        },
+        {
+          "file": "drum.wav",
+          "at": 1.2655,
+          "db": -5,
+          "pan": -0.19,
+          "speed": 0.89
+        },
+        {
+          "file": "drum.wav",
+          "at": 2.1964,
+          "db": -7,
+          "pan": -0.19,
+          "speed": 1.08
+        },
+        {
+          "file": "drum.wav",
+          "at": 2.3636,
+          "db": -8,
+          "pan": -0.19,
+          "speed": 1.21
+        },
+        {
+          "file": "drum.wav",
+          "at": 2.5455,
+          "db": -8,
+          "pan": -0.19,
+          "speed": 1.3
+        },
+        {
+          "file": "drum.wav",
+          "at": 2.7709,
+          "db": -5,
+          "pan": -0.19,
+          "speed": 0.89
+        },
+        {
+          "file": "ban.wav",
+          "at": 0.1018,
+          "db": -9,
+          "pan": 0.31,
+          "speed": 1.2
+        },
+        {
+          "file": "ban.wav",
+          "at": 0.9236,
+          "db": -9,
+          "pan": 0.31,
+          "speed": 1.2
+        },
+        {
+          "file": "ban.wav",
+          "at": 1.9273,
+          "db": -9,
+          "pan": 0.31,
+          "speed": 1.2
+        },
+        {
+          "file": "ban.wav",
+          "at": 2.2836,
+          "db": -9,
+          "pan": 0.31,
+          "speed": 1.2
+        },
+        {
+          "file": "ban.wav",
+          "at": 2.64,
+          "db": -9,
+          "pan": 0.31,
+          "speed": 1.2
+        },
+        {
+          "file": "gong.wav",
+          "at": 1.2422,
+          "db": -5,
+          "pan": 0.07,
+          "speed": 1.25
+        },
+        {
+          "file": "gong.wav",
+          "at": 2.7709,
+          "db": -4,
+          "pan": 0.07,
+          "speed": 0.936
+        },
+        {
+          "file": "silk.wav",
+          "at": 1.04,
+          "db": -9,
+          "pan": 0.2,
+          "speed": 1.08
+        },
+        {
+          "file": "silk.wav",
+          "at": 2.5673,
+          "db": -9,
+          "pan": 0.2,
+          "speed": 1.08
+        },
+        {
+          "file": "hall0.wav",
+          "at": 2.8,
+          "db": -22,
+          "pan": -0.43,
+          "speed": 0.936
+        },
+        {
+          "file": "hall1.wav",
+          "at": 2.817,
+          "db": -24,
+          "pan": 0.41,
+          "speed": 0.936
+        },
+        {
+          "file": "silk.wav",
+          "at": 3.84,
+          "db": -24,
+          "pan": -0.28,
+          "speed": 0.84
+        }
+      ]
+    },
+    {
+      "id": "listen",
+      "seconds": 2,
+      "beat": "糖鸟无声",
+      "view": "糖鸟没有动。真正的回声从窗外传来，黄鹂忽然抬头。",
+      "sound": "先近后远。由窗里两声短鸣，到右侧远远一声回应。",
+      "cut": "它压低身体，向着声源蹬离木栏。",
+      "cue": "",
+      "events": [
+        {
+          "file": "china.wav",
+          "at": 0.35,
+          "db": -29,
+          "pan": -0.48,
+          "speed": 1.18
+        },
+        {
+          "file": "ask.wav",
+          "at": 0.68,
+          "db": -15,
+          "pan": -0.19,
+          "speed": 0.998
+        },
+        {
+          "file": "far-answer.wav",
+          "at": 1.56,
+          "db": -20,
+          "pan": 0.58,
+          "speed": 0.981
+        }
+      ]
+    },
+    {
+      "id": "pursuit",
+      "seconds": 4,
+      "beat": "循声飞去",
+      "view": "越过那根糖签，穿出灯下的窗。屋檐落到身后，黄鹂掠向锦江柳枝。",
+      "sound": "轻轻蹬木、扑翼，水声在靠岸前进入。",
+      "cut": "另一端留空，两脚落上枝头。",
+      "cue": "",
+      "events": [
+        {
+          "file": "wood.wav",
+          "at": 0.254,
+          "db": -21,
+          "pan": -0.31,
+          "speed": 1.84
+        },
+        {
+          "file": "wing0.wav",
+          "at": 0.318,
+          "db": -18,
+          "pan": -0.24,
+          "speed": 1
+        },
+        {
+          "file": "wing1.wav",
+          "at": 0.608,
+          "db": -22,
+          "pan": -0.09,
+          "speed": 1.02
+        },
+        {
+          "file": "wing2.wav",
+          "at": 0.905,
+          "db": -24,
+          "pan": 0.04,
+          "speed": 1.13
+        },
+        {
+          "file": "wing0.wav",
+          "at": 1.188,
+          "db": -27,
+          "pan": 0.17,
+          "speed": 1.19
+        },
+        {
+          "file": "oar.wav",
+          "at": 2.48,
+          "db": -23,
+          "pan": 0.34,
+          "speed": 0.91
+        },
+        {
+          "file": "wing0.wav",
+          "at": 3.342,
+          "db": -24,
+          "pan": -0.13,
+          "speed": 1.06
+        },
+        {
+          "file": "wing1.wav",
+          "at": 3.642,
+          "db": -21,
+          "pan": -0.31,
+          "speed": 0.89
+        },
+        {
+          "file": "wood.wav",
+          "at": 3.973,
+          "db": -18,
+          "pan": -0.31,
+          "speed": 1.41
+        }
+      ]
+    },
+    {
+      "id": "solo",
+      "seconds": 4,
+      "beat": "锦江",
+      "view": "黄鹂落枝，先看一眼自己的倒影，朝远处再叫两声。",
+      "sound": "一问。片刻之后，清楚的下行长音。",
+      "cut": "歌声离得近了，柳梢后伸出一对翅膀。",
+      "cue": "",
+      "events": [
+        {
+          "file": "ask.wav",
+          "at": 1.43,
+          "db": -15,
+          "pan": -0.31,
+          "speed": 0.983
+        },
+        {
+          "file": "answer.wav",
+          "at": 2.96,
+          "db": -15,
+          "pan": 0.57,
+          "speed": 0.969
+        },
+        {
+          "file": "wing2.wav",
+          "at": 0.17,
+          "db": -26,
+          "pan": -0.32,
+          "speed": 0.76
+        },
+        {
+          "file": "oar.wav",
+          "at": 0.719,
+          "db": -28,
+          "pan": -0.43,
+          "speed": 1.19
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "seconds": 5,
+      "beat": "重逢",
+      "view": "同伴飞进来，伸足抓紧、缓冲、收翅。之前糖画占过的右边位置有了真的鸟。",
+      "sound": "枝头轻响。两声与一声再度合上。",
+      "cut": "两只黄鹂对唱，镜头慢慢后退。",
+      "cue": "",
+      "events": [
+        {
+          "file": "ask.wav",
+          "at": 2.83,
+          "db": -15,
+          "pan": -0.35,
+          "speed": 1.008
+        },
+        {
+          "file": "answer.wav",
+          "at": 3.94,
+          "db": -14,
+          "pan": 0.33,
+          "speed": 1.019
+        },
+        {
+          "file": "leaves.wav",
+          "at": 1.96,
+          "db": -24,
+          "pan": 0.47,
+          "speed": 1.71
+        },
+        {
+          "file": "flap.wav",
+          "at": 1.21,
+          "db": -18,
+          "pan": 0.51,
+          "speed": 1.03
+        },
+        {
+          "file": "flap.wav",
+          "at": 1.92,
+          "db": -15,
+          "pan": 0.32,
+          "speed": 1.28
+        },
+        {
+          "file": "flap.wav",
+          "at": 2.49,
+          "db": -26,
+          "pan": 0.37,
+          "speed": 1.43
+        },
+        {
+          "file": "wood.wav",
+          "at": 2.29,
+          "db": -14,
+          "pan": 0.33,
+          "speed": 1.75
+        }
+      ]
+    },
+    {
+      "id": "river",
+      "seconds": 10,
+      "beat": "安顺廊桥",
+      "view": "锦江流过桥孔，一条亮着灯的船开向前方。",
+      "sound": "水声远去，尾奏落净。",
+      "cut": "片名留在江上。",
+      "cue": "",
+      "events": [
+        {
+          "file": "ask.wav",
+          "at": 0.1,
+          "db": -18,
+          "pan": -0.37,
+          "speed": 1.03
+        },
+        {
+          "file": "answer.wav",
+          "at": 1.02,
+          "db": -18,
+          "pan": 0.31,
+          "speed": 0.982
+        },
+        {
+          "file": "oar.wav",
+          "at": 1.96,
+          "db": -19,
+          "pan": -0.36,
+          "speed": 0.76
+        },
+        {
+          "file": "oar.wav",
+          "at": 5.17,
+          "db": -19,
+          "pan": 0.04,
+          "speed": 0.82
+        }
+      ]
+    }
+  ],
+  "aspect": "9:16"
+}

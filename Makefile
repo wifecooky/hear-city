@@ -134,3 +134,6 @@ harbin-cover:
 
 # The released Nanjing edit uses the same shot clock for pictures and foley.
 include src/nanjing/targets.mk
+
+# Chengdu uses the shared sound and continuity tools with a portrait canvas.
+include src/chengdu/targets.mk

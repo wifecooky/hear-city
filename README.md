@@ -1,11 +1,12 @@
 # 听见一座城 · Hear City
 
-杭州的[一滴水](assets/drop.wav)、千岛湖的浪花、北京的[一声鸽哨](docs/beijing-whistle.wav)、苏州平江河上的木橹、重庆二十二层的一声到站铃、哈尔滨松花江上的两声凿冰、南京渡轮上的一声汽笛。每部动画从一种声音出发。这里收录成片、逐帧绘图源码、拟音、配乐提示词和视频号封面。
+杭州的[一滴水](assets/drop.wav)、千岛湖的浪花、北京的[一声鸽哨](docs/beijing-whistle.wav)、苏州平江河上的木橹、重庆二十二层的一声到站铃、成都草堂里的一问一答、哈尔滨松花江上的两声凿冰、南京渡轮上的一声汽笛。每部动画从一种声音出发。这里收录成片、逐帧绘图源码、拟音、配乐提示词和视频号封面。
 
 **制作下一座城市**　[下载 Skill v2.2.1](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.2.1/hear-city-v2.2.1.zip)　·　[使用方法](#hear-city-使用方法)　·　[哈尔滨文旅自审](#用哈尔滨篇练习文旅自审)　·　[成都与苏州动作验证](#成都与苏州动作验证)　·　[手机竖屏](#制作手机竖屏版)　·　[全部脚本](skills/hear-city/scripts/)
 
 | 作品 | 时长 | 版本与入口 |
 | --- | --- | --- |
+| [听见成都 · 黄鹂相寻](#听见成都--黄鹂相寻) | 84 秒 | 手部精修版 · 竖屏 · [1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.13.0/chengdu-orioles-1080p48.mp4) · [720p48](https://github.com/wifecooky/hear-city/releases/download/v1.13.0/chengdu-orioles-720p48.mp4) · [源码](src/chengdu/) · [配乐](#成都配乐-prompt) · [拟音](#成都音效素材来源) |
 | [听见南京 · 一城入书](#听见南京--一城入书) | 76 秒 | 燕子归书完整版 · [1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.12.0/nanjing-swallow-1080p48.mp4) · [源码](src/nanjing/) · [配乐](#南京配乐-prompt) · [拟音](#南京音效素材来源) |
 | [听见哈尔滨 · 一江冰，一座城](#听见哈尔滨--一江冰一座城) | 72 秒 | 精修完整版 · [1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.11.0/harbin-ice-1080p48.mp4) · [720p48](https://github.com/wifecooky/hear-city/releases/download/v1.11.0/harbin-ice-720p48.mp4) · [封面](#哈尔滨视频号封面) · [源码](src/harbin/) · [配乐](#哈尔滨配乐-prompt) · [拟音](#哈尔滨音效素材来源) |
 | [听见北京 · 等一声鸽哨](#听见北京--等一声鸽哨) | 80 秒 | 拟音精修版 · [18 秒试看](https://github.com/wifecooky/hear-city/releases/download/v1.10.0/beijing-postcard-foley-18s.mp4) · [1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.10.0/beijing-postcard-foley-1080p48.mp4) · [720p24](https://github.com/wifecooky/hear-city/releases/download/v1.10.0/beijing-postcard-foley-720p24.mp4) · [源码](src/beijing/postcard/) |
@@ -19,7 +20,59 @@
 | 听见千岛湖 | 60 秒 | 清音版 · [1080p](https://github.com/wifecooky/hear-city/releases/download/v1.1.0/qiandao-clear-1080p.mp4) · [720p](https://github.com/wifecooky/hear-city/releases/download/v1.1.0/qiandao-clear-720p.mp4) |
 | [听见杭州](docs/cover.jpg) | 44 秒 | 1080p · [一滴水版](https://github.com/wifecooky/hear-city/releases/download/v1.0.0/hear-hangzhou-water.mp4) · [单人旁白版](https://github.com/wifecooky/hear-city/releases/download/v1.0.0/hear-hangzhou-voice.mp4) |
 
-[南京配乐 Prompt](#南京配乐-prompt)　·　[南京音效素材来源](#南京音效素材来源)　·　[北京配乐 Prompt](#北京配乐-prompt)　·　[北京音效素材来源](#北京音效素材来源)　·　[视频号封面](#视频号封面)　·　[本地渲染](#本地渲染)　·　[源码导览](#源码导览)　·　[重庆配乐 Prompt](#重庆配乐-prompt)　·　[苏州配乐 Prompt](#苏州配乐-prompt)　·　[千岛湖配乐 Prompt](#千岛湖配乐-prompt)　·　[杭州四季分镜与配乐](src/silkcut/README.md)　·　[北京飞行版分镜与动作](docs/beijing.md)　·　[千岛湖音效设计](#水滴拟音版的音效设计)　·　[声音设计 Prompt](#声音设计-prompt)
+[成都配乐 Prompt](#成都配乐-prompt)　·　[成都音效素材来源](#成都音效素材来源)　·　[南京配乐 Prompt](#南京配乐-prompt)　·　[南京音效素材来源](#南京音效素材来源)　·　[北京配乐 Prompt](#北京配乐-prompt)　·　[北京音效素材来源](#北京音效素材来源)　·　[视频号封面](#视频号封面)　·　[本地渲染](#本地渲染)　·　[源码导览](#源码导览)　·　[重庆配乐 Prompt](#重庆配乐-prompt)　·　[苏州配乐 Prompt](#苏州配乐-prompt)　·　[千岛湖配乐 Prompt](#千岛湖配乐-prompt)　·　[杭州四季分镜与配乐](src/silkcut/README.md)　·　[北京飞行版分镜与动作](docs/beijing.md)　·　[千岛湖音效设计](#水滴拟音版的音效设计)　·　[声音设计 Prompt](#声音设计-prompt)
+
+## 听见成都 · 黄鹂相寻
+
+**手部精修版 · 84 秒 · 9∶16 竖屏 · 48 帧/秒 · 无旁白**　[1080 × 1920](https://github.com/wifecooky/hear-city/releases/download/v1.13.0/chengdu-orioles-1080p48.mp4) · [720 × 1280](https://github.com/wifecooky/hear-city/releases/download/v1.13.0/chengdu-orioles-720p48.mp4) · [发行页 v1.13.0](https://github.com/wifecooky/hear-city/releases/tag/v1.13.0) · [SHA-256](https://github.com/wifecooky/hear-city/releases/download/v1.13.0/SHA256SUMS)
+
+杜甫草堂的柳枝上，两只黄鹂一唱一和。第三回，右边那根枝条空了。留下的黄鹂循着竹林里的脆响和宽窄巷子的脚步声，竟在一把铜勺下找到了同伴。它连叫两声，那只晶亮的糖鸟一动不动。
+
+姑娘举着糖画到人民公园喝茶、看川剧。最后一声锣响过，她放下团扇，黄鹂又对着糖鸟叫了两声。这回，窗外有了回答。跟它飞过屋檐，就到了华灯初上的锦江。
+
+[![成都十六幅剧照，从草堂对唱、熊猫吃竹和街头糖画，到茶社变脸和锦江重逢](docs/chengdu-orioles.jpg)](https://github.com/wifecooky/hear-city/releases/tag/v1.13.0)
+
+**看手，也听鸟。** 第 32–37 秒，姑娘用拇指、食指和中指捏住细竹签。到了茶座，四指换成环握扇柄。第 59.68 秒，近处的两声短鸣响起。第 60.56 秒，留意右声道里第一次隔窗传来的应答。
+
+[握签近景](docs/chengdu-grip.jpg) · [17 镜分镜表](src/chengdu/storyboard.md) · [画面与声音源码](src/chengdu/) · [本地渲染](#成都黄鹂相寻手部精修版)
+
+### 成都配乐 Prompt
+
+配乐选用 Suno [《听见成都 · 留个座》A 版](https://suno.com/song/1f58c82f-5484-4053-b443-6f2cd0c3d068)。Advanced 模式，v6-mini，Lyrics 留空，Max Mode 关闭，Weirdness 和 Style Influence 各 50，Variety 为 Normal。
+
+<details>
+<summary>展开查看 Suno Styles 原文</summary>
+
+~~~text
+Original 66-second instrumental travel film miniature, summer in a Chengdu lakeside teahouse. Warm F major, lilting 4/4 at 96 BPM. A curious upward two-note question on bright yangqin, a beat of air, answered by round, woody zhongruan plucks. 0-14s sparse and smiling. 14-29s playful offbeat pizzicato cello, nylon guitar and upright bass in a relaxed acoustic swing, lots of room between attacks. 29-39s a sudden hush then luminous legato chamber strings open out over the lake. 39-49s a brief Sichuan opera flourish, crisp syncopated woodblocks, agile plucked strings, one exhilarating stop. 49-59s return to a small intimate ensemble with the two notes traded between players. 59-66s warm resolved major-sixth chord rings out into stillness. Live players, natural dynamics, airy, inviting, sly delight. No voices, humming, spoken words, flute, synth pads, electronic drums, sound effects or field recordings.
+~~~
+
+</details>
+
+提示词写的是最初设想的 **66 秒**。Suno 实际生成了 **171.60 秒**，最终成片为 **84 秒**。从同一首曲子里取三段，让黄鹂先开口，也让观众在锣声散去后听清窗外的回应。[提示词文件](src/chengdu/sources/Suno-Styles.txt) · [剪辑与音量曲线](src/chengdu/scorecut.py)
+
+| 片中时间（秒） | 原曲时间（秒） | 画面与声音 |
+| --- | --- | --- |
+| 2.38–59.00 | 0.00–56.62 | 两只黄鹂对唱后配乐进入，第三声呼唤时压低音量。川剧最后一锣过后，音乐淡出。 |
+| 60.96–66.93 | 148.69–154.66 | 窗外的回答引出拨弦。镜头跟着黄鹂越过屋檐，落枝时拨弦渐弱。 |
+| 68.41–84.00 | 156.01–171.60 | 同伴飞回，尾奏伴着安顺廊桥的灯影收住。 |
+
+成片供个人非商业欣赏。仓库保留剪辑和混音程序，独立 Suno 原曲未随源码分发。
+
+### 成都音效素材来源
+
+成都篇的 **23 种音效、131 次触发**全部由 [sound.py](src/chengdu/sound.py) 使用 NumPy、SciPy 在本地合成。采样率 48 kHz，随机种子为 351。没有使用外部音效库、实地录音或鸟鸣采样。黄鹂的问答是为故事设计的两组音型。Suno 只负责配乐。
+
+| 声音 | 次数 | 合成方法和音效名 |
+| --- | ---: | --- |
+| 黄鹂呼唤、回答与窗外远鸣 | 16 | `ask`、`answer` 用音高滑动、谐波和短延迟做出一问一答。`far-answer` 对应答低通滤波，再叠加延迟。 |
+| 拍翼与枝叶 | 29 | `wing0`、`wing1`、`wing2` 对应不同长度的下拍。`flap` 连续拍翼，`leaves` 叠加细碎的滤波噪声。 |
+| 啃竹、木栏与脚步 | 24 | `crunch` 用密集的短脉冲表现竹节碎裂。`wood` 和 `step` 分别强调木质共鸣和脚落地的低频。 |
+| 盖碗、勺碰碗沿与水声 | 11 | `china`、`tap` 模拟瓷器与轻敲，`lastdrop`、`water`、`hot` 由变调脉冲和分频噪声合成。 |
+| 衣袖、团扇、鼓板与锣声 | 46 | `silk` 模拟布料拂动，`drum`、`ban`、`gong` 用衰减振荡合成。锣声与两组自制脉冲响应卷积，得到 `hall0`、`hall1` 两路余响。 |
+| 划水与锦江水声 | 5 | `oar` 用低频水声叠加细小的水滴脉冲，随船的位置调整左右声道。 |
+
+[逐镜音效时间、音量、声像和速度](src/chengdu/film.json) · [分轨合成](skills/hear-city/scripts/cues.py) · [取材与声音记录](src/chengdu/sources/记录.md)
 
 ## 听见南京 · 一城入书
 
@@ -725,9 +778,9 @@ make -j 4 suzhou-review
 
 ## 本地渲染
 
-画面可在本地渲染。正片使用 H.264 视频和 AAC 立体声。《听见哈尔滨》《听见重庆》《听见苏州》《听见千岛湖》月夜精修版和《最忆是杭州》为 48 fps，《听见北京》支持 24 和 48 fps，《听见杭州》和千岛湖水下狮城篇为 24 fps。成片保存在 `outputs/`，分镜和中间音轨保存在 `build/`。
+画面可在本地渲染。正片使用 H.264 视频和 AAC 立体声。《听见成都》《听见南京》《听见哈尔滨》《听见重庆》《听见苏州》《听见千岛湖》月夜精修版和《最忆是杭州》为 48 fps，《听见北京》支持 24 和 48 fps，《听见杭州》和千岛湖水下狮城篇为 24 fps。成片保存在 `outputs/`，分镜和中间音轨保存在 `build/`。
 
-[哈尔滨精修完整版](#哈尔滨精修完整版)　·　[北京拟音精修版](#北京拟音精修版)　·　[重庆过江竖屏版](#重庆过江竖屏版)　·　[重庆过江精修版](#重庆过江精修版)　·　[苏州行舟入画版](#苏州行舟入画版)　·　[千岛湖月夜精修版](#千岛湖月夜精修版)　·　[最忆是杭州](#最忆是杭州双配乐版)　·　[北京](#北京飞行精修版)　·　[千岛湖水滴拟音版](#千岛湖水滴拟音版)　·　[千岛湖清音版](#千岛湖清音版)　·　[杭州](#杭州精修版)
+[成都黄鹂相寻手部精修版](#成都黄鹂相寻手部精修版)　·　[南京燕子归书完整版](#南京燕子归书完整版)　·　[哈尔滨精修完整版](#哈尔滨精修完整版)　·　[北京拟音精修版](#北京拟音精修版)　·　[重庆过江竖屏版](#重庆过江竖屏版)　·　[重庆过江精修版](#重庆过江精修版)　·　[苏州行舟入画版](#苏州行舟入画版)　·　[千岛湖月夜精修版](#千岛湖月夜精修版)　·　[最忆是杭州](#最忆是杭州双配乐版)　·　[北京](#北京飞行精修版)　·　[千岛湖水滴拟音版](#千岛湖水滴拟音版)　·　[千岛湖清音版](#千岛湖清音版)　·　[杭州](#杭州精修版)
 
 在 macOS Apple Silicon、Python 3.12、Clang 和 FFmpeg 9.0.2 上验证。需要 C++17 编译器、Make、FFmpeg 和 ffprobe，FFmpeg 需包含 `libx264`、`libx264rgb` 与 AAC 编码器。建议留出至少 4 GB 可用空间。已有源码时，从仓库根目录创建虚拟环境即可。
 
@@ -738,6 +791,16 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
+
+### 成都黄鹂相寻手部精修版
+
+~~~sh
+make chengdu-check    # 字形、黄鹂对唱、38 条动作轨迹、川剧变脸遮挡和剧照
+make chengdu-sound    # 合成 131 处拟音，提供本地原曲时也生成配乐和混音
+make chengdu          # 从头渲染并验证 1080p48 与 720p48 两版
+~~~
+
+默认离线生成独立拟音版。要复现发行版的配乐，请将已有使用权限的《听见成都 · 留个座》A 版原曲放在 `build/chengdu/Chengdu-A.m4a`。保留静音母片时可以用 `make chengdu-mux` 只重做声音和封装。成片写入 `outputs/chengdu/`。详见[成都篇制作说明](src/chengdu/)。
 
 ### 南京燕子归书完整版
 
@@ -917,11 +980,12 @@ make verify
 
 ## 源码导览
 
-[南京燕子归书完整版](src/nanjing/)　·　[哈尔滨精修完整版](src/harbin/)　·　[北京拟音精修版](src/beijing/postcard/)　·　[苏州行舟入画版](src/suzhou/)　·　[千岛湖月夜精修版](src/lake48/)　·　[杭州四季篇](src/silkcut/)　·　[水声精修版](src/afterrain/)　·　[听见杭州与共享绘图代码](src/)　·　[千岛湖水下狮城篇](src/qiandao/)　·　[北京](src/beijing/)　·　[验证脚本](tests/)
+[成都黄鹂相寻手部精修版](src/chengdu/)　·　[南京燕子归书完整版](src/nanjing/)　·　[哈尔滨精修完整版](src/harbin/)　·　[北京拟音精修版](src/beijing/postcard/)　·　[苏州行舟入画版](src/suzhou/)　·　[千岛湖月夜精修版](src/lake48/)　·　[杭州四季篇](src/silkcut/)　·　[水声精修版](src/afterrain/)　·　[听见杭州与共享绘图代码](src/)　·　[千岛湖水下狮城篇](src/qiandao/)　·　[北京](src/beijing/)　·　[验证脚本](tests/)
 
 | 想调整 | 源码入口 |
 | --- | --- |
 | 新城市的分镜、画面、音轨与交付 | [hear-city 技能说明](skills/hear-city/SKILL.md)、[脚本](skills/hear-city/scripts/) 和 [测试](skills/hear-city/tests/) |
+| 成都的握签、执扇与黄鹂相寻 | [手指与袖口](src/chengdu/grip.py) · [握签逐帧检查](src/chengdu/handcheck.py) · [黄鹂飞行](src/chengdu/birds.py) · [川剧动作](src/chengdu/performance.py) · [戏台到锦江](src/chengdu/passage.py) · [拟音](src/chengdu/sound.py) |
 | 南京的持剪、归燕与秦淮倒影 | [手指与剪刀](src/nanjing/shears.py) · [燕子飞行](src/nanjing/swift.py) · [归书落墨](src/nanjing/homeflight.py) · [秦淮河](src/nanjing/qinhuai.cpp) · [动作检查](src/nanjing/motion.py) |
 | 哈尔滨的采冰、鸽群、滑道与冰城夜景 | [采冰](src/harbin/hauling.py) · [鸽群](src/harbin/pigeons.py) · [滑道](src/harbin/ride.py) · [广场机位](src/harbin/framing_park.py) · [烟花](src/harbin/pyro.py) · [轨迹检查](src/harbin/checks.py) · [封面](src/harbin/cover.py) |
 | 重庆竖屏的跟拍、构图和封面 | [李子坝与梯坎](src/chongqing/portrait/day9.py) · [灯笼与火锅](src/chongqing/portrait/supper.py) · [索道与江岸](src/chongqing/portrait/river9.py) · [逐帧绘制](src/chongqing/portrait/portrait.py) · [封面](src/chongqing/portrait/poster.py) |
