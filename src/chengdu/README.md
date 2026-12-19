@@ -1,6 +1,6 @@
 # 听见成都 · 黄鹂相寻（手部精修版）
 
-[发行页 v1.13.0](https://github.com/wifecooky/hear-city/releases/tag/v1.13.0) · [17 镜分镜表](storyboard.md) · [剧照](../../docs/chengdu-orioles.jpg) · [握签近景](../../docs/chengdu-grip.jpg) · [Suno 提示词](sources/Suno-Styles.txt) · [取材与制作记录](sources/记录.md)
+[发行页 v1.13.0](https://github.com/wifecooky/hear-city/releases/tag/v1.13.0) · [17 镜分镜表](storyboard.md) · [剧照](../../docs/chengdu-orioles.jpg) · [视频号封面](#视频号封面) · [握签近景](../../docs/chengdu-grip.jpg) · [Suno 提示词](sources/Suno-Styles.txt) · [取材与制作记录](sources/记录.md)
 
 杜甫草堂里，两只黄鹂隔枝对唱。右边那只忽然飞走了。另一只追到宽窄巷子，错把姑娘举起的糖画当成了同伴。直到人民公园茶社散戏，久违的应答从窗外传来，把它引向锦江。
 
@@ -45,6 +45,17 @@ make chengdu-mux   # 已有静音母片时使用，首次制作可直接执行 m
 | `make chengdu-picture` | [逐镜渲染](render_shots.py) 17 段画面，拼成 `build/master.mp4`，检查帧数和戏台到锦江的转场。 |
 | `make chengdu-mux` | 复用静音母片，重做拟音、可选配乐、双分辨率封装和逐帧检查。 |
 | `make chengdu` | 完整执行以上制作过程。 |
+
+## 视频号封面
+
+[主页封面](../../docs/chengdu-channels-3x4.jpg) 让两只黄鹂停在月下的柳枝上，画舫从安顺廊桥前驶过。[分享封面](../../docs/chengdu-channels-4x3.jpg) 把第 34.45 秒姑娘举起的糖画鸟和第 74.8 秒的锦江夜景画在一起，让糖鸟和一对黄鹂同框。
+
+在仓库根目录执行 `make chengdu-cover`。[绘制脚本](cover.py) 复用[糖画与人物动作](life.py)、[黄鹂](birds.py)和[锦江夜景](night.py)，只需编译[水面模块](water.cpp)，无需正片或音轨。输出目录为 `outputs/chengdu/`。
+
+| 用途 | 尺寸 | 输出文件 |
+| --- | --- | --- |
+| 个人主页 | 1080 × 1440，3∶4 | `chengdu-channels-3x4.jpg` |
+| 分享卡片 | 1440 × 1080，4∶3 | `chengdu-channels-4x3.jpg` |
 
 ## 动作与画面
 

@@ -11,6 +11,9 @@ export PYTHONDONTWRITEBYTECODE=1
 export PYTHONPATH="$src:$tools"
 mkdir -p build/chengdu
 cd build/chengdu
+if [ "$mode" = chengdu-cover ]; then
+    exec "$py" "$src/cover.py"
+fi
 mkdir -p build audio proof
 cp "$src/film.json" film.json
 if [ "$mode" = chengdu-mux ] && [ ! -s build/master.mp4 ]; then

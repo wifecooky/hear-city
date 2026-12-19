@@ -6,7 +6,7 @@
 
 | 作品 | 时长 | 版本与入口 |
 | --- | --- | --- |
-| [听见成都 · 黄鹂相寻](#听见成都--黄鹂相寻) | 84 秒 | 手部精修版 · 竖屏 · [1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.13.0/chengdu-orioles-1080p48.mp4) · [720p48](https://github.com/wifecooky/hear-city/releases/download/v1.13.0/chengdu-orioles-720p48.mp4) · [源码](src/chengdu/) · [配乐](#成都配乐-prompt) · [拟音](#成都音效素材来源) |
+| [听见成都 · 黄鹂相寻](#听见成都--黄鹂相寻) | 84 秒 | 手部精修版 · 竖屏 · [1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.13.0/chengdu-orioles-1080p48.mp4) · [720p48](https://github.com/wifecooky/hear-city/releases/download/v1.13.0/chengdu-orioles-720p48.mp4) · [封面](#成都视频号封面) · [源码](src/chengdu/) · [配乐](#成都配乐-prompt) · [拟音](#成都音效素材来源) |
 | [听见南京 · 一城入书](#听见南京--一城入书) | 76 秒 | 燕子归书完整版 · [1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.12.0/nanjing-swallow-1080p48.mp4) · [源码](src/nanjing/) · [配乐](#南京配乐-prompt) · [拟音](#南京音效素材来源) |
 | [听见哈尔滨 · 一江冰，一座城](#听见哈尔滨--一江冰一座城) | 72 秒 | 精修完整版 · [1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.11.0/harbin-ice-1080p48.mp4) · [720p48](https://github.com/wifecooky/hear-city/releases/download/v1.11.0/harbin-ice-720p48.mp4) · [封面](#哈尔滨视频号封面) · [源码](src/harbin/) · [配乐](#哈尔滨配乐-prompt) · [拟音](#哈尔滨音效素材来源) |
 | [听见北京 · 等一声鸽哨](#听见北京--等一声鸽哨) | 80 秒 | 拟音精修版 · [18 秒试看](https://github.com/wifecooky/hear-city/releases/download/v1.10.0/beijing-postcard-foley-18s.mp4) · [1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.10.0/beijing-postcard-foley-1080p48.mp4) · [720p24](https://github.com/wifecooky/hear-city/releases/download/v1.10.0/beijing-postcard-foley-720p24.mp4) · [源码](src/beijing/postcard/) |
@@ -34,7 +34,7 @@
 
 **看手，也听鸟。** 第 32–37 秒，姑娘用拇指、食指和中指捏住细竹签。到了茶座，四指换成环握扇柄。第 59.68 秒，近处的两声短鸣响起。第 60.56 秒，留意右声道里第一次隔窗传来的应答。
 
-[握签近景](docs/chengdu-grip.jpg) · [17 镜分镜表](src/chengdu/storyboard.md) · [画面与声音源码](src/chengdu/) · [本地渲染](#成都黄鹂相寻手部精修版)
+[视频号封面](#成都视频号封面) · [握签近景](docs/chengdu-grip.jpg) · [17 镜分镜表](src/chengdu/storyboard.md) · [画面与声音源码](src/chengdu/) · [本地渲染](#成都黄鹂相寻手部精修版)
 
 ### 成都配乐 Prompt
 
@@ -279,11 +279,12 @@ Original instrumental score for an animated autumn travel film in Beijing, about
 | <a name="千岛湖视频号封面"></a>**[听见千岛湖](#听见千岛湖--月夜精修)**<br>月夜精修版<br><br>[封面源码](src/qiandao/cover.py)<br>`make lake48-cover` | [<img src="docs/qiandao-channels-3x4.jpg" width="216" alt="红帆与白鹭掠过水面，湖底露出狮城牌坊">](docs/qiandao-channels-3x4.jpg) | [<img src="docs/qiandao-channels-4x3.jpg" width="384" alt="湖面上是群岛和红帆，水下的鱼群游过石门">](docs/qiandao-channels-4x3.jpg) |
 | <a name="苏州视频号封面"></a>**[听见苏州](#听见苏州--行舟入画)**<br>行舟入画版<br><br>[封面源码](src/suzhou/cover.py)<br>`make suzhou-cover` | [<img src="docs/suzhou-channels-3x4.jpg" width="216" alt="月亮升上石桥，摇橹船和灯影映在平江河上">](docs/suzhou-channels-3x4.jpg) | [<img src="docs/suzhou-channels-4x3.jpg" width="384" alt="柳枝垂在两岸的民居前，摇橹船从桥下驶出">](docs/suzhou-channels-4x3.jpg) |
 | <a name="重庆视频号封面"></a>**[听见重庆](#听见重庆--过江精修)**<br>过江精修版<br><br>[封面源码](src/chongqing/cover.py)<br>`make chongqing-cover` | [<img src="docs/chongqing-channels-3x4.jpg" width="216" alt="红色长江索道车厢悬在江面上方，游船驶过落日的倒影">](docs/chongqing-channels-3x4.jpg) | [<img src="docs/chongqing-channels-4x3.jpg" width="384" alt="夕阳下，红色索道车厢、斜拉桥和两岸楼群在江上展开">](docs/chongqing-channels-4x3.jpg) |
+| <a name="成都视频号封面"></a>**[听见成都](#听见成都--黄鹂相寻)**<br>黄鹂相寻手部精修版<br><br>[封面源码](src/chengdu/cover.py)<br>`make chengdu-cover` | [<img src="docs/chengdu-channels-3x4.jpg" width="216" alt="月下的安顺廊桥映在锦江上，画舫驶过，两只黄鹂在柳枝上相对而立">](docs/chengdu-channels-3x4.jpg) | [<img src="docs/chengdu-channels-4x3.jpg" width="384" alt="姑娘举起一只糖画鸟，面前的两只黄鹂在灯火映照的安顺廊桥前重逢">](docs/chengdu-channels-4x3.jpg) |
 | <a name="哈尔滨视频号封面"></a>**[听见哈尔滨](#听见哈尔滨--一江冰一座城)**<br>精修完整版<br><br>[封面源码](src/harbin/cover.py)<br>`make harbin-cover` | [<img src="docs/harbin-channels-3x4.jpg" width="216" alt="女孩举起红手套，和旅伴一起望向亮灯的冰塔">](docs/harbin-channels-3x4.jpg) | [<img src="docs/harbin-channels-4x3.jpg" width="384" alt="两位旅伴面前，冰塔与雪花摩天轮映在冰面上，烟花在夜空绽放">](docs/harbin-channels-4x3.jpg) |
 
-按[本地渲染说明](#本地渲染)准备环境后，在仓库根目录运行 `make channels-covers` 即可生成表中全部十张图，无需正片或配乐。单独生成某一组时，运行作品名下的命令即可。
+按[本地渲染说明](#本地渲染)准备环境后，在仓库根目录运行 `make channels-covers` 即可生成表中全部十二张图，无需正片或配乐。单独生成某一组时，运行作品名下的命令即可。
 
-杭州和千岛湖的 JPEG 保存在 `outputs/`，苏州、重庆和哈尔滨分别保存在 `outputs/听见苏州-行舟入画/`、`outputs/听见重庆-过江精修版/` 和 `outputs/harbin/`。千岛湖月夜精修版沿用了水下狮城篇的红帆与牌坊构图。
+杭州和千岛湖的 JPEG 保存在 `outputs/`，苏州、重庆、成都和哈尔滨分别保存在 `outputs/听见苏州-行舟入画/`、`outputs/听见重庆-过江精修版/`、`outputs/chengdu/` 和 `outputs/harbin/`。千岛湖月夜精修版沿用了水下狮城篇的红帆与牌坊构图。
 
 ## 听见重庆 · 过江精修
 
@@ -795,6 +796,7 @@ python -m pip install -r requirements.txt
 ### 成都黄鹂相寻手部精修版
 
 ~~~sh
+make chengdu-cover    # 单独绘制视频号主页和分享封面
 make chengdu-check    # 字形、黄鹂对唱、38 条动作轨迹、川剧变脸遮挡和剧照
 make chengdu-sound    # 合成 131 处拟音，提供本地原曲时也生成配乐和混音
 make chengdu          # 从头渲染并验证 1080p48 与 720p48 两版
