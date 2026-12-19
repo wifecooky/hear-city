@@ -62,9 +62,10 @@ video=build/master.mp4
 for edge in 1080 720; do
     file="$name-${edge}p48.mp4"
     ff -i "$video" -i build/release.m4a -map 0:v:0 -map 1:a:0 \
-       -map_metadata -1 -c copy -movflags +faststart "build/$file"
+       -c copy -movflags +faststart "build/$file"
     "$py" "$tools/verify.py" "build/$file" --project . --tracks build/tracks48.json \
-        --report "proof/verify$edge.json" > "proof/verify$edge.log"
+        > "proof/verify$edge.json.tmp"
+    mv "proof/verify$edge.json.tmp" "proof/verify$edge.json"
     if [ "$edge" = 1080 ]; then
         "$py" "$src/handcheck.py" "build/$file"
         ff -ss 34.42 -i "build/$file" -vf crop=640:465:276:861 -frames:v 1 -q:v 1 proof/grip.jpg

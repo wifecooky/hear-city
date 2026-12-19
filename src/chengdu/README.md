@@ -28,7 +28,11 @@ cp /path/to/Suno-A.m4a build/chengdu/Chengdu-A.m4a
 make chengdu-mux   # 已有静音母片时使用，首次制作可直接执行 make chengdu
 ~~~
 
-原曲长 171.60 秒，SHA-256 为 `537bf9f518a004f8c5a6025b120b76fef2664c7d25e80c8d39ca64f0b0937b76`。[scorecut.py](scorecut.py) 剪出三段音乐，使用 [mix.balance](../../skills/hear-city/scripts/mix.py) 调整配乐和独立拟音的比例。输出为 `chengdu-orioles-1080p48.mp4` 与 `chengdu-orioles-720p48.mp4`。不同编译器和编码器版本可能改变文件校验值。
+原曲长 171.60 秒，SHA-256 为 `537bf9f518a004f8c5a6025b120b76fef2664c7d25e80c8d39ca64f0b0937b76`。[scorecut.py](scorecut.py) 剪出三段音乐，使用 [mix.balance](../../skills/hear-city/scripts/mix.py) 调整配乐和独立拟音的比例。输出为 `chengdu-orioles-1080p48.mp4` 与 `chengdu-orioles-720p48.mp4`。
+
+### 校验下载与本地导出
+
+[SHA256SUMS](https://github.com/wifecooky/hear-city/releases/download/v1.13.0/SHA256SUMS) 用于校验下载的两个发行文件。1080p 直接封装静音母片的视频流。720p 由同一母片缩小后用 6 线程、限码率的 x264 重新压制，相同环境多次导出也可能得到不同的文件校验值。两版共用同一条 AAC 音轨。可以对照 `proof/verify1080.json` 和 `proof/verify720.json` 中的帧数和音频校验值。
 
 ### 分步运行
 
