@@ -1,0 +1,298 @@
+{
+  "frames": 3456,
+  "fps": 48.0,
+  "shots": [
+    {
+      "shot": "moat",
+      "first": 0,
+      "end": 162,
+      "median_delta": 1.24,
+      "cut_light": 0
+    },
+    {
+      "shot": "sakura",
+      "first": 162,
+      "end": 300,
+      "median_delta": 0.52,
+      "cut_light": -13.5
+    },
+    {
+      "shot": "photographer",
+      "first": 300,
+      "end": 432,
+      "median_delta": 1.16,
+      "cut_light": 0.8
+    },
+    {
+      "shot": "first",
+      "first": 432,
+      "end": 648,
+      "median_delta": 0.45,
+      "cut_light": 8.7
+    },
+    {
+      "shot": "asakusa",
+      "first": 648,
+      "end": 750,
+      "median_delta": 0.99,
+      "cut_light": -11.7
+    },
+    {
+      "shot": "snack",
+      "first": 750,
+      "end": 828,
+      "median_delta": 0.68,
+      "cut_light": -43.8
+    },
+    {
+      "shot": "pagoda",
+      "first": 828,
+      "end": 900,
+      "median_delta": 1.5,
+      "cut_light": 46.2
+    },
+    {
+      "shot": "fu",
+      "first": 900,
+      "end": 990,
+      "median_delta": 0.76,
+      "cut_light": -6.4
+    },
+    {
+      "shot": "fireworks",
+      "first": 990,
+      "end": 1302,
+      "median_delta": 0.68,
+      "cut_light": -67.5
+    },
+    {
+      "shot": "second",
+      "first": 1302,
+      "end": 1500,
+      "median_delta": 1.63,
+      "cut_light": 25.9
+    },
+    {
+      "shot": "scramble",
+      "first": 1500,
+      "end": 1614,
+      "median_delta": 2.1,
+      "cut_light": 22.4
+    },
+    {
+      "shot": "ginza",
+      "first": 1614,
+      "end": 1692,
+      "median_delta": 3.62,
+      "cut_light": 8.6
+    },
+    {
+      "shot": "ginkgo",
+      "first": 1692,
+      "end": 1860,
+      "median_delta": 0.73,
+      "cut_light": 41.4
+    },
+    {
+      "shot": "table",
+      "first": 1860,
+      "end": 1950,
+      "median_delta": 0.57,
+      "cut_light": -14.1
+    },
+    {
+      "shot": "third",
+      "first": 1950,
+      "end": 2136,
+      "median_delta": 0.48,
+      "cut_light": 8.9
+    },
+    {
+      "shot": "station",
+      "first": 2136,
+      "end": 2280,
+      "median_delta": 0.81,
+      "cut_light": -32.8
+    },
+    {
+      "shot": "lights",
+      "first": 2280,
+      "end": 2532,
+      "median_delta": 0.8,
+      "cut_light": -57.7
+    },
+    {
+      "shot": "reverse",
+      "first": 2532,
+      "end": 2712,
+      "median_delta": 0.87,
+      "cut_light": -0.1
+    },
+    {
+      "shot": "album",
+      "first": 2712,
+      "end": 2964,
+      "median_delta": 0.6,
+      "cut_light": -0.3
+    },
+    {
+      "shot": "both",
+      "first": 2964,
+      "end": 3240,
+      "median_delta": 1.08,
+      "cut_light": 0.2
+    },
+    {
+      "shot": "end",
+      "first": 3240,
+      "end": 3456,
+      "median_delta": 0.84,
+      "cut_light": -0.2
+    }
+  ],
+  "review": [
+    {
+      "kind": "flash",
+      "frame": 588,
+      "at": 12.25,
+      "shot": "first",
+      "rise": 72.2,
+      "end": 594
+    },
+    {
+      "kind": "hold",
+      "frame": 615,
+      "at": 12.8125,
+      "shot": "first",
+      "end": 648
+    },
+    {
+      "kind": "jump",
+      "frame": 1206,
+      "at": 25.125,
+      "shot": "fireworks",
+      "delta": 4.16,
+      "tile": 89.69
+    },
+    {
+      "kind": "jump",
+      "frame": 1404,
+      "at": 29.25,
+      "shot": "second",
+      "delta": 6.15,
+      "tile": 95.38
+    },
+    {
+      "kind": "flash",
+      "frame": 1434,
+      "at": 29.875,
+      "shot": "second",
+      "rise": 107.1,
+      "end": 1439
+    },
+    {
+      "kind": "jump",
+      "frame": 1440,
+      "at": 30.0,
+      "shot": "second",
+      "delta": 22.6,
+      "tile": 36.02
+    },
+    {
+      "kind": "jump",
+      "frame": 1441,
+      "at": 30.0208,
+      "shot": "second",
+      "delta": 18.59,
+      "tile": 29.33
+    },
+    {
+      "kind": "jump",
+      "frame": 1442,
+      "at": 30.0417,
+      "shot": "second",
+      "delta": 14.32,
+      "tile": 23.31
+    },
+    {
+      "kind": "hold",
+      "frame": 1461,
+      "at": 30.4375,
+      "shot": "second",
+      "end": 1500
+    },
+    {
+      "kind": "flash",
+      "frame": 2070,
+      "at": 43.125,
+      "shot": "third",
+      "rise": 56.8,
+      "end": 2077
+    },
+    {
+      "kind": "hold",
+      "frame": 2097,
+      "at": 43.6875,
+      "shot": "third",
+      "end": 2136
+    },
+    {
+      "kind": "flash",
+      "frame": 3168,
+      "at": 66.0,
+      "shot": "both",
+      "rise": 86.4,
+      "end": 3174
+    },
+    {
+      "kind": "jump",
+      "frame": 3175,
+      "at": 66.1458,
+      "shot": "both",
+      "delta": 15.75,
+      "tile": 28.3
+    },
+    {
+      "kind": "jump",
+      "frame": 3182,
+      "at": 66.2917,
+      "shot": "both",
+      "delta": 14.48,
+      "tile": 38.4
+    },
+    {
+      "kind": "jump",
+      "frame": 3183,
+      "at": 66.3125,
+      "shot": "both",
+      "delta": 14.75,
+      "tile": 35.33
+    },
+    {
+      "kind": "jump",
+      "frame": 3184,
+      "at": 66.3333,
+      "shot": "both",
+      "delta": 14.73,
+      "tile": 34.51
+    },
+    {
+      "kind": "jump",
+      "frame": 3185,
+      "at": 66.3542,
+      "shot": "both",
+      "delta": 14.38,
+      "tile": 31.5
+    },
+    {
+      "kind": "hold",
+      "frame": 3196,
+      "at": 66.5833,
+      "shot": "both",
+      "end": 3240
+    }
+  ],
+  "video": "听见东京-四季漫游-题字精修版-1080p48.mp4",
+  "status": "review",
+  "review_count": 18
+}

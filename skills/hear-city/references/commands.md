@@ -1,5 +1,7 @@
 # 执行手册
 
+[五项审片与复现命令](audits.md)列出各阶段输入、阈值与报告含义。用[东京篇](../examples/tokyo/README.md)试跑多语种题字、风铃前景、花火音效和双封面。原有分镜确认命令不变。
+
 ## 环境与示例
 
 只写分镜和生成配乐 Prompt 用 Python 标准库即可。渲染与混音需要 Python 3.12、NumPy、skia-python、FFmpeg 和 ffprobe（含 libx264、AAC、loudnorm）。下面以用户级安装为例。直接从 hear-city 仓库根目录运行时，把第一行改成 `K="$PWD/skills/hear-city"`。

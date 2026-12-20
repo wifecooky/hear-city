@@ -1,0 +1,83 @@
+{
+  "快门": {
+    "tolerance": 0.02083,
+    "targets": [
+      {
+        "action": 12.25,
+        "lead": 0.116
+      },
+      {
+        "action": 29.875,
+        "lead": 0.115
+      },
+      {
+        "action": 43.125,
+        "lead": 0.116
+      },
+      {
+        "action": 66.0,
+        "lead": 0.115
+      }
+    ]
+  },
+  "花火": {
+    "tolerance": 0.02083,
+    "targets": [
+      {
+        "action": 21.745,
+        "pan": -0.203,
+        "delay": 0.315
+      },
+      {
+        "action": 22.935,
+        "pan": 0.081,
+        "delay": 0.341
+      },
+      {
+        "action": 24.065,
+        "pan": -0.366,
+        "delay": 0.367
+      },
+      {
+        "action": 25.115,
+        "pan": -0.066,
+        "delay": 0.315
+      },
+      {
+        "action": 25.815,
+        "pan": 0.38,
+        "delay": 0.341
+      },
+      {
+        "action": 26.74,
+        "pan": -0.323,
+        "delay": 0.367
+      },
+      {
+        "action": 27.8,
+        "pan": 0.328,
+        "delay": 0.315
+      },
+      {
+        "action": 29.24,
+        "pan": -0.314,
+        "delay": 0.341
+      }
+    ]
+  },
+  "定时自拍": {
+    "repeat_ok": true,
+    "tolerance": 0.02083,
+    "targets": [
+      {
+        "action": 63
+      },
+      {
+        "action": 64
+      },
+      {
+        "action": 65
+      }
+    ]
+  }
+}

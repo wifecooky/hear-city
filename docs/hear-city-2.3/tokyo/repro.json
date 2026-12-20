@@ -1,0 +1,24 @@
+{
+  "review": [],
+  "readmes": {
+    "README.md": 459,
+    "src/tokyo/README.md": 46
+  },
+  "sources": {
+    "src/tokyo/sources/foley.json": 11
+  },
+  "rebuilt": {
+    "outputs/tokyo/tokyo-channels-3x4.jpg": "97d36ed63adb28888703bfbc2761f9c876e2bb7ca1ba769cfe6a5be2109fbf78",
+    "outputs/tokyo/tokyo-channels-4x3.jpg": "dec7b0fe2d81f3eb8f06741cda1f03b876cce8de3c27976e6c680c7e23f8be33"
+  },
+  "downloads": {
+    "tokyo-four-seasons-1080p48.mp4": "79677dab0fffc608cfae4db0f32181bb0d2ed1cdc135ae9eec7c77de932d9f26",
+    "tokyo-four-seasons-720p48.mp4": "7348212d6c4abbbbeef5e7e70702f0e54d4bd30849f934488c0714ff9bc180bf"
+  },
+  "commit": "5a3bcd93b7c4d1e059f33ec9e482c46973ac7ff0",
+  "required": [
+    "assets/fonts/Yuji-OFL.txt"
+  ],
+  "status": "ok",
+  "review_count": 0
+}

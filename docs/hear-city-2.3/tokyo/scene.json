@@ -1,0 +1,212 @@
+{
+  "review": [],
+  "tracks": [
+    {
+      "name": "枝叶到晴空塔",
+      "kind": "clearance",
+      "frame": 979,
+      "value": 40.6,
+      "limit": 10,
+      "count": 90
+    },
+    {
+      "name": "枝叶到风铃",
+      "kind": "clearance",
+      "frame": 900,
+      "value": 20,
+      "limit": 10,
+      "count": 90
+    },
+    {
+      "name": "塔顶到檐口",
+      "kind": "clearance",
+      "frame": 926,
+      "value": 34,
+      "limit": 10,
+      "count": 90
+    },
+    {
+      "name": "两侧枝叶最大悬空区域",
+      "kind": "detached",
+      "frame": 909,
+      "value": 1,
+      "limit": 9,
+      "count": 90
+    }
+  ],
+  "sign_frames": 0,
+  "poses": 0,
+  "shots": [
+    {
+      "shot": "moat",
+      "first": 0,
+      "seconds": 3.375,
+      "season": "春",
+      "place": "千鸟渊",
+      "highlight": false
+    },
+    {
+      "shot": "sakura",
+      "first": 162,
+      "seconds": 2.875,
+      "season": "春",
+      "place": "目黑川",
+      "highlight": false
+    },
+    {
+      "shot": "photographer",
+      "first": 300,
+      "seconds": 2.75,
+      "season": null,
+      "place": null,
+      "highlight": false
+    },
+    {
+      "shot": "first",
+      "first": 432,
+      "seconds": 4.5,
+      "season": null,
+      "place": null,
+      "highlight": false
+    },
+    {
+      "shot": "asakusa",
+      "first": 648,
+      "seconds": 2.125,
+      "season": "夏",
+      "place": "雷门",
+      "highlight": false
+    },
+    {
+      "shot": "snack",
+      "first": 750,
+      "seconds": 1.625,
+      "season": "夏",
+      "place": "仲见世",
+      "highlight": false
+    },
+    {
+      "shot": "pagoda",
+      "first": 828,
+      "seconds": 1.5,
+      "season": "夏",
+      "place": "浅草寺",
+      "highlight": false
+    },
+    {
+      "shot": "fu",
+      "first": 900,
+      "seconds": 1.875,
+      "season": "夏",
+      "place": "浅草街巷",
+      "highlight": false
+    },
+    {
+      "shot": "fireworks",
+      "first": 990,
+      "seconds": 6.5,
+      "season": "夏",
+      "place": "隅田川",
+      "highlight": true
+    },
+    {
+      "shot": "second",
+      "first": 1302,
+      "seconds": 4.125,
+      "season": null,
+      "place": null,
+      "highlight": false
+    },
+    {
+      "shot": "scramble",
+      "first": 1500,
+      "seconds": 2.375,
+      "season": "秋",
+      "place": "涩谷十字路口",
+      "highlight": false
+    },
+    {
+      "shot": "ginza",
+      "first": 1614,
+      "seconds": 1.625,
+      "season": "秋",
+      "place": "银座线涩谷站",
+      "highlight": false
+    },
+    {
+      "shot": "ginkgo",
+      "first": 1692,
+      "seconds": 3.5,
+      "season": "秋",
+      "place": "神宫外苑银杏大道",
+      "highlight": false
+    },
+    {
+      "shot": "table",
+      "first": 1860,
+      "seconds": 1.875,
+      "season": null,
+      "place": null,
+      "highlight": false
+    },
+    {
+      "shot": "third",
+      "first": 1950,
+      "seconds": 3.875,
+      "season": null,
+      "place": null,
+      "highlight": false
+    },
+    {
+      "shot": "station",
+      "first": 2136,
+      "seconds": 3.0,
+      "season": "冬",
+      "place": "东京站丸之内站前广场",
+      "highlight": false
+    },
+    {
+      "shot": "lights",
+      "first": 2280,
+      "seconds": 5.25,
+      "season": "冬",
+      "place": "六本木榉树坂",
+      "highlight": false
+    },
+    {
+      "shot": "reverse",
+      "first": 2532,
+      "seconds": 3.75,
+      "season": null,
+      "place": null,
+      "highlight": false
+    },
+    {
+      "shot": "album",
+      "first": 2712,
+      "seconds": 5.25,
+      "season": null,
+      "place": null,
+      "highlight": false
+    },
+    {
+      "shot": "both",
+      "first": 2964,
+      "seconds": 5.75,
+      "season": null,
+      "place": null,
+      "highlight": false
+    },
+    {
+      "shot": "end",
+      "first": 3240,
+      "seconds": 4.5,
+      "season": null,
+      "place": null,
+      "highlight": false
+    }
+  ],
+  "frames": 3456,
+  "status": "ok",
+  "review_count": 0
+}

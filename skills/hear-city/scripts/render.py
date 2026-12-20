@@ -78,6 +78,8 @@ def covers(folder, plan, art, fonts):
         rect(0, 0, w, h, "f8f5ed")
         art["cover"](plan, w, h)
         surf.getCanvas().flush()
+        if buf[:, :, 3].min() != 255:
+            raise ValueError(f"{name} 封面有透明像素，请补全底色再编码")
         file = folder / f"{name}.jpg"
         image = sk.Image.fromarray(buf, colorType=sk.ColorType.kRGBA_8888_ColorType)
         image.save(str(file), sk.EncodedImageFormat.kJPEG, 95)

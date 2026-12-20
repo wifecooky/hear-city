@@ -60,6 +60,18 @@ def payload(root):
         "scripts/visitor.py",
         "scripts/review.py",
         "scripts/release.py",
+        "scripts/audit_common.py",
+        "scripts/typography.py",
+        "scripts/scene_check.py",
+        "scripts/frame_audit.py",
+        "scripts/audio_audit.py",
+        "scripts/reproduce.py",
+        "references/audits.md",
+        "examples/tokyo/README.md",
+        "examples/tokyo/typography.json",
+        "examples/tokyo/lantern.py",
+        "examples/tokyo/scene.json",
+        "examples/tokyo/sync.json",
         "examples/film.json",
         "examples/harbin/film.json",
         "examples/porcelain.wav",
@@ -143,6 +155,18 @@ def examples(root):
         for name in ("游客视角.md", "文旅自审.md"):
             if (p / "build" / name).read_bytes() != (src / name).read_bytes():
                 raise ValueError(f"哈尔滨示例无法复现 {name}")
+        subprocess.run(
+            [
+                sys.executable,
+                "-B",
+                "-S",
+                root / "scripts/scene_check.py",
+                root / "examples/tokyo/scene.json",
+                "--strict",
+            ],
+            check=True,
+            stdout=subprocess.DEVNULL,
+        )
         example = Path(folder) / "porcelain"
         run("init", example, "--example")
         run("plan", example)
@@ -191,7 +215,9 @@ def verify(folder, files):
             # Only local, byte-for-byte matched package contents reach the example runner.
             z.extractall(d)
             examples(Path(d) / "hear-city")
-    print(f"{archive.name} 校验通过，已复现哈尔滨自审表和景德镇双画幅策划。")
+    print(
+        f"{archive.name} 校验通过，已复现哈尔滨自审表和景德镇双画幅策划，复核了东京场景采样。"
+    )
 
 
 def build(folder, files):

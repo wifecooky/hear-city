@@ -1,0 +1,174 @@
+{
+  "frames": 3456,
+  "fps": 48.0,
+  "shots": [
+    {
+      "shot": "moat",
+      "first": 0,
+      "end": 162,
+      "median_delta": 1.27,
+      "cut_light": 0
+    },
+    {
+      "shot": "sakura",
+      "first": 162,
+      "end": 300,
+      "median_delta": 0.52,
+      "cut_light": -14.1
+    },
+    {
+      "shot": "photographer",
+      "first": 300,
+      "end": 432,
+      "median_delta": 1.16,
+      "cut_light": 0.7
+    },
+    {
+      "shot": "first",
+      "first": 432,
+      "end": 648,
+      "median_delta": 0.48,
+      "cut_light": 8.6
+    },
+    {
+      "shot": "asakusa",
+      "first": 648,
+      "end": 750,
+      "median_delta": 0.99,
+      "cut_light": -11.4
+    },
+    {
+      "shot": "snack",
+      "first": 750,
+      "end": 828,
+      "median_delta": 0.68,
+      "cut_light": -43.8
+    },
+    {
+      "shot": "pagoda",
+      "first": 828,
+      "end": 900,
+      "median_delta": 1.5,
+      "cut_light": 46.2
+    },
+    {
+      "shot": "fu",
+      "first": 900,
+      "end": 990,
+      "median_delta": 1.17,
+      "cut_light": -6.6
+    },
+    {
+      "shot": "fireworks",
+      "first": 990,
+      "end": 1302,
+      "median_delta": 0.68,
+      "cut_light": -12.6
+    },
+    {
+      "shot": "second",
+      "first": 1302,
+      "end": 1500,
+      "median_delta": 1.67,
+      "cut_light": 25.8
+    },
+    {
+      "shot": "scramble",
+      "first": 1500,
+      "end": 1614,
+      "median_delta": 2.74,
+      "cut_light": 20.7
+    },
+    {
+      "shot": "ginza",
+      "first": 1614,
+      "end": 1692,
+      "median_delta": 3.6,
+      "cut_light": 0.4
+    },
+    {
+      "shot": "ginkgo",
+      "first": 1692,
+      "end": 1860,
+      "median_delta": 0.73,
+      "cut_light": 45.6
+    },
+    {
+      "shot": "table",
+      "first": 1860,
+      "end": 1950,
+      "median_delta": 0.57,
+      "cut_light": -14.1
+    },
+    {
+      "shot": "third",
+      "first": 1950,
+      "end": 2136,
+      "median_delta": 0.63,
+      "cut_light": 8.9
+    },
+    {
+      "shot": "station",
+      "first": 2136,
+      "end": 2280,
+      "median_delta": 0.81,
+      "cut_light": -32.5
+    },
+    {
+      "shot": "lights",
+      "first": 2280,
+      "end": 2532,
+      "median_delta": 0.8,
+      "cut_light": -57.7
+    },
+    {
+      "shot": "reverse",
+      "first": 2532,
+      "end": 2712,
+      "median_delta": 0.87,
+      "cut_light": -0.1
+    },
+    {
+      "shot": "album",
+      "first": 2712,
+      "end": 2964,
+      "median_delta": 0.59,
+      "cut_light": -0.3
+    },
+    {
+      "shot": "both",
+      "first": 2964,
+      "end": 3240,
+      "median_delta": 1.29,
+      "cut_light": 0.3
+    },
+    {
+      "shot": "end",
+      "first": 3240,
+      "end": 3456,
+      "median_delta": 0.84,
+      "cut_light": -0.3
+    }
+  ],
+  "review": [
+    {
+      "kind": "jump",
+      "frame": 1206,
+      "at": 25.125,
+      "shot": "fireworks",
+      "delta": 4.16,
+      "tile": 89.69
+    },
+    {
+      "kind": "jump",
+      "frame": 1404,
+      "at": 29.25,
+      "shot": "second",
+      "delta": 6.16,
+      "tile": 95.5
+    }
+  ],
+  "video": "听见东京-四季漫游-终审精修版-1080p48.mp4",
+  "status": "review",
+  "review_count": 2
+}

@@ -6,9 +6,10 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import shutil
+import subprocess as sp
 from zoneinfo import ZoneInfo
 
-from media import guard, local, stage, streams
+from media import FF, guard, local, stage, streams
 from verify import inspect
 
 
@@ -41,6 +42,34 @@ def cover(path, expected):
         raise ValueError(f"{path} 需为 JPEG 封面")
     if (data[0]["width"], data[0]["height"]) != expected:
         raise ValueError(f"{path} 应为 {expected[0]} × {expected[1]}，请按目标构图重排")
+
+
+def proof(profile, share, dest):
+    """One-sixth scale for visual inspection. Never include it in upload checksums."""
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    graph = (
+        "[0:v]scale=180:240:flags=lanczos,pad=204:264:12:12:color=0x181818[a];"
+        "[1:v]scale=240:180:flags=lanczos,pad=264:264:12:42:color=0x181818[b];"
+        "[a][b]hstack"
+    )
+    sp.run(
+        [
+            *FF,
+            "-n",
+            "-i",
+            local(profile),
+            "-i",
+            local(share),
+            "-filter_complex",
+            graph,
+            "-frames:v",
+            "1",
+            "-update",
+            "1",
+            dest,
+        ],
+        check=True,
+    )
 
 
 def digest(path):
@@ -86,6 +115,7 @@ def make(a):
             if digest(src) != checksum:
                 raise ValueError(f"复制校验失败 {src}")
             checks.append(checksum + "  " + name + "\n")
+        proof(a.profile, a.share, dest / "复核" / "双封面缩略图.png")
         notes = (
             "；".join(report["review"])
             or "无自动检查提示，仍需人工复听首尾与关键动作。"
@@ -103,6 +133,7 @@ def make(a):
 {schedule}
 
 两个时区若均列出，表示同一时刻，只发一次。核对后台时区，不提前、改期或改成立即发布。
+先看 复核/双封面缩略图.png，核对小图上的地标、主体和题字，放大检查边沿残留和露底。缩略图仅供审看。
 个人主页用 02，分享卡片用 03。{"04 是独立竖屏海报。" if poster else ""}检查题字和主角是否完整。
 
 ## 提交前后

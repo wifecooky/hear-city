@@ -6,15 +6,15 @@
 
 ```sh
 S="$PWD/skills/hear-city/scripts"
-OUT="$PWD/outputs/hear-city-v2.2.1"
+OUT="$PWD/outputs/hear-city-v2.3.0"
 python3.12 "$S/release.py" build --repo "$PWD" --out "$OUT"
 python3.12 "$S/release.py" check --repo "$PWD" --out "$OUT"
 ```
 
-- `build` 从 `SKILL.md` 读取版本号，按允许的文件类型生成 `hear-city-v2.2.1.zip` 和 `SHA256SUMS`。压缩包内只有一个 `hear-city/` 目录。已有目录不会被覆盖。`check` 只核验已有包。
+- `build` 从 `SKILL.md` 读取版本号，按允许的文件类型生成 `hear-city-v2.3.0.zip` 和 `SHA256SUMS`。压缩包内只有一个 `hear-city/` 目录。已有目录不会被覆盖。`check` 只核验已有包。
 - 两个命令逐文件比对脚本所在的 Skill 目录、`~/.agents/skills/hear-city` 和仓库的 `skills/hear-city`。安装位置不同可传 `--installed`。遇到版本差异，先核对并合并改动。
 - 脚本过滤缓存和临时输出，拒绝待打包的符号链接，检测常见私人路径和凭证。发布前还要人工复核文件清单、示例使用权与敏感信息。
-- 本地检查包括仓库首页和 Skill 文档中的相对链接、图片和标题锚点。核验 ZIP 的 SHA-256、清单和每个文件后，从压缩包临时解压，复现[哈尔滨的两份表](commands.md#哈尔滨自审示例)与景德镇横竖两版的 3,120 帧时间线。完整测试另在装好依赖的 Skill 目录运行 `python3.12 -m unittest discover -s tests -v`。
+- 本地检查包括仓库首页和 Skill 文档中的相对链接、图片和标题锚点。核验 ZIP 的 SHA-256、清单和每个文件后，从压缩包临时解压，复现[哈尔滨的两份表](commands.md#哈尔滨自审示例)与景德镇横竖两版的 3,120 帧时间线，并复核[东京风铃镜头的 90 帧采样](../examples/tokyo/README.md)。完整测试另在装好依赖的 Skill 目录运行 `python3.12 -m unittest discover -s tests -v`。
 
 ## 发布后核验
 

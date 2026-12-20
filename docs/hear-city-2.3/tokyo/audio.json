@@ -1,0 +1,203 @@
+{
+  "events": 106,
+  "sync": [
+    {
+      "name": "快门",
+      "at": 12.25,
+      "offset_ms": 0.0,
+      "pan": 0,
+      "fx_dbfs": -39.8,
+      "fx_minus_music_db": -17.5
+    },
+    {
+      "name": "快门",
+      "at": 29.875,
+      "offset_ms": 0.0,
+      "pan": 0,
+      "fx_dbfs": -38.5,
+      "fx_minus_music_db": -15.7
+    },
+    {
+      "name": "快门",
+      "at": 43.125,
+      "offset_ms": 0.0,
+      "pan": 0,
+      "fx_dbfs": -40.1,
+      "fx_minus_music_db": -19.1
+    },
+    {
+      "name": "快门",
+      "at": 66.0,
+      "offset_ms": 0.0,
+      "pan": 0,
+      "fx_dbfs": -37.7,
+      "fx_minus_music_db": -19.2
+    },
+    {
+      "name": "花火",
+      "at": 22.06,
+      "offset_ms": -0.0,
+      "pan": -0.2,
+      "fx_dbfs": -26.0,
+      "fx_minus_music_db": -4.4
+    },
+    {
+      "name": "花火",
+      "at": 23.276,
+      "offset_ms": 0.0,
+      "pan": 0.08,
+      "fx_dbfs": -33.2,
+      "fx_minus_music_db": -11.3
+    },
+    {
+      "name": "花火",
+      "at": 24.432,
+      "offset_ms": -0.0,
+      "pan": -0.37,
+      "fx_dbfs": -30.6,
+      "fx_minus_music_db": -4.3
+    },
+    {
+      "name": "花火",
+      "at": 25.43,
+      "offset_ms": 0.0,
+      "pan": -0.07,
+      "fx_dbfs": -26.4,
+      "fx_minus_music_db": -3.8
+    },
+    {
+      "name": "花火",
+      "at": 26.156,
+      "offset_ms": -0.0,
+      "pan": 0.38,
+      "fx_dbfs": -32.8,
+      "fx_minus_music_db": -12.6
+    },
+    {
+      "name": "花火",
+      "at": 27.107,
+      "offset_ms": 0.0,
+      "pan": -0.32,
+      "fx_dbfs": -30.8,
+      "fx_minus_music_db": -12.9
+    },
+    {
+      "name": "花火",
+      "at": 28.115,
+      "offset_ms": -0.0,
+      "pan": 0.33,
+      "fx_dbfs": -33.5,
+      "fx_minus_music_db": -13.1
+    },
+    {
+      "name": "花火",
+      "at": 29.581,
+      "offset_ms": 0.0,
+      "pan": -0.31,
+      "fx_dbfs": -34.9,
+      "fx_minus_music_db": -13.0
+    },
+    {
+      "name": "定时自拍",
+      "at": 63,
+      "offset_ms": 0,
+      "pan": 0,
+      "fx_dbfs": -27.8,
+      "fx_minus_music_db": -11.7
+    },
+    {
+      "name": "定时自拍",
+      "at": 64,
+      "offset_ms": 0,
+      "pan": 0,
+      "fx_dbfs": -27.8,
+      "fx_minus_music_db": -5.9
+    },
+    {
+      "name": "定时自拍",
+      "at": 65,
+      "offset_ms": 0,
+      "pan": 0,
+      "fx_dbfs": -27.9,
+      "fx_minus_music_db": -3.5
+    }
+  ],
+  "stems": "120ms_rms",
+  "music_gain_db": 0.9,
+  "review": [
+    {
+      "kind": "listen",
+      "name": "快门",
+      "at": 12.25,
+      "offset_ms": 0.0,
+      "pan": 0,
+      "fx_dbfs": -39.8,
+      "fx_minus_music_db": -17.5
+    },
+    {
+      "kind": "listen",
+      "name": "快门",
+      "at": 29.875,
+      "offset_ms": 0.0,
+      "pan": 0,
+      "fx_dbfs": -38.5,
+      "fx_minus_music_db": -15.7
+    },
+    {
+      "kind": "listen",
+      "name": "快门",
+      "at": 43.125,
+      "offset_ms": 0.0,
+      "pan": 0,
+      "fx_dbfs": -40.1,
+      "fx_minus_music_db": -19.1
+    },
+    {
+      "kind": "listen",
+      "name": "快门",
+      "at": 66.0,
+      "offset_ms": 0.0,
+      "pan": 0,
+      "fx_dbfs": -37.7,
+      "fx_minus_music_db": -19.2
+    },
+    {
+      "kind": "listen",
+      "name": "花火",
+      "at": 26.156,
+      "offset_ms": -0.0,
+      "pan": 0.38,
+      "fx_dbfs": -32.8,
+      "fx_minus_music_db": -12.6
+    },
+    {
+      "kind": "listen",
+      "name": "花火",
+      "at": 27.107,
+      "offset_ms": 0.0,
+      "pan": -0.32,
+      "fx_dbfs": -30.8,
+      "fx_minus_music_db": -12.9
+    },
+    {
+      "kind": "listen",
+      "name": "花火",
+      "at": 28.115,
+      "offset_ms": -0.0,
+      "pan": 0.33,
+      "fx_dbfs": -33.5,
+      "fx_minus_music_db": -13.1
+    },
+    {
+      "kind": "listen",
+      "name": "花火",
+      "at": 29.581,
+      "offset_ms": 0.0,
+      "pan": -0.31,
+      "fx_dbfs": -34.9,
+      "fx_minus_music_db": -13.0
+    }
+  ],
+  "status": "review",
+  "review_count": 8
+}

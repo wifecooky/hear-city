@@ -2,7 +2,7 @@
 
 杭州的[一滴水](assets/drop.wav)、千岛湖的浪花、北京的[一声鸽哨](docs/beijing-whistle.wav)、苏州平江河上的木橹、重庆二十二层的一声到站铃、成都草堂里的一问一答、哈尔滨松花江上的两声凿冰、南京渡轮上的一声汽笛、东京四季里的四次快门。每部动画从一种声音出发。这里收录成片、逐帧绘图源码、拟音、配乐提示词和视频号封面。
 
-**制作下一座城市**　[下载 Skill v2.2.1](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.2.1/hear-city-v2.2.1.zip)　·　[使用方法](#hear-city-使用方法)　·　[哈尔滨文旅自审](#用哈尔滨篇练习文旅自审)　·　[成都与苏州动作验证](#成都与苏州动作验证)　·　[手机竖屏](#制作手机竖屏版)　·　[全部脚本](skills/hear-city/scripts/)
+**制作下一座城市**　[下载 Skill v2.3.0](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.3.0/hear-city-v2.3.0.zip)　·　[使用方法](#hear-city-使用方法)　·　[东京审片示例](#用东京篇练习审片)　·　[哈尔滨文旅自审](#用哈尔滨篇练习文旅自审)　·　[成都与苏州动作验证](#成都与苏州动作验证)　·　[手机竖屏](#制作手机竖屏版)　·　[全部脚本](skills/hear-city/scripts/)
 
 | 作品 | 时长 | 版本与入口 |
 | --- | --- | --- |
@@ -33,7 +33,7 @@
 
 冬夜的六本木，朋友把红手机递过来。原来这三个季节里，举着相机的她也一直在朋友的镜头里。**第四张，终于是合照。**
 
-[视频号封面](#东京视频号封面) · [21 镜分镜表](src/tokyo/storyboard.md) · [绘图与声音源码](src/tokyo/) · [本地渲染](#东京四季漫游终审精修版) · [音画同步检查](src/tokyo/proof/geometry48.json)
+[视频号封面](#东京视频号封面) · [21 镜分镜表](src/tokyo/storyboard.md) · [绘图与声音源码](src/tokyo/) · [本地渲染](#东京四季漫游终审精修版) · [音画同步检查](src/tokyo/proof/geometry48.json) · [用东京篇练习审片](#用东京篇练习审片)
 
 ### 东京配乐 Prompt
 
@@ -596,7 +596,9 @@ Instrumental only, original 72-second acoustic score for a joyful four-season jo
 
 ## hear-city 使用方法
 
-[hear-city v2.2.1](https://github.com/wifecooky/hear-city/releases/tag/hear-city-v2.2.1) 用一段旅行故事拍城市文旅宣传片。排镜头前，先从[游客视角](skills/hear-city/examples/harbin/游客视角.md)选题。什么值得专程来？什么只有这里能体验？哪一幕让人动心？初次来的人能看懂吗？再用一种当地声音引着人物出发。
+[hear-city v2.3.0](https://github.com/wifecooky/hear-city/releases/tag/hear-city-v2.3.0) 新增[五项检查与东京实测](#用东京篇练习审片)，从编排旅行节奏一直用到交付源码。支持跨季节、多次到访的故事，也可以只复查一段现有影片。
+
+排镜头前，先从[游客视角](skills/hear-city/examples/harbin/游客视角.md)选题。什么值得专程来？什么只有这里能体验？哪一幕让人动心？初次来的人能看懂吗？再用一种当地声音引着人物出发。
 
 | 制作阶段 | 新版怎么用 | 以《听见哈尔滨》为例 |
 | --- | --- | --- |
@@ -610,7 +612,7 @@ Instrumental only, original 72-second acoustic score for a joyful four-season jo
 
 ### 在 Codex 中使用
 
-1. 下载 [hear-city-v2.2.1.zip](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.2.1/hear-city-v2.2.1.zip)（[SHA-256 校验表](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.2.1/SHA256SUMS)），解压后将 `hear-city` 文件夹放入 `~/.agents/skills/`。也可直接复制仓库的 [skills/hear-city](skills/hear-city/) 目录。两种方式都包含脚本、哈尔滨策划文件和两份示例。
+1. 下载 [hear-city-v2.3.0.zip](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.3.0/hear-city-v2.3.0.zip)（[SHA-256 校验表](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.3.0/SHA256SUMS)），解压后将 `hear-city` 文件夹放入 `~/.agents/skills/`。也可直接复制仓库的 [skills/hear-city](skills/hear-city/) 目录。两种方式都包含全部脚本、哈尔滨策划示例、东京验证输入和灯笼采样脚本。东京影片、绘图源码、字体和声音日志的获取方式见[东京审片示例](#用东京篇练习审片)。
 2. 确认入口是 `~/.agents/skills/hear-city/SKILL.md`，按[执行手册](skills/hear-city/references/commands.md#环境与示例)准备 Python 3.12、FFmpeg、ffprobe 和绘图依赖。在新会话中调用 `$hear-city`。默认横屏，手机竖屏加 `--portrait`。
 
 可以直接把这段话发给 Codex。选题四问和文旅自审由助手完成。
@@ -625,13 +627,61 @@ Instrumental only, original 72-second acoustic score for a joyful four-season jo
 | 镜头能否接上 | “第 18 秒切得急，让她先抬头，再切到树梢。” |
 | 动作是否自然 | “黄鹂先落稳，再把翅膀收起来。” |
 
-有修改意见就先改分镜，再看完整新版。三项都满意，回复 **“这版 OK，可以精渲”** 即可。助手会记录本版确认，随后制作精修样帧、母片和混音。横竖屏分别确认。只调整已确认画面的配乐、拟音，或单独做封面、验片时，无需重新确认分镜。
+有修改意见就先改分镜，再看完整新版。三项都满意，回复 **“这版 OK，可以精渲”** 即可。助手会记录本版确认，随后按交付帧率试渲重点镜头，检查文字、动作和场景，再做全片精渲、混音与终审。横竖屏分别确认。只调整已确认画面的配乐、拟音，或单独做封面、验片时，无需重新确认分镜。
 
 只想验证一个动作时，也可以直接指定试片范围。
 
 > 用 $hear-city 把苏州的握扇动作换成成都茶馆的青绿绣袖。先看手腕特写、原速和半速，核对换向时扇柄有没有滑动。
 
 [用脚本确认分镜](#用脚本确认分镜) · [查看技能说明](skills/hear-city/SKILL.md) · [脚本目录](skills/hear-city/scripts/) · [离线打包和校验](skills/hear-city/references/release.md)
+
+### 用东京篇练习审片
+
+[东京验证示例](skills/hear-city/examples/tokyo/README.md) · [实测报告与连续帧](docs/hear-city-2.3/tokyo/README.md) · [五项检查的输入格式](skills/hear-city/references/audits.md) · [对照终审片](#听见东京--四季漫游)
+
+**前三次快门拍朋友，第四次两个人终于同框。** 同一台相机把四次旅行连起来。剪辑时，银座线换乘只用 1.625 秒，隅田川花火远景留了 6.5 秒，再切到朋友被照亮的脸。做其他城市时，可以先挑一个最想亲历的瞬间，把时间留给人物的期待、参与和反应。
+
+想复查已有作品，可以把视频或工程交给 Codex，直接指定检查范围。
+
+> 用 $hear-city 复查《听见东京》的终审片和源码。看“小舟町”有没有跟着灯笼走，树叶是否挡住晴空塔，四次快门和花火的声音是否对得上。给我看可疑时间点和前后帧，说明哪些是刻意保留的效果。
+
+| 什么时候用 | 脚本 | 东京篇的例子 |
+| --- | --- | --- |
+| 编排与试渲 | [scene_check.py](skills/hear-city/scripts/scene_check.py) | 排出 21 镜时长，用 90 帧蒙版记录复核枝叶和地标的间距。另可传入角色、关节和店招采样。 |
+| 地名和建筑题字定稿 | [typography.py](skills/hear-city/scripts/typography.py) | 分语种和用途查缺字。用灯笼上的文字轨迹查抖动，「小舟町」最大偏移约 0.39 像素。 |
+| 试片与成片复看 | [frame_audit.py](skills/hear-city/scripts/frame_audit.py) | 按剪点查闪白、跳变、停帧和时间戳。终审片两处局部跳变经复看均为花火亮起。 |
+| 拟音与混音 | [audio_audit.py](skills/hear-city/scripts/audio_audit.py) | 在 106 条声音事件中核对 15 个指定落点，计入快门样本的起音和花火的传播延迟。 |
+| 源码交付 | [reproduce.py](skills/hear-city/scripts/reproduce.py) | 从 Git 提交导出干净副本，核对素材与文档，重建两张封面并逐字节比对。 |
+
+**只用源码检查场景、字库和声音日志。** 按[本地渲染](#本地渲染)准备 Python 3.12 环境后，在仓库根目录运行，无需成片或 Suno 原曲。单独下载 Skill 的读者可以在解压目录用 `python3.12 hear-city/scripts/scene_check.py hear-city/examples/tokyo/scene.json` 先查看四条场景轨迹。
+
+```sh
+K="$PWD/skills/hear-city"
+S="$K/scripts"
+E="$K/examples/tokyo"
+T="$PWD/src/tokyo"
+D="$(mktemp -d)"
+echo "$D"
+python "$S/scene_check.py" "$E/scene.json" --project "$T" --report "$D/scene.json"
+python "$S/typography.py" "$E/typography.json" --fonts assets/fonts --report "$D/fonts.json"
+python "$S/audio_audit.py" "$T/sources/sound48.json" --seconds 72 \
+  --sync "$E/sync.json" --report "$D/sync.json"
+```
+
+**有成片时再看逐帧结果。** 下载[东京 1080p48 终审片](https://github.com/wifecooky/hear-city/releases/download/v1.14.0/tokyo-four-seasons-1080p48.mp4)，按实际路径设置 `V`，在同一个终端继续运行。`lantern.py` 的取样位置只适用这版东京影片。
+
+```sh
+V="$HOME/Downloads/tokyo-four-seasons-1080p48.mp4"
+python "$E/lantern.py" "$V" "$D/lantern.json"
+python "$S/typography.py" "$D/lantern.json" --fonts assets/fonts --report "$D/tracking.json"
+python "$S/frame_audit.py" "$V" --project "$T" --report "$D/frames.json"
+```
+
+打开 `frames.json` 的 `review`，先看 25.125 秒和 29.250 秒。下图每排中间是脚本标出的帧，左右各取相邻一帧。两处都能看到花火从亮点开始绽开。
+
+[![隅田川花火远景与朋友近景的两组三帧对照](docs/hear-city-2.3/tokyo/check-jumps.jpg)](docs/hear-city-2.3/tokyo/README.md)
+
+`--report` 拒绝覆盖旧报告，重跑请换新目录。`not_sampled` 表示缺少对应轨迹或分轨。用 `--strict` 可让待复看项返回退出码 2。最后按[东京示例](skills/hear-city/examples/tokyo/README.md#重建双封面)重建封面，用 `pack.py` 备料时还会得到一张[双封面缩略图](docs/hear-city-2.3/tokyo/cover-proof.png)，方便检查手机上的题字和主体。
 
 ### 用哈尔滨篇练习文旅自审
 
@@ -662,7 +712,7 @@ cmp "$P/build/文旅自审.md" "$D/文旅自审.md"
 
 打开终端打印的 `游客视角.md` 和 `文旅自审.md`。两次 `cmp` 都无输出表示与示例一致。留意过江和入园之间怎样交代路程，以及第 52.5 秒的第一人称滑行留出了多少时间。
 
-旧版资料保留在 [v2.2.0 发行页](https://github.com/wifecooky/hear-city/releases/tag/hear-city-v2.2.0)，可下载[旧版 Skill](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.2.0/hear-city-v2.2.0.zip)、[旧版示例](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.2.0/harbin-audit.zip)与[当时的校验表](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.2.0/SHA256SUMS)。用新版脚本复现旧版示例时，将旧版 `film.json` 复制到新工作目录 `$P`，再运行 `python3.12 "$S/story.py" plan "$P" --legacy`。
+游客视角选题初版见 [v2.2.1 发行页](https://github.com/wifecooky/hear-city/releases/tag/hear-city-v2.2.1)。旧版资料保留在 [v2.2.0 发行页](https://github.com/wifecooky/hear-city/releases/tag/hear-city-v2.2.0)，可下载[旧版 Skill](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.2.0/hear-city-v2.2.0.zip)、[旧版示例](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.2.0/harbin-audit.zip)与[当时的校验表](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.2.0/SHA256SUMS)。用新版脚本复现旧版示例时，将旧版 `film.json` 复制到新工作目录 `$P`，再运行 `python3.12 "$S/story.py" plan "$P" --legacy`。
 
 **试着改一镜。** 在工作副本 `$P/film.json` 里清空 `look` 的 `why`，再运行 `plan`，脚本会指出缺少动机的镜头。补回旅伴听到滑板声后抬头的原因，再对照上一镜的剪法。只写出了镜头怎样切，观众仍可能看不懂为何去下一站。
 
@@ -782,7 +832,7 @@ python "$S/review.py" approve "$P" --version "$SEEN_VERSION" --story --shots --m
 
 ### 制作手机竖屏版
 
-v2.2.1 沿用 `--portrait` 和 `--aspect 9:16`。新项目可为彩色分镜单独实现 `draw_animatic_portrait`。下方命令用原有景德镇几何示例演示双画幅和封面。
+v2.3.0 沿用 `--portrait` 和 `--aspect 9:16`。新项目可为彩色分镜单独实现 `draw_animatic_portrait`。下方命令用原有景德镇几何示例演示双画幅和封面。
 
 > 用 $hear-city --portrait 做《听见重庆》。从二十二层电梯门打开开始，跟着红衣姑娘坐索道过江。无旁白，先做 9:16 有声动态分镜。
 

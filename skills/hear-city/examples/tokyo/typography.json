@@ -1,0 +1,202 @@
+{
+  "labels": [
+    {
+      "lang": "ja",
+      "role": "浅草题字",
+      "font": "YujiSyuku-Regular.ttf",
+      "text": "風雷神門"
+    },
+    {
+      "lang": "ja",
+      "role": "浅草题字",
+      "font": "YujiSyuku-Regular.ttf",
+      "text": "雷門"
+    },
+    {
+      "lang": "ja",
+      "role": "浅草题字",
+      "font": "YujiSyuku-Regular.ttf",
+      "text": "浅草寺"
+    },
+    {
+      "lang": "ja",
+      "role": "浅草题字",
+      "font": "YujiSyuku-Regular.ttf",
+      "text": "小舟町"
+    },
+    {
+      "lang": "ja",
+      "role": "浅草题字",
+      "font": "YujiSyuku-Regular.ttf",
+      "text": "人形焼"
+    },
+    {
+      "lang": "ja",
+      "role": "浅草题字",
+      "font": "YujiSyuku-Regular.ttf",
+      "text": "浅草"
+    },
+    {
+      "lang": "ja",
+      "role": "浅草题字",
+      "font": "YujiSyuku-Regular.ttf",
+      "text": "浅"
+    },
+    {
+      "lang": "ja",
+      "role": "街区看板",
+      "font": "NotoSerifSC-Medium.otf",
+      "text": "東京駅"
+    },
+    {
+      "lang": "ja",
+      "role": "街区看板",
+      "font": "NotoSerifSC-Medium.otf",
+      "text": "書店"
+    },
+    {
+      "lang": "ja",
+      "role": "街区看板",
+      "font": "NotoSerifSC-Medium.otf",
+      "text": "珈琲"
+    },
+    {
+      "lang": "ja",
+      "role": "街区看板",
+      "font": "NotoSerifSC-Medium.otf",
+      "text": "音楽"
+    },
+    {
+      "lang": "ja",
+      "role": "街区看板",
+      "font": "NotoSerifSC-Medium.otf",
+      "text": "写真"
+    },
+    {
+      "lang": "ja",
+      "role": "街区看板",
+      "font": "NotoSerifSC-Medium.otf",
+      "text": "花屋"
+    },
+    {
+      "lang": "ja",
+      "role": "街区看板",
+      "font": "NotoSerifSC-Medium.otf",
+      "text": "渋谷"
+    },
+    {
+      "lang": "ja",
+      "role": "街区看板",
+      "font": "NotoSerifSC-Medium.otf",
+      "text": "センター街"
+    },
+    {
+      "lang": "ja",
+      "role": "街区看板",
+      "font": "NotoSerifSC-Medium.otf",
+      "text": "外苑前"
+    },
+    {
+      "lang": "zh-Hans",
+      "role": "地点",
+      "font": "NotoSerifSC-Medium.otf",
+      "text": "浅草雷门"
+    },
+    {
+      "lang": "zh-Hans",
+      "role": "地点",
+      "font": "NotoSerifSC-Medium.otf",
+      "text": "人形烧"
+    },
+    {
+      "lang": "zh-Hans",
+      "role": "地点",
+      "font": "NotoSerifSC-Medium.otf",
+      "text": "神宫外苑银杏大道"
+    },
+    {
+      "lang": "zh-Hans",
+      "role": "地点",
+      "font": "NotoSerifSC-Medium.otf",
+      "text": "涩谷十字路口"
+    },
+    {
+      "lang": "zh-Hans",
+      "role": "地点",
+      "font": "NotoSerifSC-Medium.otf",
+      "text": "千鸟渊"
+    },
+    {
+      "lang": "zh-Hans",
+      "role": "地点",
+      "font": "NotoSerifSC-Medium.otf",
+      "text": "目黑川"
+    },
+    {
+      "lang": "zh-Hans",
+      "role": "地点",
+      "font": "NotoSerifSC-Medium.otf",
+      "text": "隅田川花火大会"
+    },
+    {
+      "lang": "zh-Hans",
+      "role": "地点",
+      "font": "NotoSerifSC-Medium.otf",
+      "text": "东京站丸之内"
+    },
+    {
+      "lang": "zh-Hans",
+      "role": "地点",
+      "font": "NotoSerifSC-Medium.otf",
+      "text": "六本木榉树坂"
+    },
+    {
+      "lang": "zh-Hans",
+      "role": "题字",
+      "font": "MaShanZheng-Regular.ttf",
+      "text": "春夏秋冬味"
+    },
+    {
+      "lang": "zh-Hans",
+      "role": "题字",
+      "font": "MaShanZheng-Regular.ttf",
+      "text": "听见东京"
+    },
+    {
+      "lang": "zh-Hans",
+      "role": "题字",
+      "font": "MaShanZheng-Regular.ttf",
+      "text": "再见东京"
+    },
+    {
+      "lang": "zh-Hans",
+      "role": "题字",
+      "font": "MaShanZheng-Regular.ttf",
+      "text": "四季"
+    },
+    {
+      "lang": "zh-Hans",
+      "role": "题字",
+      "font": "MaShanZheng-Regular.ttf",
+      "text": "目黑川"
+    },
+    {
+      "lang": "zh-Hans",
+      "role": "题字",
+      "font": "MaShanZheng-Regular.ttf",
+      "text": "隅田川"
+    },
+    {
+      "lang": "zh-Hans",
+      "role": "题字",
+      "font": "MaShanZheng-Regular.ttf",
+      "text": "神宫外苑"
+    },
+    {
+      "lang": "zh-Hans",
+      "role": "题字",
+      "font": "MaShanZheng-Regular.ttf",
+      "text": "六本木"
+    }
+  ]
+}

@@ -197,6 +197,9 @@ class FilmTest(unittest.TestCase):
                 pack.digest(video), pack.digest(folder / "pack" / "01-正片.mp4")
             )
             self.assertIn("未指定时间", (folder / "pack" / "发布核对单.md").read_text())
+            proof = media.streams(folder / "pack" / "复核" / "双封面缩略图.png")[0]
+            self.assertEqual((proof["width"], proof["height"]), (468, 264))
+            self.assertNotIn("缩略图", (folder / "pack" / "SHA256SUMS").read_text())
 
 
 if __name__ == "__main__":
