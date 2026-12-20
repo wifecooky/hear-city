@@ -6,7 +6,7 @@
 
 | 作品 | 时长 | 版本与入口 |
 | --- | --- | --- |
-| [听见东京 · 四季漫游](#听见东京--四季漫游) | 72 秒 | 终审精修版 · [1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.14.0/tokyo-four-seasons-1080p48.mp4) · [720p48](https://github.com/wifecooky/hear-city/releases/download/v1.14.0/tokyo-four-seasons-720p48.mp4) · [源码](src/tokyo/) · [配乐](#东京配乐-prompt) · [拟音](#东京音效素材来源) |
+| [听见东京 · 四季漫游](#听见东京--四季漫游) | 72 秒 | 终审精修版 · [1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.14.0/tokyo-four-seasons-1080p48.mp4) · [720p48](https://github.com/wifecooky/hear-city/releases/download/v1.14.0/tokyo-four-seasons-720p48.mp4) · [封面](#东京视频号封面) · [源码](src/tokyo/) · [配乐](#东京配乐-prompt) · [拟音](#东京音效素材来源) |
 | [听见成都 · 黄鹂相寻](#听见成都--黄鹂相寻) | 84 秒 | 手部精修版 · 竖屏 · [1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.13.0/chengdu-orioles-1080p48.mp4) · [720p48](https://github.com/wifecooky/hear-city/releases/download/v1.13.0/chengdu-orioles-720p48.mp4) · [封面](#成都视频号封面) · [源码](src/chengdu/) · [配乐](#成都配乐-prompt) · [拟音](#成都音效素材来源) |
 | [听见南京 · 一城入书](#听见南京--一城入书) | 76 秒 | 燕子归书完整版 · [1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.12.0/nanjing-swallow-1080p48.mp4) · [封面](#南京视频号封面) · [源码](src/nanjing/) · [配乐](#南京配乐-prompt) · [拟音](#南京音效素材来源) |
 | [听见哈尔滨 · 一江冰，一座城](#听见哈尔滨--一江冰一座城) | 72 秒 | 精修完整版 · [1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.11.0/harbin-ice-1080p48.mp4) · [720p48](https://github.com/wifecooky/hear-city/releases/download/v1.11.0/harbin-ice-720p48.mp4) · [封面](#哈尔滨视频号封面) · [源码](src/harbin/) · [配乐](#哈尔滨配乐-prompt) · [拟音](#哈尔滨音效素材来源) |
@@ -33,7 +33,7 @@
 
 冬夜的六本木，朋友把红手机递过来。原来这三个季节里，举着相机的她也一直在朋友的镜头里。**第四张，终于是合照。**
 
-[21 镜分镜表](src/tokyo/storyboard.md) · [绘图与声音源码](src/tokyo/) · [本地渲染](#东京四季漫游终审精修版) · [音画同步检查](src/tokyo/proof/geometry48.json)
+[视频号封面](#东京视频号封面) · [21 镜分镜表](src/tokyo/storyboard.md) · [绘图与声音源码](src/tokyo/) · [本地渲染](#东京四季漫游终审精修版) · [音画同步检查](src/tokyo/proof/geometry48.json)
 
 ### 东京配乐 Prompt
 
@@ -335,8 +335,9 @@ Original instrumental score for an animated autumn travel film in Beijing, about
 | <a name="北京视频号封面"></a>**[听见北京](#听见北京--等一声鸽哨)**<br>拟音精修版<br><br>[封面源码](src/beijing/postcard/cover.py)<br>`make beijing-postcard-cover` | [<img src="docs/beijing-channels-3x4.jpg" width="216" alt="从景山向南望，故宫金色屋脊沿中轴线铺开，一只带鸽哨的鸽子停在木栏上">](docs/beijing-channels-3x4.jpg) | [<img src="docs/beijing-channels-4x3.jpg" width="384" alt="远山和故宫映在金色天光里，右侧的鸽子收起双翅，尾羽上挂着金色鸽哨">](docs/beijing-channels-4x3.jpg) |
 | <a name="哈尔滨视频号封面"></a>**[听见哈尔滨](#听见哈尔滨--一江冰一座城)**<br>精修完整版<br><br>[封面源码](src/harbin/cover.py)<br>`make harbin-cover` | [<img src="docs/harbin-channels-3x4.jpg" width="216" alt="女孩举起红手套，和旅伴一起望向亮灯的冰塔">](docs/harbin-channels-3x4.jpg) | [<img src="docs/harbin-channels-4x3.jpg" width="384" alt="两位旅伴面前，冰塔与雪花摩天轮映在冰面上，烟花在夜空绽放">](docs/harbin-channels-4x3.jpg) |
 | <a name="南京视频号封面"></a>**[听见南京](#听见南京--一城入书)**<br>燕子归书完整版<br><br>[封面源码](src/nanjing/cover.py)<br>`make nanjing-cover` | [<img src="docs/nanjing-channels-3x4.jpg" width="216" alt="燕子掠过秦淮河上空的圆月，画舫前的书页上是金陵剪纸和《乌衣巷》">](docs/nanjing-channels-3x4.jpg) | [<img src="docs/nanjing-channels-4x3.jpg" width="384" alt="一只燕子迎着月光展翅，画舫驶过双龙大照壁，金色灯影映在秦淮河中">](docs/nanjing-channels-4x3.jpg) |
+| <a name="东京视频号封面"></a>**[听见东京](#听见东京--四季漫游)**<br>四季漫游终审精修版<br><br>[封面源码](src/tokyo/cover.py)<br>`make tokyo-cover` | [<img src="docs/tokyo-channels-3x4.jpg" width="216" alt="东京塔和六本木灯海下，两位朋友靠在一起合影，前面排着目黑川、隅田川和神宫外苑的三张照片">](docs/tokyo-channels-3x4.jpg) | [<img src="docs/tokyo-channels-4x3.jpg" width="384" alt="隅田川花火在晴空塔旁绽放，身穿红色浴衣的女孩手持金鱼团扇">](docs/tokyo-channels-4x3.jpg) |
 
-按[本地渲染说明](#本地渲染)准备环境后，在仓库根目录运行 `make channels-covers` 即可生成表中全部十六张图，无需正片或配乐。单独生成某一组时，运行作品名下的命令即可。
+按[本地渲染说明](#本地渲染)准备环境后，在仓库根目录运行 `make channels-covers` 即可生成表中全部十八张图，无需正片或配乐。单独生成某一组时，运行作品名下的命令即可。
 
 封面以 JPEG 格式输出。杭州和千岛湖放在 `outputs/` 下，其他各篇按下表分目录保存。
 
@@ -345,6 +346,7 @@ Original instrumental score for an animated autumn travel film in Beijing, about
 | 苏州 | `outputs/听见苏州-行舟入画/` | 重庆 | `outputs/听见重庆-过江精修版/` |
 | 成都 | `outputs/chengdu/` | 北京 | `outputs/beijing-postcard/` |
 | 哈尔滨 | `outputs/harbin/` | 南京 | `outputs/nanjing/` |
+| 东京 | `outputs/tokyo/` |  |  |
 
 千岛湖月夜精修版沿用了水下狮城篇的红帆与牌坊构图。
 
@@ -858,6 +860,7 @@ python -m pip install -r requirements.txt
 ### 东京四季漫游终审精修版
 
 ~~~sh
+make tokyo-cover    # 单独绘制视频号主页和分享卡片两张封面
 make tokyo-check    # 检查 21 镜、船桨、步态、手部接触与声音时点
 make tokyo-sound    # 重建 106 条声音事件，有本地原曲时同时混音
 make tokyo          # 渲染并校验 1080p48 和 720p48 两版
@@ -1061,7 +1064,7 @@ make verify
 | 想调整 | 源码入口 |
 | --- | --- |
 | 新城市的分镜、画面、音轨与交付 | [hear-city 技能说明](skills/hear-city/SKILL.md)、[脚本](skills/hear-city/scripts/) 和 [测试](skills/hear-city/tests/) |
-| 东京的四季合影与环境声 | [船桨与倒影](src/tokyo/moat.py) · [相机与手机](src/tokyo/friends.py) · [风铃](src/tokyo/sumida.py) · [花火](src/tokyo/sparks.py) · [相册](src/tokyo/album.py) · [声音](src/tokyo/foley.py) |
+| 东京的四季合影与环境声 | [船桨与倒影](src/tokyo/moat.py) · [相机与手机](src/tokyo/friends.py) · [风铃](src/tokyo/sumida.py) · [花火](src/tokyo/sparks.py) · [相册](src/tokyo/album.py) · [声音](src/tokyo/foley.py) · [封面](src/tokyo/cover.py) |
 | 成都的握签、执扇与黄鹂相寻 | [手指与袖口](src/chengdu/grip.py) · [握签逐帧检查](src/chengdu/handcheck.py) · [黄鹂飞行](src/chengdu/birds.py) · [川剧动作](src/chengdu/performance.py) · [戏台到锦江](src/chengdu/passage.py) · [拟音](src/chengdu/sound.py) |
 | 南京的持剪、归燕与秦淮倒影 | [手指与剪刀](src/nanjing/shears.py) · [燕子飞行](src/nanjing/swift.py) · [归书落墨](src/nanjing/homeflight.py) · [秦淮河](src/nanjing/qinhuai.cpp) · [动作检查](src/nanjing/motion.py) |
 | 哈尔滨的采冰、鸽群、滑道与冰城夜景 | [采冰](src/harbin/hauling.py) · [鸽群](src/harbin/pigeons.py) · [滑道](src/harbin/ride.py) · [广场机位](src/harbin/framing_park.py) · [烟花](src/harbin/pyro.py) · [轨迹检查](src/harbin/checks.py) · [封面](src/harbin/cover.py) |

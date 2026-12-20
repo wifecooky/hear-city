@@ -23,3 +23,7 @@ tokyo: tokyo-picture tokyo-sound
 
 tokyo-mux: tokyo-check tokyo-sound
 	$(TKPY) $(TK)/finish.py
+
+.PHONY: tokyo-cover
+tokyo-cover:
+	$(TKPY) $(TK)/cover.py

@@ -1,6 +1,6 @@
 # 听见东京 · 四季漫游
 
-[终审精修版 v1.14.0](https://github.com/wifecooky/hear-city/releases/tag/v1.14.0) · [21 镜分镜表](storyboard.md) · [Suno 提示词](sources/Tokyo-Suno.txt) · [音效出处](sources/foley.json) · [返回系列](../../README.md)
+[终审精修版 v1.14.0](https://github.com/wifecooky/hear-city/releases/tag/v1.14.0) · [视频号封面](#视频号封面) · [21 镜分镜表](storyboard.md) · [Suno 提示词](sources/Tokyo-Suno.txt) · [音效出处](sources/foley.json) · [返回系列](../../README.md)
 
 两个朋友用一台相机和一部红手机，替对方留住东京的四季。最后一张，谁也不必站在镜头后面。个人制作的非官方文旅短片，无旁白，72 秒，1920 × 1080，48 帧/秒。
 
@@ -22,6 +22,16 @@ make tokyo-mux        # 保留已有 master.mp4，只重做声音、封装和校
 
 - **只有仓库源码时**，导出 `tokyo-four-seasons-foley-1080p48.mp4` 和 `tokyo-four-seasons-foley-720p48.mp4`。独立拟音保留混音前的电平，平均响度较低。
 - **复现发行版时**，将有使用权限且保留原曲编号的 [Suno B 版](https://suno.com/song/095879d2-e74a-4671-b440-a27d2f940a69)放在 `build/tokyo/Tokyo-B.m4a`，运行 `make tokyo`，或在已有母片时运行 `make tokyo-mux`。成片名去掉 `-foley` 后缀。该目录由 Git 忽略。原曲长 173.72 秒，SHA-256 为 `7105b743d224ec874695c2f47a88c44427f5bd38f0d85bdc3ad860934fcead97`。
+
+## 视频号封面
+
+主页封面把春、夏、秋三张旅行照片排在冬夜合影前。分享卡片选了夏天的第二次快门，金鱼从檐下的风铃游到了女孩的团扇上。
+
+| 个人主页 · 3∶4 · 1080 × 1440 | 分享卡片 · 4∶3 · 1440 × 1080 |
+| :---: | :---: |
+| [<img src="../../docs/tokyo-channels-3x4.jpg" width="216" alt="东京塔和六本木灯海下，两位朋友靠在一起合影，前面排着目黑川、隅田川和神宫外苑的三张照片">](../../docs/tokyo-channels-3x4.jpg) | [<img src="../../docs/tokyo-channels-4x3.jpg" width="384" alt="隅田川花火在晴空塔旁绽放，身穿红色浴衣的女孩手持金鱼团扇">](../../docs/tokyo-channels-4x3.jpg) |
+
+在仓库根目录运行 `make tokyo-cover` 即可单独生成两张 JPEG。[cover.py](cover.py) 使用片中的人物、风景和题字字体，按两种画幅分别绘制，无需正片或原曲。输出文件为 `outputs/tokyo/tokyo-channels-3x4.jpg` 和 `outputs/tokyo/tokyo-channels-4x3.jpg`。
 
 ## 画面如何生成
 
