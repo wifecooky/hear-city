@@ -1,0 +1,32 @@
+{
+  "1080": {
+    "file": "tokyo-four-seasons-1080p48.mp4",
+    "width": 1920,
+    "height": 1080,
+    "aspect": "16:9",
+    "fps": 48,
+    "frames": 3456,
+    "seconds": 72.0,
+    "lufs": -16.02,
+    "dbtp": -2.05,
+    "video_sha256": "cc9b59b79696fc851e7040ddaf9457700d074eda82ca3a26709514ad25b75558",
+    "pcm_sha256": "2ec50e886e06afd55412656647d9ddc9a562b3321b9314aa889b2a2f4ce6f75a",
+    "review": [],
+    "sha256": "79677dab0fffc608cfae4db0f32181bb0d2ed1cdc135ae9eec7c77de932d9f26"
+  },
+  "720": {
+    "file": "tokyo-four-seasons-720p48.mp4",
+    "width": 1280,
+    "height": 720,
+    "aspect": "16:9",
+    "fps": 48,
+    "frames": 3456,
+    "seconds": 72.0,
+    "lufs": -16.02,
+    "dbtp": -2.05,
+    "video_sha256": "10dcfba3d83f5f19901951b3082ed435d9f5823567df9426f5bbc0f26e8a3c4a",
+    "pcm_sha256": "2ec50e886e06afd55412656647d9ddc9a562b3321b9314aa889b2a2f4ce6f75a",
+    "review": [],
+    "sha256": "7348212d6c4abbbbeef5e7e70702f0e54d4bd30849f934488c0714ff9bc180bf"
+  }
+}

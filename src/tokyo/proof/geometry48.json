@@ -1,0 +1,81 @@
+{
+  "shutter_offsets": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "burst_lag": [
+    0.315,
+    0.341,
+    0.367,
+    0.315,
+    0.341,
+    0.367,
+    0.315,
+    0.341
+  ],
+  "countdown": [
+    63,
+    64,
+    65
+  ],
+  "camera": {
+    "sampled": 132,
+    "grips_follow_prop": true
+  },
+  "phone": {
+    "sampled": 180,
+    "grips_follow_prop": true
+  },
+  "wrist_positions": 624,
+  "max_wrist_error": 0.0009111899220426219,
+  "sandal_max_drift": 1.1368683772161603e-13,
+  "oar_frames": 162,
+  "wooden_step_offsets": [
+    0.0017,
+    0.0192,
+    0.0158,
+    0.0125,
+    0.0092
+  ],
+  "exposures": [
+    12.25,
+    29.875,
+    43.125,
+    66.0
+  ],
+  "transport": {
+    "status": "checked",
+    "fps": 48,
+    "frames": 3456,
+    "issues": 0,
+    "tracks": [
+      {
+        "name": "千鸟渊船头及位移",
+        "kind": "travel",
+        "first": 0,
+        "end": 162,
+        "metrics": {
+          "中心步长变化": 0.0828,
+          "朝向与位移夹角": 5.21953,
+          "单帧可见比例变化": 0.0
+        },
+        "review": []
+      },
+      {
+        "name": "银座线列车出站",
+        "kind": "travel",
+        "first": 1614,
+        "end": 1692,
+        "metrics": {
+          "中心步长变化": 0.15104,
+          "朝向与位移夹角": 0.0,
+          "单帧可见比例变化": 0.01084
+        },
+        "review": []
+      }
+    ]
+  },
+  "shots": 21
+}

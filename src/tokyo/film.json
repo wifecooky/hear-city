@@ -1,0 +1,428 @@
+{
+  "city": "东京",
+  "title": "听见东京",
+  "motif": "同一台小相机的快门，收下目黑川的花雨、隅田川的花火和神宫外苑的落叶。最后那一声，终于拍到两个人。",
+  "experience": "去千鸟渊荡一次桨，等隅田川上空的花火照亮朋友的脸，冬天在榉树坂的灯海里终于和她拍一张合照。",
+  "visitor": {
+    "reason": "这四次出游都值得为一个瞬间早一点到。等落花碰到桨尖、等花火开在晴空塔旁、等银杏翻过来、等一条街一起亮灯。",
+    "first_time": "蓝衣女孩拿奶油色相机，红衣女孩用红手机。前三声快门后每次都留下一张红衣女孩的照片。冬夜手机里却有三张蓝衣女孩的照片，原来她们一直在互相拍。",
+    "highlight": "fireworks"
+  },
+  "story": {
+    "logline": "蓝衣姑娘想替好朋友拍齐东京的四季。到拍冬天那张，她才看见朋友手机里也有自己的春、夏、秋。她们决定把第四张留给两个人。",
+    "identity": "白天在千鸟渊划船，傍晚到目黑川看提灯。夏天在浅草遇到点心上的塔，晚上看隅田川花火。秋天从涩谷乘银座线到外苑前。东京站的红砖暖窗与六本木蓝白灯把两人带到冬夜。",
+    "payoff": "朋友把前三季的抓拍给她看。第四次快门响起时，她也在画面里。"
+  },
+  "duration": 72,
+  "fps": 48,
+  "music": "Instrumental through-composed original score for a 72-second hand-drawn Tokyo travel film, two friends photographing each other through four seasons. Acoustic chamber waltz, 120 bpm in 3/4, 48 bars. Intimate, airy, romantic, bright major sixths and ninths. A small three-note motif passed between two players. 0–13s spring rowing under cherry blossoms, soft felt piano and pizzicato cello. 13–21s Asakusa, lilting nylon guitar, a fleeting koto touch, leave air for glass. 21–31s Sumida fireworks, real bowed strings blossom. 31–45s quick Shibuya steps, jazz bass and delicate brushes. 45–56s blue winter lights, luminous warm quartet. 56–62s pull back, guitar answers the opening piano as photos are revealed. 62–68s melody together, one tender resolution. Final chord rings naturally to 72s. No vocals, choir, flute, synth, electronic drums, sound effects or field recordings.",
+  "shots": [
+    {
+      "id": "moat",
+      "beat": "花落在桨尖",
+      "why": "好朋友约着划船赏樱。",
+      "view": "春日午后，两人划过樱枝垂落的护城河。",
+      "sound": "桨声、鸟鸣。",
+      "cut": "水面落花连到傍晚目黑川的提灯倒影。",
+      "motion": "船头向右，划手面向船尾，桨绕桨座摆动，回桨离水。",
+      "visit": "从九段下或半藏门步行至千鸟渊，租小船看水边的樱花。",
+      "themes": [
+        "自然风光",
+        "参与体验"
+      ],
+      "stop": {
+        "place": "千鸟渊",
+        "time": "下午",
+        "season": "春"
+      },
+      "cue": "Open on an oar entering the moat, then piano.",
+      "seconds": 3.375
+    },
+    {
+      "id": "sakura",
+      "seconds": 2.875,
+      "beat": "春 · 目黑川",
+      "why": "傍晚再看一次樱花，等朋友的发梢落上花瓣。",
+      "view": "从低垂的樱枝看向河道，红桥、两岸提灯和花瓣映进水里。",
+      "sound": "河水渐远，配乐接上。",
+      "cut": "顺着花瓣，找到在河边等风的人。",
+      "motion": "沿河推进，灯线和红桥一起放大。",
+      "cue": "Two piano notes and a warm breath.",
+      "visit": "沿中目黑河岸看提灯映在樱花下。",
+      "themes": [
+        "自然风光",
+        "市井生活"
+      ],
+      "stop": {
+        "place": "目黑川",
+        "time": "傍晚",
+        "season": "春",
+        "via": "从千鸟渊步行至半藏门站，经涩谷转东横线至中目黑。",
+        "jump": "省略换乘，用暮色和提灯交代时间变化。",
+        "from": "千鸟渊"
+      }
+    },
+    {
+      "id": "photographer",
+      "seconds": 2.75,
+      "beat": "等一阵风",
+      "why": "红衣姑娘站在落花下面。蓝衣姑娘看准了时机。",
+      "view": "蓝衣姑娘抬起奶油色相机，镜头朝向我们。",
+      "sound": "细小拨轮声。",
+      "cut": "切进她看见的画面。",
+      "motion": "双手和相机同升，取景器对准眼睛。",
+      "cue": "Plucked strings join the piano.",
+      "visit": "",
+      "themes": []
+    },
+    {
+      "id": "first",
+      "seconds": 4.5,
+      "beat": "一片樱花",
+      "why": "不催她摆姿势，等她自己笑起来。",
+      "view": "红衣朋友的发梢沾上一片花瓣。快门定格。",
+      "sound": "落花、第一次快门。",
+      "cut": "春天的照片留白边，河边提灯接浅草的大灯笼。",
+      "motion": "花瓣停到头发后随头一起移动。",
+      "cue": "A gentle waltz, a breath for the shutter.",
+      "visit": "在目黑川边给朋友拍第一张照片。",
+      "themes": [
+        "参与体验"
+      ]
+    },
+    {
+      "id": "asakusa",
+      "seconds": 2.125,
+      "beat": "夏 · 浅草",
+      "why": "朋友约好穿浴衣去看花火，天黑前先逛浅草。",
+      "view": "雷门、红灯笼与仲夏街头。",
+      "sound": "浅草交谈声与木屐。",
+      "cut": "雷门的灯笼接铜模里的灯笼。",
+      "motion": "人群经过，建筑不动。",
+      "cue": "Enter a light guitar pulse.",
+      "visit": "从雷门进入仲见世。",
+      "themes": [
+        "人文历史",
+        "市井生活"
+      ],
+      "stop": {
+        "place": "雷门",
+        "time": "下午",
+        "season": "夏",
+        "from": "目黑川",
+        "via": "第二次来东京，浅草站步行至雷门。",
+        "jump": "第一张照片收起，季节印章变夏，衣服换成浴衣。"
+      }
+    },
+    {
+      "id": "snack",
+      "seconds": 1.625,
+      "beat": "一口浅草",
+      "why": "她们闻到了新出炉的甜点。",
+      "view": "铜模掀开，塔和灯笼形的人形烧升起热气。",
+      "sound": "模具、炉火。",
+      "cut": "点心上另一座小塔变成眼前的五重塔。",
+      "motion": "铜模绕轴，蒸汽上升。",
+      "cue": "Warm piano and short pizzicato.",
+      "visit": "分一袋刚出炉的人形烧。",
+      "themes": [
+        "特色美食"
+      ],
+      "stop": {
+        "place": "仲见世",
+        "time": "下午",
+        "season": "夏",
+        "from": "雷门",
+        "via": "经雷门进入仲见世。",
+        "jump": "省去排队时间。"
+      }
+    },
+    {
+      "id": "pagoda",
+      "beat": "点心里的塔",
+      "why": "刚买的点心原来就在抬头可见的地方。",
+      "view": "在宝藏门旁看见五重塔。",
+      "sound": "浅草寺人声。",
+      "cut": "檐下的声音把视线带到风铃。",
+      "motion": "推镜从宝藏门移向五重塔，建筑不动。",
+      "visit": "从仲见世望见宝藏门旁的五重塔。",
+      "themes": [
+        "人文历史"
+      ],
+      "stop": {
+        "place": "浅草寺",
+        "time": "下午",
+        "season": "夏",
+        "via": "沿仲见世向北走到宝藏门。",
+        "jump": "省去商店街后半段。",
+        "from": "仲见世"
+      },
+      "cue": "A single short bright guitar answer.",
+      "seconds": 1.5
+    },
+    {
+      "id": "fu",
+      "seconds": 1.875,
+      "beat": "等天暗下来",
+      "why": "听到玻璃响，顺着声音抬头。",
+      "view": "暮色中金鱼风铃在街檐下轻摇，晴空塔亮起。",
+      "sound": "两声玻璃风铃，河水渐入。",
+      "cut": "从玻璃上的亮点切到第一朵花火。",
+      "motion": "铃舌和纸签有不同摆幅。",
+      "cue": "Leave high space for a glass chime.",
+      "visit": "听风吹动铺子檐下的江户风铃。",
+      "themes": [
+        "人文历史"
+      ],
+      "stop": {
+        "place": "浅草街巷",
+        "time": "傍晚",
+        "season": "夏",
+        "from": "浅草寺",
+        "via": "从宝藏门一带沿街转向隅田川。",
+        "jump": "迎着暮色转到街口。"
+      }
+    },
+    {
+      "id": "fireworks",
+      "seconds": 6.5,
+      "beat": "再等一朵",
+      "why": "两人走到水边等花火升起。",
+      "view": "隅田川、晴空塔、升空的光束和河面上的彩色碎光。",
+      "sound": "先听见升空声，花火亮起后才传来低响。",
+      "cut": "留住第二朵花火的光，看它落到人脸上。",
+      "motion": "弹道先升后落，河面拖光跟随亮度。",
+      "cue": "Open the strings without covering the river.",
+      "visit": "跟朋友在隅田川边看花火映到水面。",
+      "themes": [
+        "参与体验",
+        "自然风光",
+        "市井生活"
+      ],
+      "stop": {
+        "place": "隅田川",
+        "time": "夜晚",
+        "season": "夏",
+        "from": "浅草街巷",
+        "via": "按花火大会当晚引导，经浅草街巷到观赏区域。",
+        "jump": "从檐下暮色过渡到当晚夜空。"
+      }
+    },
+    {
+      "id": "second",
+      "seconds": 4.125,
+      "beat": "光落在她脸上",
+      "why": "蓝衣姑娘把镜头转向琉璃色夜空下的朋友。",
+      "view": "红浴衣、团扇、花火和第二张照片。",
+      "sound": "花火尾声，快门。",
+      "cut": "收起夏天的照片，下一次相约从涩谷穿过人潮。",
+      "motion": "腕和扇柄一起转，袖口跟随。",
+      "cue": "A second pause on the last glowing note.",
+      "visit": "",
+      "themes": []
+    },
+    {
+      "id": "scramble",
+      "beat": "人潮也有节拍",
+      "why": "相约去看银杏，从人流穿过路口开始。",
+      "view": "行人在斜向斑马线上交会，几片黄叶掠过。",
+      "sound": "路口实录，脚步。",
+      "cut": "往涩谷站去的脚步接到车轮。",
+      "motion": "绿灯通行中切入，人流在路心交错。",
+      "visit": "从路口西侧穿过斜向斑马线去涩谷站。",
+      "themes": [
+        "市井生活",
+        "参与体验"
+      ],
+      "stop": {
+        "place": "涩谷十字路口",
+        "time": "下午",
+        "season": "秋",
+        "via": "秋天重新相约，从涩谷街头入画。",
+        "jump": "夏季相纸切到秋装人群。",
+        "from": "隅田川"
+      },
+      "cue": "Quick walking rhythm.",
+      "seconds": 2.375
+    },
+    {
+      "id": "ginza",
+      "beat": "一班黄电车",
+      "why": "要赶在下午的斜阳里到外苑前。",
+      "view": "黄车沿着涩谷站拱顶驶出，朝表参道、外苑前方向去。",
+      "sound": "钢轨擦过。",
+      "cut": "黄色车身接银杏。",
+      "motion": "列车向右出站，加速，白色拱顶保持静止。",
+      "visit": "从涩谷 G01 乘银座线，经表参道到外苑前 G03。",
+      "themes": [
+        "市井生活"
+      ],
+      "stop": {
+        "place": "银座线涩谷站",
+        "time": "下午",
+        "season": "秋",
+        "via": "穿过路口后从涩谷站进入银座线。",
+        "jump": "省略站内通道、候车。",
+        "from": "涩谷十字路口"
+      },
+      "cue": "Two quick pulses from the strings.",
+      "seconds": 1.625
+    },
+    {
+      "id": "ginkgo",
+      "seconds": 3.5,
+      "beat": "秋 · 神宫外苑",
+      "why": "两人挑银杏最黄的日子来散步。",
+      "view": "大道延伸向圣德纪念绘画馆，阳光透过一排排银杏。",
+      "sound": "细碎的落叶声和脚步。",
+      "cut": "沿落叶追到临街小桌。",
+      "motion": "叶片在落下时翻面，远端树列保持透视。",
+      "cue": "Guitar and warm brushed strings.",
+      "visit": "走到银杏并木旁，看金色树冠围住远处的穹顶。",
+      "themes": [
+        "自然风光",
+        "人文历史",
+        "参与体验"
+      ],
+      "stop": {
+        "place": "神宫外苑银杏大道",
+        "time": "下午",
+        "season": "秋",
+        "from": "银座线涩谷站",
+        "via": "从涩谷坐两站银座线至外苑前，步行前往银杏大道。",
+        "jump": "车身的黄色与树冠相接，省略乘车及出站。"
+      }
+    },
+    {
+      "id": "table",
+      "seconds": 1.875,
+      "beat": "坐一会儿",
+      "why": "走累了坐到银杏下面。",
+      "view": "两杯热咖啡，奶油色相机、一部红手机，银杏叶落在桌上。",
+      "sound": "杯碟清响。",
+      "cut": "沿着飘落的叶子重新看她。",
+      "motion": "蒸汽上升，手机留在对侧。",
+      "cue": "A short break for a ceramic sound.",
+      "visit": "在银杏大道附近找个露天座位。",
+      "themes": [
+        "市井生活"
+      ]
+    },
+    {
+      "id": "third",
+      "seconds": 3.875,
+      "beat": "风又来了",
+      "why": "她被忽然吹来的叶子逗笑。",
+      "view": "红衣姑娘裹着薄围巾，银杏叶从脸前翻过去。第三张照片。",
+      "sound": "叶声与快门。",
+      "cut": "金色银杏接东京站红砖站舍的暖窗。",
+      "motion": "叶子从近景掠过不穿脸，眼睛随叶片移动。",
+      "cue": "Finish the phrase on a soft major chord.",
+      "visit": "",
+      "themes": []
+    },
+    {
+      "id": "station",
+      "beat": "另一种灯色",
+      "why": "入冬再见，一起去东京赏灯。",
+      "view": "丸之内红砖站舍亮着暖黄窗灯，两人经过广场。",
+      "sound": "旅客、广场脚步。",
+      "cut": "用站舍中轴的暖光接东京塔，再看街灯亮起。",
+      "motion": "沿中轴缓慢推进，行人穿过铺地。",
+      "visit": "傍晚走过东京站丸之内广场，回望红砖穹顶。",
+      "themes": [
+        "人文历史",
+        "市井生活"
+      ],
+      "stop": {
+        "place": "东京站丸之内站前广场",
+        "time": "傍晚",
+        "season": "冬",
+        "via": "冬天到东京站会合。",
+        "jump": "合起秋天的照片，冬装与暮色入画。",
+        "from": "神宫外苑银杏大道"
+      },
+      "cue": "A warm sustained chord into the winter lights.",
+      "seconds": 3.0
+    },
+    {
+      "id": "lights",
+      "seconds": 5.25,
+      "beat": "冬 · 六本木",
+      "why": "最后一张要留给亮灯那一刻。",
+      "view": "榉树坂亮起蓝白灯，街道尽头的东京塔是暖橙色。",
+      "sound": "远处的街声。",
+      "cut": "回到熟悉的取景框。",
+      "motion": "灯随树枝亮，车顺着坡道远去。",
+      "cue": "Piano returns with a delicate high string line.",
+      "visit": "从人行区域沿六本木榉树坂望向东京塔。",
+      "themes": [
+        "市井生活",
+        "参与体验"
+      ],
+      "stop": {
+        "place": "六本木榉树坂",
+        "time": "夜晚",
+        "season": "冬",
+        "from": "东京站丸之内站前广场",
+        "via": "从东京站乘丸之内线到霞关，转日比谷线至六本木。",
+        "jump": "傍晚到夜晚，灯光相接，省略地铁换乘。"
+      }
+    },
+    {
+      "id": "reverse",
+      "seconds": 3.75,
+      "beat": "她也举起了手机",
+      "why": "这次朋友没有等快门，举起了自己的红手机。",
+      "view": "熟悉的取景框里，红衣姑娘将手机镜头朝向画外的朋友。",
+      "sound": "街声退远，轻响。",
+      "cut": "转到她的相册。",
+      "motion": "手机贴着双手向上，停在下巴下面。",
+      "cue": "Let the chamber group fall quiet.",
+      "visit": "",
+      "themes": []
+    },
+    {
+      "id": "album",
+      "seconds": 5.25,
+      "beat": "另一个相册",
+      "why": "她也拍了一个春夏秋。",
+      "view": "上排是刚刚拍过的朋友，下排是蓝衣姑娘在同样三个季节的样子。",
+      "sound": "轻轻翻页，短暂重现风铃与叶子。",
+      "cut": "两排人像合到一幅取景画面里。",
+      "motion": "三张照片依次就位，留出读图时间。",
+      "cue": "Answer the original piano motif with guitar.",
+      "visit": "",
+      "themes": []
+    },
+    {
+      "id": "both",
+      "seconds": 5.75,
+      "beat": "这一张，一起拍",
+      "why": "冬天这一张，谁都不要缺席。",
+      "view": "东京塔下，两人向中间靠近，倒数结束一起笑。",
+      "sound": "轻倒数和最后一次快门。",
+      "cut": "合照收住，再看她们身后的东京。",
+      "motion": "头向内偏，肩膀靠近。快门响后，相纸缓缓落稳。",
+      "cue": "Full melody, shutter at 66 seconds.",
+      "visit": "和总给你拍照的人拍一张合影。",
+      "themes": [
+        "参与体验"
+      ]
+    },
+    {
+      "id": "end",
+      "seconds": 4.5,
+      "beat": "再见东京",
+      "why": "第四张照片留下了两个人和一座城。",
+      "view": "从合影回到东京塔和蓝白灯海，浮现「再见东京」。",
+      "sound": "风铃余音与配乐尾奏。",
+      "cut": "题字留到尾音之后。",
+      "motion": "镜头缓缓后退，街道保持运动。",
+      "cue": "End on a soft unhurried natural cadence.",
+      "visit": "",
+      "themes": []
+    }
+  ],
+  "aspect": "16:9"
+}

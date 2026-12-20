@@ -1,11 +1,12 @@
 # 听见一座城 · Hear City
 
-杭州的[一滴水](assets/drop.wav)、千岛湖的浪花、北京的[一声鸽哨](docs/beijing-whistle.wav)、苏州平江河上的木橹、重庆二十二层的一声到站铃、成都草堂里的一问一答、哈尔滨松花江上的两声凿冰、南京渡轮上的一声汽笛。每部动画从一种声音出发。这里收录成片、逐帧绘图源码、拟音、配乐提示词和视频号封面。
+杭州的[一滴水](assets/drop.wav)、千岛湖的浪花、北京的[一声鸽哨](docs/beijing-whistle.wav)、苏州平江河上的木橹、重庆二十二层的一声到站铃、成都草堂里的一问一答、哈尔滨松花江上的两声凿冰、南京渡轮上的一声汽笛、东京四季里的四次快门。每部动画从一种声音出发。这里收录成片、逐帧绘图源码、拟音、配乐提示词和视频号封面。
 
 **制作下一座城市**　[下载 Skill v2.2.1](https://github.com/wifecooky/hear-city/releases/download/hear-city-v2.2.1/hear-city-v2.2.1.zip)　·　[使用方法](#hear-city-使用方法)　·　[哈尔滨文旅自审](#用哈尔滨篇练习文旅自审)　·　[成都与苏州动作验证](#成都与苏州动作验证)　·　[手机竖屏](#制作手机竖屏版)　·　[全部脚本](skills/hear-city/scripts/)
 
 | 作品 | 时长 | 版本与入口 |
 | --- | --- | --- |
+| [听见东京 · 四季漫游](#听见东京--四季漫游) | 72 秒 | 终审精修版 · [1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.14.0/tokyo-four-seasons-1080p48.mp4) · [720p48](https://github.com/wifecooky/hear-city/releases/download/v1.14.0/tokyo-four-seasons-720p48.mp4) · [源码](src/tokyo/) · [配乐](#东京配乐-prompt) · [拟音](#东京音效素材来源) |
 | [听见成都 · 黄鹂相寻](#听见成都--黄鹂相寻) | 84 秒 | 手部精修版 · 竖屏 · [1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.13.0/chengdu-orioles-1080p48.mp4) · [720p48](https://github.com/wifecooky/hear-city/releases/download/v1.13.0/chengdu-orioles-720p48.mp4) · [封面](#成都视频号封面) · [源码](src/chengdu/) · [配乐](#成都配乐-prompt) · [拟音](#成都音效素材来源) |
 | [听见南京 · 一城入书](#听见南京--一城入书) | 76 秒 | 燕子归书完整版 · [1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.12.0/nanjing-swallow-1080p48.mp4) · [封面](#南京视频号封面) · [源码](src/nanjing/) · [配乐](#南京配乐-prompt) · [拟音](#南京音效素材来源) |
 | [听见哈尔滨 · 一江冰，一座城](#听见哈尔滨--一江冰一座城) | 72 秒 | 精修完整版 · [1080p48](https://github.com/wifecooky/hear-city/releases/download/v1.11.0/harbin-ice-1080p48.mp4) · [720p48](https://github.com/wifecooky/hear-city/releases/download/v1.11.0/harbin-ice-720p48.mp4) · [封面](#哈尔滨视频号封面) · [源码](src/harbin/) · [配乐](#哈尔滨配乐-prompt) · [拟音](#哈尔滨音效素材来源) |
@@ -20,7 +21,58 @@
 | 听见千岛湖 | 60 秒 | 清音版 · [1080p](https://github.com/wifecooky/hear-city/releases/download/v1.1.0/qiandao-clear-1080p.mp4) · [720p](https://github.com/wifecooky/hear-city/releases/download/v1.1.0/qiandao-clear-720p.mp4) |
 | [听见杭州](docs/cover.jpg) | 44 秒 | 1080p · [一滴水版](https://github.com/wifecooky/hear-city/releases/download/v1.0.0/hear-hangzhou-water.mp4) · [单人旁白版](https://github.com/wifecooky/hear-city/releases/download/v1.0.0/hear-hangzhou-voice.mp4) |
 
-[成都配乐 Prompt](#成都配乐-prompt)　·　[成都音效素材来源](#成都音效素材来源)　·　[南京配乐 Prompt](#南京配乐-prompt)　·　[南京音效素材来源](#南京音效素材来源)　·　[北京配乐 Prompt](#北京配乐-prompt)　·　[北京音效素材来源](#北京音效素材来源)　·　[视频号封面](#视频号封面)　·　[本地渲染](#本地渲染)　·　[源码导览](#源码导览)　·　[重庆配乐 Prompt](#重庆配乐-prompt)　·　[苏州配乐 Prompt](#苏州配乐-prompt)　·　[千岛湖配乐 Prompt](#千岛湖配乐-prompt)　·　[杭州四季分镜与配乐](src/silkcut/README.md)　·　[北京飞行版分镜与动作](docs/beijing.md)　·　[千岛湖音效设计](#水滴拟音版的音效设计)　·　[声音设计 Prompt](#声音设计-prompt)
+[东京配乐 Prompt](#东京配乐-prompt)　·　[东京音效素材来源](#东京音效素材来源)　·　[成都配乐 Prompt](#成都配乐-prompt)　·　[成都音效素材来源](#成都音效素材来源)　·　[南京配乐 Prompt](#南京配乐-prompt)　·　[南京音效素材来源](#南京音效素材来源)　·　[北京配乐 Prompt](#北京配乐-prompt)　·　[北京音效素材来源](#北京音效素材来源)　·　[视频号封面](#视频号封面)　·　[本地渲染](#本地渲染)　·　[源码导览](#源码导览)　·　[重庆配乐 Prompt](#重庆配乐-prompt)　·　[苏州配乐 Prompt](#苏州配乐-prompt)　·　[千岛湖配乐 Prompt](#千岛湖配乐-prompt)　·　[杭州四季分镜与配乐](src/silkcut/README.md)　·　[北京飞行版分镜与动作](docs/beijing.md)　·　[千岛湖音效设计](#水滴拟音版的音效设计)　·　[声音设计 Prompt](#声音设计-prompt)
+
+## 听见东京 · 四季漫游
+
+[![隅田川夏夜，女孩举起金鱼团扇，取景框里恰好有晴空塔和一朵花火](docs/tokyo-four-seasons.jpg)](https://github.com/wifecooky/hear-city/releases/tag/v1.14.0)
+
+**终审精修版 · 72 秒 · 横屏 · 48 帧/秒 · 无旁白**　[1920 × 1080](https://github.com/wifecooky/hear-city/releases/download/v1.14.0/tokyo-four-seasons-1080p48.mp4) · [1280 × 720](https://github.com/wifecooky/hear-city/releases/download/v1.14.0/tokyo-four-seasons-720p48.mp4) · [发行页 v1.14.0](https://github.com/wifecooky/hear-city/releases/tag/v1.14.0) · [SHA-256](https://github.com/wifecooky/hear-city/releases/download/v1.14.0/SHA256SUMS)
+
+春天，两个朋友在千鸟渊划船。到了目黑川，拿相机的姑娘等一片樱花落在朋友头发上，按下了快门。夏天，她拍下隅田川的花火。秋天，她们从涩谷坐上黄色的银座线，去神宫外苑看银杏。
+
+冬夜的六本木，朋友把红手机递过来。原来这三个季节里，举着相机的她也一直在朋友的镜头里。**第四张，终于是合照。**
+
+[21 镜分镜表](src/tokyo/storyboard.md) · [绘图与声音源码](src/tokyo/) · [本地渲染](#东京四季漫游终审精修版) · [音画同步检查](src/tokyo/proof/geometry48.json)
+
+### 东京配乐 Prompt
+
+Suno《听见东京 · 四季合影》，Advanced 模式，模型 `v6-mini`，歌词留空。正片选用 [B 版](https://suno.com/song/095879d2-e74a-4671-b440-a27d2f940a69)。以下是实际提交的英文提示词，时间分段描述的是创作意图。剪辑时从 173.72 秒原曲中取四段乐句，保留原速，让开头的桨声先响。
+
+~~~text
+Instrumental through-composed original score for a 72-second hand-drawn Tokyo travel film, two friends photographing each other through four seasons. Acoustic chamber waltz, 120 bpm in 3/4, 48 bars. Intimate, airy, romantic, bright major sixths and ninths. A small three-note motif passed between two players. 0–13s spring rowing under cherry blossoms, soft felt piano and pizzicato cello. 13–21s Asakusa, lilting nylon guitar, a fleeting koto touch, leave air for glass. 21–31s Sumida fireworks, real bowed strings blossom. 31–45s quick Shibuya steps, jazz bass and delicate brushes. 45–56s blue winter lights, luminous warm quartet. 56–62s pull back, guitar answers the opening piano as photos are revealed. 62–68s melody together, one tender resolution. Final chord rings naturally to 72s. No vocals, choir, flute, synth, electronic drums, sound effects or field recordings.
+~~~
+
+| 影片入点 | 原曲区间 | 画面 |
+| --- | --- | --- |
+| 0.43 秒 | 0.00–31.91 秒 | 千鸟渊的船桨、目黑川的落花和隅田川的花火 |
+| 30.90 秒 | 85.35–101.82 秒 | 涩谷脚步、银座线与外苑银杏 |
+| 46.78 秒 | 136.93–146.74 秒 | 丸之内的暖窗转入六本木的灯海 |
+| 55.64 秒 | 155.53–171.89 秒 | 手机里的照片、合影与「再见东京」 |
+
+[原始 Prompt 与 A、B 曲目链接](src/tokyo/sources/Tokyo-Suno.txt) · [剪辑与音量记录](src/tokyo/sources/music-edit.json) · [配乐合成](src/tokyo/soundtrack.py)。本片为个人制作的非官方文旅短片，供非商业分享。仓库保留配乐剪辑方法，Suno 原曲单独保存在本地。
+
+### 东京音效素材来源
+
+全片有 **106 条声音事件**，包含现场录音、合成拟音、回声和余音。下表列出使用的 11 份 [CC0](https://creativecommons.org/publicdomain/zero/1.0/) 录音，其中划桨水声沿用苏州篇的截取片段。浅草寺和涩谷两份录音标明了东京的采录地点，其余声音按画面选配。
+
+| 声音 | 录音作者与 Freesound 编号 | 在片中的处理 |
+| --- | --- | --- |
+| 机械相机 | [khenshom · 516486](https://freesound.org/people/khenshom/sounds/516486/) | 拨轮与快门分开截取，四次快门分别对齐 12.250、29.875、43.125 和 66.000 秒 |
+| 翻纸 | [pierreluclandry · 840192](https://freesound.org/people/pierreluclandry/sounds/840192/) | 花瓣拂过、相纸落定、翻看照片 |
+| 近处划桨 | [AugustSandberg · 509323](https://freesound.org/people/AugustSandberg/sounds/509323/) | 取水声叠上木轴摩擦和桨柄轻响 |
+| 水面 | [Alex_hears_things · 352356](https://freesound.org/people/Alex_hears_things/sounds/352356/) | 千鸟渊与隅田川用不同片段和声像 |
+| 春鸟 | [JazzyBay · 435054](https://freesound.org/people/JazzyBay/sounds/435054/) | 樱枝间的燕子声 |
+| 浅草寺 | [Clément_Baudet · 840740](https://freesound.org/people/Cl%C3%A9ment_Baudet/sounds/840740/) | 雷门到五重塔一段的环境声 |
+| 滋响 | [Kinoton · 351277](https://freesound.org/people/Kinoton/sounds/351277/) | 剪取煎炸声，配人形烧出模 |
+| 玻璃风铃 | [ayustat2001 · 501168](https://freesound.org/people/ayustat2001/sounds/501168/) | 金鱼风铃、冬夜相册与片尾余音 |
+| 花火 | [loganzsound · 774236](https://freesound.org/people/loganzsound/sounds/774236/) | 八次绽放分别调整音高和远近，拆出两岸回声与散落的余星 |
+| 涩谷路口 | [Heigh-hoo · 31791](https://freesound.org/people/Heigh-hoo/sounds/31791/) | 过街人潮，另取片段铺在冬夜街头 |
+| 踩落叶 | [Alex_hears_things · 636833](https://freesound.org/people/Alex_hears_things/sounds/636833/) | 银杏大道的脚步、落叶触桌与相册回忆 |
+
+[苏州篇](src/suzhou/foley.py)的桨声和衣袖声、重庆篇的木屐脚步、铜模、杯碟和列车拟音都由[合成脚本](src/tokyo/samples.py)重建。花火升空声与自拍倒数由程序生成。花火比亮光晚 315–367 毫秒响起，最后一束的余音在快门前收低。
+
+[录音文件、许可和 SHA-256](src/tokyo/sources/foley.json) · [106 条声音时间表](src/tokyo/sources/sound48.json) · [拟音与声像处理](src/tokyo/foley.py)
 
 ## 听见成都 · 黄鹂相寻
 
@@ -789,9 +841,9 @@ make -j 4 suzhou-review
 
 ## 本地渲染
 
-画面可在本地渲染。正片使用 H.264 视频和 AAC 立体声。《听见成都》《听见南京》《听见哈尔滨》《听见重庆》《听见苏州》《听见千岛湖》月夜精修版和《最忆是杭州》为 48 fps，《听见北京》支持 24 和 48 fps，《听见杭州》和千岛湖水下狮城篇为 24 fps。成片保存在 `outputs/`，分镜和中间音轨保存在 `build/`。
+画面可在本地渲染。正片使用 H.264 视频和 AAC 立体声。《听见东京》《听见成都》《听见南京》《听见哈尔滨》《听见重庆》《听见苏州》《听见千岛湖》月夜精修版和《最忆是杭州》为 48 fps，《听见北京》支持 24 和 48 fps，《听见杭州》和千岛湖水下狮城篇为 24 fps。成片保存在 `outputs/`，分镜和中间音轨保存在 `build/`。
 
-[成都黄鹂相寻手部精修版](#成都黄鹂相寻手部精修版)　·　[南京燕子归书完整版](#南京燕子归书完整版)　·　[哈尔滨精修完整版](#哈尔滨精修完整版)　·　[北京拟音精修版](#北京拟音精修版)　·　[重庆过江竖屏版](#重庆过江竖屏版)　·　[重庆过江精修版](#重庆过江精修版)　·　[苏州行舟入画版](#苏州行舟入画版)　·　[千岛湖月夜精修版](#千岛湖月夜精修版)　·　[最忆是杭州](#最忆是杭州双配乐版)　·　[北京](#北京飞行精修版)　·　[千岛湖水滴拟音版](#千岛湖水滴拟音版)　·　[千岛湖清音版](#千岛湖清音版)　·　[杭州](#杭州精修版)
+[东京四季漫游终审精修版](#东京四季漫游终审精修版)　·　[成都黄鹂相寻手部精修版](#成都黄鹂相寻手部精修版)　·　[南京燕子归书完整版](#南京燕子归书完整版)　·　[哈尔滨精修完整版](#哈尔滨精修完整版)　·　[北京拟音精修版](#北京拟音精修版)　·　[重庆过江竖屏版](#重庆过江竖屏版)　·　[重庆过江精修版](#重庆过江精修版)　·　[苏州行舟入画版](#苏州行舟入画版)　·　[千岛湖月夜精修版](#千岛湖月夜精修版)　·　[最忆是杭州](#最忆是杭州双配乐版)　·　[北京](#北京飞行精修版)　·　[千岛湖水滴拟音版](#千岛湖水滴拟音版)　·　[千岛湖清音版](#千岛湖清音版)　·　[杭州](#杭州精修版)
 
 在 macOS Apple Silicon、Python 3.12、Clang 和 FFmpeg 9.0.2 上验证。需要 C++17 编译器、Make、FFmpeg 和 ffprobe，FFmpeg 需包含 `libx264`、`libx264rgb` 与 AAC 编码器。建议留出至少 4 GB 可用空间。已有源码时，从仓库根目录创建虚拟环境即可。
 
@@ -802,6 +854,16 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
+
+### 东京四季漫游终审精修版
+
+~~~sh
+make tokyo-check    # 检查 21 镜、船桨、步态、手部接触与声音时点
+make tokyo-sound    # 重建 106 条声音事件，有本地原曲时同时混音
+make tokyo          # 渲染并校验 1080p48 和 720p48 两版
+~~~
+
+默认可离线生成带拟音的完整影片。复现发行版配乐时，把有权使用的《四季合影》B 版原曲放到 `build/tokyo/Tokyo-B.m4a`。已有无声母片时，执行 `make tokyo-mux` 即可重做声音和封装。成片在 `outputs/tokyo/`。详见[东京篇制作说明](src/tokyo/)。
 
 ### 成都黄鹂相寻手部精修版
 
@@ -994,11 +1056,12 @@ make verify
 
 ## 源码导览
 
-[成都黄鹂相寻手部精修版](src/chengdu/)　·　[南京燕子归书完整版](src/nanjing/)　·　[哈尔滨精修完整版](src/harbin/)　·　[北京拟音精修版](src/beijing/postcard/)　·　[苏州行舟入画版](src/suzhou/)　·　[千岛湖月夜精修版](src/lake48/)　·　[杭州四季篇](src/silkcut/)　·　[水声精修版](src/afterrain/)　·　[听见杭州与共享绘图代码](src/)　·　[千岛湖水下狮城篇](src/qiandao/)　·　[北京](src/beijing/)　·　[验证脚本](tests/)
+[东京四季漫游终审精修版](src/tokyo/)　·　[成都黄鹂相寻手部精修版](src/chengdu/)　·　[南京燕子归书完整版](src/nanjing/)　·　[哈尔滨精修完整版](src/harbin/)　·　[北京拟音精修版](src/beijing/postcard/)　·　[苏州行舟入画版](src/suzhou/)　·　[千岛湖月夜精修版](src/lake48/)　·　[杭州四季篇](src/silkcut/)　·　[水声精修版](src/afterrain/)　·　[听见杭州与共享绘图代码](src/)　·　[千岛湖水下狮城篇](src/qiandao/)　·　[北京](src/beijing/)　·　[验证脚本](tests/)
 
 | 想调整 | 源码入口 |
 | --- | --- |
 | 新城市的分镜、画面、音轨与交付 | [hear-city 技能说明](skills/hear-city/SKILL.md)、[脚本](skills/hear-city/scripts/) 和 [测试](skills/hear-city/tests/) |
+| 东京的四季合影与环境声 | [船桨与倒影](src/tokyo/moat.py) · [相机与手机](src/tokyo/friends.py) · [风铃](src/tokyo/sumida.py) · [花火](src/tokyo/sparks.py) · [相册](src/tokyo/album.py) · [声音](src/tokyo/foley.py) |
 | 成都的握签、执扇与黄鹂相寻 | [手指与袖口](src/chengdu/grip.py) · [握签逐帧检查](src/chengdu/handcheck.py) · [黄鹂飞行](src/chengdu/birds.py) · [川剧动作](src/chengdu/performance.py) · [戏台到锦江](src/chengdu/passage.py) · [拟音](src/chengdu/sound.py) |
 | 南京的持剪、归燕与秦淮倒影 | [手指与剪刀](src/nanjing/shears.py) · [燕子飞行](src/nanjing/swift.py) · [归书落墨](src/nanjing/homeflight.py) · [秦淮河](src/nanjing/qinhuai.cpp) · [动作检查](src/nanjing/motion.py) |
 | 哈尔滨的采冰、鸽群、滑道与冰城夜景 | [采冰](src/harbin/hauling.py) · [鸽群](src/harbin/pigeons.py) · [滑道](src/harbin/ride.py) · [广场机位](src/harbin/framing_park.py) · [烟花](src/harbin/pyro.py) · [轨迹检查](src/harbin/checks.py) · [封面](src/harbin/cover.py) |
@@ -1037,4 +1100,4 @@ make verify
 
 单人旁白使用 `zh-CN-XiaoxiaoNeural` 合成。仓库包含渲染所需的十段单声道 WAV。若想试录新台词，可另行安装 `edge-tts` 后运行 `python src/record.py`。这一步会将 [lines.txt](assets/voice/lines.txt) 中的台词发送给在线语音服务，试听文件保存在 `build/voice-takes/`，不会覆盖原录音。
 
-书法题字使用 [马善政毛笔楷书](assets/fonts/MaShanZheng-OFL.txt)，中文地名和字幕使用 [Noto Serif SC](assets/fonts/NotoSerifSC-OFL.txt)。两款字体随附 SIL Open Font License 1.1。英文小标题优先使用 macOS 自带的 Didot，找不到时使用 Noto Serif SC。不同平台的字形和编码结果可能略有差异。
+书法题字使用 [马善政毛笔楷书](assets/fonts/MaShanZheng-OFL.txt)，中文地名和字幕使用 [Noto Serif SC](assets/fonts/NotoSerifSC-OFL.txt)。东京浅草的匾额、灯笼和木牌使用 [Yuji Syuku](assets/fonts/Yuji-OFL.txt)。三款字体随附 SIL Open Font License 1.1。英文小标题优先使用 macOS 自带的 Didot，找不到时使用 Noto Serif SC。不同平台的字形和编码结果可能略有差异。
